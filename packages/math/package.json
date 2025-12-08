@@ -6,14 +6,8 @@
         "build": "tsc"
     },
     "exports": {
-        "./add": {
-            "types": "./src/add.ts",
-            "default": "./dist/add.ts"
-        },
-        "./subtract": {
-            "types": "./src/subtract.ts",
-            "default": "./dist/subtract.ts"
-        }
+        "./add": "./src/add.ts",
+        "./subtract": "./src/subtract.ts"
     },
     "devDependencies": {
         "@workspace/typescript-config": "workspace:*",
