@@ -1,16 +1,59 @@
 "use client"
 
 import * as React from "react"
-import { ThemeProvider as NextThemesProvider } from "next-themes"
-import { ConvexProvider, ConvexReactClient } from "convex/react"
+import { ConvexProviderWithAuth, ConvexReactClient } from "convex/react"
+import { useCallback, useMemo } from "react"
+import { useAuth } from "@clerk/nextjs"
 
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-      <ConvexProvider client={convex}>
+    <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
       {children}
-      </ConvexProvider>
+    </ConvexProviderWithClerk>
+  )
+}
 
+type ClerkUseAuth = () => ReturnType<typeof useAuth>
+
+function ConvexProviderWithClerk({
+  children,
+  client,
+  useAuth,
+}: Readonly<{ children: React.ReactNode; client: ConvexReactClient; useAuth: ClerkUseAuth }>) {
+  const useAuthFromClerk = useUseAuthFromClerk(useAuth);
+  return (
+    <ConvexProviderWithAuth client={client} useAuth={useAuthFromClerk}>
+      {children}
+    </ConvexProviderWithAuth>
+  )
+}
+
+function useUseAuthFromClerk(useAuth: ClerkUseAuth) {
+  return useMemo(
+    () => 
+      function useAuthFromClerk() {
+        const {isLoaded, isSignedIn, getToken } = useAuth();
+        const fetchAccessToken = useCallback(
+          async ({ forceRefreshToken}: { forceRefreshToken?: boolean }) => {
+            try {
+              return await getToken({
+                template: "convex",
+                skipCache: forceRefreshToken,
+              });
+            } catch (error) {
+              console.warn(error);
+              return null;
+            }
+          },
+          [getToken],
+        );
+        return useMemo(() => ({
+          isLoading: !isLoaded,
+          isAuthenticated: isSignedIn ?? false,
+          fetchAccessToken,
+        }), [isLoaded, isSignedIn, fetchAccessToken]);
+      }, [useAuth]
   )
 }

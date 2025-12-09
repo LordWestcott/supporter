@@ -2,7 +2,7 @@
     "name": "@workspace/backend",
     "type": "module",
     "scripts": {
-        "dev": "convex dev",
+        "dev": "concurrently --names \"convex,svix\" --prefix-colors \"blue,green\" \"convex dev\" \"svix listen http://127.0.0.1:3211/clerk-users-webhook\"",
         "setup": "convex dev --until-success"
     },
     "exports": {
@@ -10,9 +10,12 @@
     },
     "devDependencies": {
         "@workspace/typescript-config": "workspace:*",
+        "concurrently": "^9.2.1",
         "typescript": "latest"
     },
     "dependencies": {
-        "convex": "latest"
+        "@clerk/backend": "^2.26.0",
+        "convex": "latest",
+        "svix": "^1.82.0"
     }
 }
