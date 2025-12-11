@@ -30,15 +30,18 @@ export const upsertFromClerk = internalMutation({
 export const deleteFromClerk = internalMutation({
   args: { clerkUserId: v.string() },
   async handler(ctx, { clerkUserId }) {
+    // Look up by external ID (Clerk user ID)
     const user = await userByExternalId(ctx, clerkUserId);
 
-    if (user !== null) {
-      await ctx.db.delete(user._id);
-    } else {
-      console.warn(
-        `Can't delete user, there is none for Clerk user ID: ${clerkUserId}`
+    if (user === null) {
+      // User doesn't exist - this is fine for idempotent deletes
+      // It may have already been deleted or never created
+      console.log(
+        `User with Clerk ID ${clerkUserId} not found - may have already been deleted`
       );
+      return;
     }
+    await ctx.db.delete(user._id);
   },
 });
 
@@ -68,4 +71,3 @@ async function userByExternalId(ctx: QueryCtx, externalId: string) {
     .withIndex("byExternalId", (q) => q.eq("externalId", externalId))
     .unique();
 }
-

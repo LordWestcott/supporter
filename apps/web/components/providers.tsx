@@ -5,6 +5,10 @@ import { ConvexProviderWithAuth, ConvexReactClient } from "convex/react"
 import { useCallback, useMemo } from "react"
 import {ClerkProvider, useAuth } from "@clerk/nextjs"
 
+if (!process.env.NEXT_PUBLIC_CONVEX_URL) {
+  throw new Error("NEXT_PUBLIC_CONVEX_URL is not set");
+}
+
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
 
 export function Providers({ children }: Readonly<{ children: React.ReactNode }>) {

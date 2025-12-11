@@ -24,6 +24,10 @@ http.route({
 
       case "user.deleted": {
         const clerkUserId = event.data.id!;
+        if (!clerkUserId) {
+          console.error("user.deleted webhook missing user ID", event.data);
+          return new Response("Missing user ID", { status: 400 });
+        }
         await ctx.runMutation(internal.users.deleteFromClerk, { clerkUserId });
         break;
       }
@@ -33,6 +37,60 @@ http.route({
           data: event.data,
         });
         break;
+
+      case "organization.created": // intentional fallthrough
+      case "organization.updated":
+        await ctx.runMutation(internal.organizations.upsertFromClerk, {
+          data: event.data,
+        });
+        break;
+
+      case "organization.deleted": {
+        const clerkOrganizationId = event.data.id!;
+        if (!clerkOrganizationId) {
+          console.error(
+            "organization.deleted webhook missing organization ID",
+            event.data
+          );
+          return new Response("Missing organization ID", { status: 400 });
+        }
+        await ctx.runMutation(internal.organizations.deleteFromClerk, {
+          clerkOrganizationId,
+        });
+        break;
+      }
+
+      case "organizationInvitation.created": // intentional fallthrough
+      case "organizationInvitation.accepted": // intentional fallthrough
+      case "organizationInvitation.revoked":
+        await ctx.runMutation(
+          internal.organizationInvitations.upsertFromClerk,
+          {
+            data: event.data,
+          }
+        );
+        break;
+
+      case "organizationMembership.created": // intentional fallthrough
+      case "organizationMembership.updated":
+        await ctx.runMutation(
+          internal.organizationMemberships.upsertFromClerk,
+          {
+            data: event.data,
+          }
+        );
+        break;
+
+      case "organizationMembership.deleted": {
+        const clerkMembershipId = event.data.id!;
+        await ctx.runMutation(
+          internal.organizationMemberships.deleteFromClerk,
+          {
+            clerkMembershipId,
+          }
+        );
+        break;
+      }
 
       default:
         console.log("Ignored Clerk webhook event", event.type);
