@@ -2,6 +2,7 @@ import { internalMutation, query, QueryCtx } from "./_generated/server.js";
 import { UserJSON } from "@clerk/backend";
 import { v, Validator } from "convex/values";
 
+//FROM CLERK TO CONVEX
 export const current = query({
   args: {},
   handler: async (ctx) => {
@@ -67,3 +68,4 @@ async function userByExternalId(ctx: QueryCtx, externalId: string) {
     .withIndex("byExternalId", (q) => q.eq("externalId", externalId))
     .unique();
 }
+

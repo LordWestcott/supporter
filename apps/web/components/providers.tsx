@@ -3,15 +3,17 @@
 import * as React from "react"
 import { ConvexProviderWithAuth, ConvexReactClient } from "convex/react"
 import { useCallback, useMemo } from "react"
-import { useAuth } from "@clerk/nextjs"
+import {ClerkProvider, useAuth } from "@clerk/nextjs"
 
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
 
 export function Providers({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
-      {children}
-    </ConvexProviderWithClerk>
+    <ClerkProvider>
+      <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
+        {children}
+      </ConvexProviderWithClerk>
+    </ClerkProvider>
   )
 }
 
