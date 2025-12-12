@@ -5,6 +5,12 @@ import * as TabsPrimitive from "@radix-ui/react-tabs"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Wraps Radix Tabs Root with a default vertical layout and forwards all props.
+ *
+ * @param className - Additional class names appended to the default "flex flex-col gap-2"
+ * @returns A Tabs root element with the default layout classes applied and all props forwarded
+ */
 function Tabs({
   className,
   ...props
@@ -18,6 +24,11 @@ function Tabs({
   )
 }
 
+/**
+ * Renders a styled container for tab triggers.
+ *
+ * @returns The rendered tabs list element with default styling applied.
+ */
 function TabsList({
   className,
   ...props
@@ -34,6 +45,12 @@ function TabsList({
   )
 }
 
+/**
+ * A styled Tabs trigger component that applies a predefined set of utility classes and forwards all props to the underlying Radix Tabs Trigger.
+ *
+ * @param className - Additional CSS classes to merge with the component's default classes
+ * @returns The rendered Tabs trigger element with merged classes and forwarded props
+ */
 function TabsTrigger({
   className,
   ...props
@@ -50,6 +67,11 @@ function TabsTrigger({
   )
 }
 
+/**
+ * A wrapper around Radix's Tabs.Content that applies default flexible layout and exposes a `data-slot` attribute.
+ *
+ * @returns The Tabs content element with the default "flex-1 outline-none" classes merged with any provided `className`
+ */
 function TabsContent({
   className,
   ...props

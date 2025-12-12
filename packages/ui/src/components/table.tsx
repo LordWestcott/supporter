@@ -4,6 +4,17 @@ import * as React from "react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Render a responsive table wrapped in a horizontally scrollable container.
+ *
+ * The component applies standardized `data-slot` attributes and composes the provided
+ * `className` with default table classes before forwarding all other props to the
+ * underlying `<table>` element.
+ *
+ * @param className - Additional class names merged with the component's default table classes
+ * @param props - Additional props forwarded to the underlying `<table>` element
+ * @returns A `<div>` container with `data-slot="table-container"` that contains a `<table>` element with `data-slot="table"`
+ */
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
@@ -19,6 +30,12 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   )
 }
 
+/**
+ * Renders a table header (`thead`) element with a standardized className and `data-slot` attribute for styling.
+ *
+ * @param className - Additional CSS classes to merge with the default header classes
+ * @returns The rendered `thead` element with applied classes and any forwarded props
+ */
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
@@ -29,6 +46,13 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   )
 }
 
+/**
+ * Renders a styled `tbody` element with a data-slot for styling hooks.
+ *
+ * @param className - Additional CSS classes to merge with the component's default classes
+ * @param props - Additional `tbody` props are forwarded to the underlying element
+ * @returns The rendered `tbody` element configured for the design system (`data-slot="table-body"`)
+ */
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
@@ -39,6 +63,11 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   )
 }
 
+/**
+ * Renders a styled table footer element and forwards all provided props.
+ *
+ * @returns A `<tfoot>` element with `data-slot="table-footer"`, default styling classes, and any additional props forwarded to the element.
+ */
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
@@ -52,6 +81,14 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   )
 }
 
+/**
+ * Renders a table row element with standardized styling hooks.
+ *
+ * Accepts all standard <tr> props and forwards them to the rendered element.
+ *
+ * @param className - Additional CSS class names appended to the component's default classes
+ * @returns A `<tr>` element with a `data-slot="table-row"` attribute and composed className for consistent styling
+ */
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
@@ -65,6 +102,11 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
+/**
+ * Renders a styled table header cell with the `data-slot="table-head"` attribute for styling hooks.
+ *
+ * @returns The rendered `th` element with standardized classes (spacing, alignment, font weight, and checkbox handling) and any forwarded props.
+ */
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
@@ -78,6 +120,13 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   )
 }
 
+/**
+ * Renders a table cell element with standardized utility classes and a `data-slot` for styling hooks.
+ *
+ * Applies padding, vertical alignment, and whitespace rules, and adjusts layout when a checkbox is present. All other props are forwarded to the underlying `td` element.
+ *
+ * @returns A `td` element with the component's classes and forwarded props
+ */
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
@@ -91,6 +140,12 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   )
 }
 
+/**
+ * Renders a table caption element with standardized styling and a data-slot for customization.
+ *
+ * @param className - Additional class names to merge with the component's default styles
+ * @returns The rendered caption element configured for use as a table caption
+ */
 function TableCaption({
   className,
   ...props

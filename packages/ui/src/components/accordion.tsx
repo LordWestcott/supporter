@@ -6,12 +6,24 @@ import { ChevronDownIcon } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders the accordion root element and attaches a data-slot attribute for styling hooks.
+ *
+ * @param props - Props forwarded to the underlying root element.
+ * @returns A React element that renders the accordion root with the applied props and data-slot="accordion".
+ */
 function Accordion({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />
 }
 
+/**
+ * Wraps Radix's Accordion Item with default border styling and a data-slot attribute.
+ *
+ * @param className - Additional CSS class names to merge with the default "border-b last:border-b-0" classes
+ * @returns The rendered AccordionPrimitive.Item element with merged `className` and `data-slot="accordion-item"`
+ */
 function AccordionItem({
   className,
   ...props
@@ -25,6 +37,13 @@ function AccordionItem({
   )
 }
 
+/**
+ * Renders an accordion header trigger that displays its children and a chevron icon and toggles the accordion item open/closed.
+ *
+ * @param className - Additional CSS classes to merge with the component's default trigger styles.
+ * @param children - Trigger content rendered before the chevron icon.
+ * @returns The trigger element rendered inside an accordion header with a `data-slot="accordion-trigger"` attribute.
+ */
 function AccordionTrigger({
   className,
   children,
@@ -47,6 +66,15 @@ function AccordionTrigger({
   )
 }
 
+/**
+ * Renders an Accordion content panel using Radix's Content primitive with built-in animation, overflow handling, and inner padding.
+ *
+ * The component adds a data-slot of "accordion-content", applies open/closed animation classes and overflow-hidden, and wraps children in a padded inner container.
+ *
+ * @param className - Additional CSS classes applied to the inner content container.
+ * @param children - Content to display inside the accordion panel.
+ * @returns The rendered Accordion content element.
+ */
 function AccordionContent({
   className,
   children,

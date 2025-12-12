@@ -6,24 +6,51 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders the Radix Select root element with a standardized data-slot attribute.
+ *
+ * @returns The rendered Select root element with any provided props applied.
+ */
 function Select({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
 }
 
+/**
+ * Render a select group element that applies data-slot="select-group" and forwards all props.
+ *
+ * @returns A React element for the select group with the provided props applied.
+ */
 function SelectGroup({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
+/**
+ * Renders the selected value slot for a Select, delegating to Radix's SelectPrimitive.Value.
+ *
+ * The underlying element receives a `data-slot="select-value"` attribute and any props passed to this component are forwarded to the Radix primitive.
+ *
+ * @returns The rendered select value element with `data-slot="select-value"`.
+ */
 function SelectValue({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
+/**
+ * Render a styled select trigger with an optional small or default size and a chevron icon.
+ *
+ * Renders a SelectPrimitive.Trigger configured for this design system, exposing `data-size` and accepting additional props and className overrides.
+ *
+ * @param className - Additional class names to append to the trigger's base styling.
+ * @param size - Visual size of the trigger; `"default"` uses the standard height, `"sm"` uses a smaller height.
+ * @param children - Content rendered inside the trigger (typically the selected value).
+ * @returns A JSX element representing the select trigger with an embedded chevron icon.
+ */
 function SelectTrigger({
   className,
   size = "default",
@@ -50,6 +77,16 @@ function SelectTrigger({
   )
 }
 
+/**
+ * Render the dropdown content for the Select component.
+ *
+ * Accepts all Radix Select Content props and applies styling, scroll controls, and viewport sizing.
+ *
+ * @param position - Placement mode for the content; `"item-aligned"` by default, `"popper"` applies popper-style sizing and offsets.
+ * @param align - Horizontal alignment of the content relative to the trigger; `"center"` by default.
+ * @param className - Additional CSS classes appended to the content root.
+ * @returns The rendered Select content element.
+ */
 function SelectContent({
   className,
   children,
@@ -87,6 +124,12 @@ function SelectContent({
   )
 }
 
+/**
+ * Renders a styled label for the Select component.
+ *
+ * @param className - Additional class names to append to the label's default styling
+ * @returns The Select label element with composed styling and forwarded props
+ */
 function SelectLabel({
   className,
   ...props
@@ -100,6 +143,11 @@ function SelectLabel({
   )
 }
 
+/**
+ * Renders a styled select option with a built-in check indicator and item text for use inside the Select component.
+ *
+ * @returns A `SelectPrimitive.Item` element containing a selection indicator and the item's text content.
+ */
 function SelectItem({
   className,
   children,
@@ -127,6 +175,12 @@ function SelectItem({
   )
 }
 
+/**
+ * Render a separator element used within the Select components.
+ *
+ * @param className - Additional CSS class names to merge with the component's default separator styles
+ * @returns A Separator element with default select separator styling and any provided classes applied
+ */
 function SelectSeparator({
   className,
   ...props
@@ -140,6 +194,13 @@ function SelectSeparator({
   )
 }
 
+/**
+ * Renders the scroll-up control used inside the Select content.
+ *
+ * @param className - Additional class names to append to the button's default styles.
+ * @param props - Other props are forwarded to the underlying Radix ScrollUpButton.
+ * @returns A JSX element for the select's scroll-up button containing an up chevron icon.
+ */
 function SelectScrollUpButton({
   className,
   ...props
@@ -158,6 +219,13 @@ function SelectScrollUpButton({
   )
 }
 
+/**
+ * Renders a styled scroll-down control for a Select dropdown viewport.
+ *
+ * @param className - Additional CSS classes to apply to the button.
+ * @param props - Remaining props forwarded to the underlying Radix ScrollDownButton.
+ * @returns The scroll-down button element.
+ */
 function SelectScrollDownButton({
   className,
   ...props

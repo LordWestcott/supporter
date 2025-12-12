@@ -6,6 +6,12 @@ import { CircleIcon } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders a Radix radio group root with a consistent grid layout and a data-slot attribute.
+ *
+ * @param className - Additional class names merged with the default "grid gap-3" layout classes.
+ * @returns The configured RadioGroupPrimitive.Root element
+ */
 function RadioGroup({
   className,
   ...props
@@ -19,6 +25,12 @@ function RadioGroup({
   )
 }
 
+/**
+ * Render a styled radio group item with a centered circular indicator.
+ *
+ * @param className - Additional class names to append to the component's default styling
+ * @returns The radio item element with default styling and a centered circular indicator; all other props are forwarded to the underlying radio item
+ */
 function RadioGroupItem({
   className,
   ...props

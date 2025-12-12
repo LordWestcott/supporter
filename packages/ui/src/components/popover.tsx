@@ -5,18 +5,38 @@ import * as PopoverPrimitive from "@radix-ui/react-popover"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders a popover root element and forwards all received props to it.
+ *
+ * @param props - Props to apply to the popover root element
+ * @returns The rendered popover root element
+ */
 function Popover({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
+/**
+ * Renders a popover trigger element and forwards all received props to the underlying Radix Trigger.
+ *
+ * @param props - Props forwarded to the underlying PopoverPrimitive.Trigger component
+ * @returns A React element that renders the popover trigger with the provided props
+ */
 function PopoverTrigger({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
+/**
+ * Render styled popover content inside a portal.
+ *
+ * @param className - Additional CSS classes appended to the component's default styles.
+ * @param align - Positioning alignment of the content relative to the trigger (defaults to "center").
+ * @param sideOffset - Distance in pixels between the trigger and the content (defaults to 4).
+ * @returns The popover content element.
+ */
 function PopoverContent({
   className,
   align = "center",
@@ -39,6 +59,12 @@ function PopoverContent({
   )
 }
 
+/**
+ * Renders a Radix UI Popover Anchor with a `data-slot="popover-anchor"` attribute.
+ *
+ * @param props - Props forwarded to Radix Popover Anchor
+ * @returns The Popover Anchor element
+ */
 function PopoverAnchor({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {

@@ -24,6 +24,12 @@ type ChartContextProps = {
 
 const ChartContext = React.createContext<ChartContextProps | null>(null)
 
+/**
+ * Accesses the current chart context provided by a surrounding ChartContainer.
+ *
+ * @returns The ChartContextProps object (contains the chart `config`).
+ * @throws Error if called outside of a <ChartContainer /> provider.
+ */
 function useChart() {
   const context = React.useContext(ChartContext)
 
@@ -34,6 +40,15 @@ function useChart() {
   return context
 }
 
+/**
+ * Provides a chart-scoped container that supplies the given chart configuration via context, applies per-chart styling, and wraps children in a responsive Recharts container.
+ *
+ * @param id - Optional identifier used to build the chart's data-chart scope; when omitted a stable unique id is generated.
+ * @param config - ChartConfig that will be provided to descendants via ChartContext and used for generating per-series styles.
+ * @param children - The children to render inside Recharts' ResponsiveContainer.
+ * @param className - Additional class names applied to the container element.
+ * @returns A JSX element rendering the themed, responsive chart container with ChartContext set to the provided `config`.
+ */
 function ChartContainer({
   id,
   className,
@@ -104,6 +119,21 @@ ${colorConfig
 
 const ChartTooltip = RechartsPrimitive.Tooltip
 
+/**
+ * Render custom tooltip content for Recharts using the chart's ChartConfig to supply per-item labels, icons, and colors.
+ *
+ * @param indicator - Visual indicator style for each item (`"line" | "dot" | "dashed"`).
+ * @param hideLabel - When true, omit the tooltip header label.
+ * @param hideIndicator - When true, omit the colored indicator/shape for each payload item.
+ * @param label - Explicit label to display for the tooltip header; when omitted the component will derive a label from payload and config.
+ * @param labelFormatter - Optional formatter for the tooltip header; receives the derived label and the full payload.
+ * @param labelClassName - Additional className applied to the tooltip header element.
+ * @param formatter - Optional custom renderer for an individual payload item value; used instead of the default item layout when provided.
+ * @param color - Override color used for item indicators when present.
+ * @param nameKey - Key to use when resolving an item's name from the payload (falls back to payload fields).
+ * @param labelKey - Key to use when resolving the tooltip header label from the payload (falls back to payload fields).
+ * @returns A JSX element containing the formatted tooltip content, or `null` when the tooltip is inactive or has no payload.
+ */
 function ChartTooltipContent({
   active,
   payload,
@@ -252,6 +282,19 @@ function ChartTooltipContent({
 
 const ChartLegend = RechartsPrimitive.Legend
 
+/**
+ * Renders a horizontal chart legend using the active chart configuration.
+ *
+ * Renders an entry for each payload item (except items with `type: "none"`) showing either the configured icon
+ * or a color swatch and the item's configured label. Entries are centered and spacing adapts based on `verticalAlign`.
+ *
+ * @param className - Additional wrapper class names
+ * @param hideIcon - If `true`, forces the color swatch to be shown instead of any configured icon
+ * @param payload - Legend payload from Recharts; each payload entry becomes a legend item
+ * @param verticalAlign - Vertical alignment of the legend; influences top/bottom padding
+ * @param nameKey - Optional key to read the series key from each payload entry (falls back to `dataKey` or `"value"`)
+ * @returns A legend element for the given payload, or `null` when `payload` is empty
+ */
 function ChartLegendContent({
   className,
   hideIcon = false,
@@ -308,7 +351,19 @@ function ChartLegendContent({
   )
 }
 
-// Helper to extract item config from a payload.
+/**
+ * Resolve the chart item configuration for a given tooltip/legend payload entry.
+ *
+ * Determines an effective lookup key by checking, in order: `payload[key]` (when a string),
+ * `payload.payload[key]` (when a string), and finally the original `key`. Returns the matching
+ * entry from `config` for the resolved key, falling back to `config[key]`. If `payload` is not
+ * an object or no matching config entry exists, returns `undefined`.
+ *
+ * @param config - Mapping of chart item keys to their configuration objects
+ * @param payload - Payload object (or nested payload) from a tooltip/legend entry
+ * @param key - The key to resolve (commonly a data key or name field)
+ * @returns The resolved `ChartConfig` entry for the payload item, or `undefined`
+ */
 function getPayloadConfigFromPayload(
   config: ChartConfig,
   payload: unknown,

@@ -44,6 +44,12 @@ type SidebarContextProps = {
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
+/**
+ * Retrieve the current sidebar context value from the nearest SidebarProvider.
+ *
+ * @returns The sidebar context object containing state and controls (see `SidebarContextProps`).
+ * @throws Error if called outside of a `SidebarProvider`.
+ */
 function useSidebar() {
   const context = React.useContext(SidebarContext);
   if (!context) {
@@ -53,6 +59,20 @@ function useSidebar() {
   return context;
 }
 
+/**
+ * Provides sidebar state and controls to descendants and renders a layout wrapper for sidebar-related UI.
+ *
+ * The provider supplies expanded/collapsed state, mobile-specific open state, setters, and a toggle function
+ * via SidebarContext. It persists the desktop open state to a cookie and registers a global keyboard shortcut
+ * (Ctrl/Cmd + b) to toggle the sidebar. Renders children inside a wrapper that exposes CSS variables used by the sidebar.
+ *
+ * @param defaultOpen - Initial desktop open state when the component is uncontrolled; defaults to `true`.
+ * @param open - Controlled desktop open state. If provided, the provider delegates desktop open updates to this prop.
+ * @param onOpenChange - Callback invoked when the desktop open state should change (used for controlled mode).
+ * @param className - Additional CSS class names applied to the outer wrapper.
+ * @param style - Inline styles applied to the outer wrapper; CSS variables `--sidebar-width` and `--sidebar-width-icon` are set by the provider and merged with this object.
+ * @returns The provider element that wraps children with SidebarContext and tooltip provider.
+ */
 function SidebarProvider({
   defaultOpen = true,
   open: openProp,
@@ -151,6 +171,17 @@ function SidebarProvider({
   );
 }
 
+/**
+ * Renders a responsive, configurable sidebar and its layout placeholders.
+ *
+ * Renders a static sidebar when `collapsible` is "none"; on mobile it renders a slide-over sheet; on desktop it renders the layout gap and a fixed sidebar container that supports `side`, `variant`, and `collapsible` behaviors.
+ *
+ * @param side - Which side of the viewport the sidebar is anchored: "left" or "right".
+ * @param variant - Visual/layout variant: "sidebar" (default), "floating" (rounded/raised), or "inset" (embedded with padding).
+ * @param collapsible - Collapsing behaviour: "offcanvas" hides the panel off-screen, "icon" reduces to an icon rail, or "none" disables collapsing and renders a static panel.
+ * @param className - Additional class names applied to the top-level sidebar container(s).
+ * @returns The sidebar element appropriate for the current viewport and configuration, containing the provided children.
+ */
 function Sidebar({
   side = "left",
   variant = "sidebar",
@@ -253,6 +284,14 @@ function Sidebar({
   );
 }
 
+/**
+ * Renders a compact button that toggles the sidebar.
+ *
+ * The provided `onClick` handler, if any, is invoked first; afterwards the sidebar toggle action runs.
+ *
+ * @param onClick - Optional click handler that will be called with the click event before the sidebar is toggled
+ * @returns A Button element wired to toggle the sidebar when clicked
+ */
 function SidebarTrigger({
   className,
   onClick,
@@ -279,6 +318,10 @@ function SidebarTrigger({
   );
 }
 
+/**
+ * Renders an interactive rail button that toggles the sidebar.
+ *
+ * @returns A button element that toggles the sidebar when activated. */
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar();
 
@@ -304,6 +347,14 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   );
 }
 
+/**
+ * Main content container adjusted for the "inset" sidebar variant.
+ *
+ * Applies responsive margins, rounding, and shadow when the sibling sidebar variant is `inset`,
+ * and shifts layout when the sidebar is collapsed. Accepts standard `main` element props.
+ *
+ * @returns A `<main>` element styled to accommodate the inset sidebar variant.
+ */
 function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
@@ -318,6 +369,12 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   );
 }
 
+/**
+ * Styled input component configured for use inside the sidebar.
+ *
+ * @param props - All props are forwarded to the underlying `Input` component; commonly used props include `className`, `value`, `onChange`, and other standard input attributes.
+ * @returns A rendered `Input` element with sidebar-specific attributes and styling (`data-slot="sidebar-input"`, `data-sidebar="input"`, and sidebar height/width classes).
+ */
 function SidebarInput({
   className,
   ...props
@@ -332,6 +389,16 @@ function SidebarInput({
   );
 }
 
+/**
+ * Renders a styled header container for the sidebar.
+ *
+ * Applies the `data-slot="sidebar-header"` and `data-sidebar="header"` attributes,
+ * merges `className` with the default layout and spacing classes, and forwards
+ * remaining props to the underlying `div`.
+ *
+ * @param className - Additional class names to merge with the default classes
+ * @param props - Other standard `div` props that are forwarded to the element
+ */
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -343,6 +410,13 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * Renders the sidebar footer slot.
+ *
+ * @param className - Additional CSS class names to apply to the footer container
+ * @param props - Passed-through props are applied to the root `div`
+ * @returns The footer container element for use inside a Sidebar
+ */
 function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -354,6 +428,11 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * Renders a styled separator configured for use inside the sidebar.
+ *
+ * @returns A `Separator` element with sidebar-specific data attributes and styling
+ */
 function SidebarSeparator({
   className,
   ...props
@@ -368,6 +447,14 @@ function SidebarSeparator({
   );
 }
 
+/**
+ * Renders the primary scrollable content area inside the sidebar.
+ *
+ * The element exposes styling hooks via `data-slot="sidebar-content"` and `data-sidebar="content"`,
+ * accepts standard div props, and merges any provided `className` with default layout and overflow classes.
+ *
+ * @returns The sidebar content container element
+ */
 function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -382,6 +469,13 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * Renders a sidebar group container used to group related sidebar items.
+ *
+ * @param className - Additional CSS class names applied to the container.
+ * @param props - Additional div attributes forwarded to the container.
+ * @returns The sidebar group container element.
+ */
 function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -393,6 +487,15 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * Render a labeled header for a grouped section inside the sidebar.
+ *
+ * Renders either a Slot (when `asChild` is true) or a `div` with sidebar-specific data attributes and classes that handle styling and collapsed/expanded behavior.
+ *
+ * @param asChild - If `true`, render the provided child element via `Slot` instead of a `div`.
+ * @param className - Additional class names to apply to the rendered element.
+ * @returns The rendered label element with `data-slot="sidebar-group-label"` and styling hooks for the sidebar.
+ */
 function SidebarGroupLabel({
   className,
   asChild = false,
@@ -414,6 +517,15 @@ function SidebarGroupLabel({
   );
 }
 
+/**
+ * Renders a positioned action button inside a sidebar group.
+ *
+ * The component places an interactive control at the group's top-right, forwards standard button props to the rendered element, and supports rendering a custom child element via `asChild`. When the group's collapsible state is `icon`, the action is hidden. On small screens the clickable area is increased for easier tapping.
+ *
+ * @param asChild - If `true`, renders the child element provided via a slot instead of a native `button`.
+ * @param className - Additional class names applied to the rendered element.
+ * @returns The rendered action button element.
+ */
 function SidebarGroupAction({
   className,
   asChild = false,
@@ -437,6 +549,11 @@ function SidebarGroupAction({
   );
 }
 
+/**
+ * Renders the content area for a sidebar group.
+ *
+ * @returns A `div` element used as the sidebar group's content slot with default text sizing; additional `div` props and `className` are forwarded to the element.
+ */
 function SidebarGroupContent({
   className,
   ...props
@@ -451,6 +568,14 @@ function SidebarGroupContent({
   );
 }
 
+/**
+ * Renders a vertical list container for sidebar menu items.
+ *
+ * The returned `ul` element includes layout classes and `data-slot`/`data-sidebar`
+ * attributes used for styling and composition within the sidebar.
+ *
+ * @returns The `ul` element that wraps sidebar menu items
+ */
 function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
@@ -462,6 +587,12 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   );
 }
 
+/**
+ * Renders a list item configured as a sidebar menu item slot.
+ *
+ * @param props - Props forwarded to the underlying `li` element. The `className` prop is merged with internal sidebar menu item classes.
+ * @returns The rendered `li` element representing a sidebar menu item
+ */
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
@@ -495,6 +626,17 @@ const sidebarMenuButtonVariants = cva(
   }
 );
 
+/**
+ * Render a sidebar menu button with variant and size styling and an optional tooltip.
+ *
+ * @param asChild - If true, renders a Slot to pass props to a child element instead of a native `button`.
+ * @param isActive - Marks the button as active for styling.
+ * @param variant - Visual variant to apply (e.g., "default" or "outline").
+ * @param size - Size variant to apply (e.g., "default", "sm").
+ * @param tooltip - If provided, shows a tooltip; may be a string or props for `TooltipContent`.
+ * @param className - Additional class names to apply to the button.
+ * @returns The rendered menu button element (a `button` or `Slot`-wrapped child). When `tooltip` is provided the button is wrapped in a `Tooltip` with a `TooltipContent` that is hidden when the sidebar is expanded or on mobile.
+ */
 function SidebarMenuButton({
   asChild = false,
   isActive = false,
@@ -545,6 +687,13 @@ function SidebarMenuButton({
   );
 }
 
+/**
+ * Renders an action control positioned inside a sidebar menu item.
+ *
+ * @param asChild - When `true`, uses a Slot to render the provided child element instead of a native `button`.
+ * @param showOnHover - When `true`, the action is hidden by default and becomes visible on hover, focus, or when the parent menu item is active/open.
+ * @returns The rendered sidebar menu action element suitable for placement inside a `SidebarMenuItem`.
+ */
 function SidebarMenuAction({
   className,
   asChild = false,
@@ -577,6 +726,14 @@ function SidebarMenuAction({
   );
 }
 
+/**
+ * Renders a right-aligned badge used inside a sidebar menu item.
+ *
+ * The element is placed in the menu item's badge slot and is visually positioned at the right edge of the item.
+ * It responds to surrounding menu item state (hover/active/size) and is hidden when the sidebar is in the "icon" collapsible mode.
+ *
+ * @returns The rendered badge element for use inside a sidebar menu item.
+ */
 function SidebarMenuBadge({
   className,
   ...props
@@ -599,6 +756,13 @@ function SidebarMenuBadge({
   );
 }
 
+/**
+ * Renders a skeleton placeholder for a sidebar menu item.
+ *
+ * @param showIcon - If `true`, render a square skeleton where an icon would appear.
+ * @param className - Additional class names applied to the root container.
+ * @returns A `div` element containing an optional icon skeleton and a text skeleton with a randomized width to simulate loading.
+ */
 function SidebarMenuSkeleton({
   className,
   showIcon = false,
@@ -637,6 +801,14 @@ function SidebarMenuSkeleton({
   );
 }
 
+/**
+ * Renders a nested submenu container within the sidebar.
+ *
+ * The element includes left-border, indentation, and spacing styles and is hidden when the sidebar
+ * is collapsed to the `icon` state.
+ *
+ * @returns A `<ul>` element styled as a nested sidebar submenu.
+ */
 function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
@@ -652,6 +824,12 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   );
 }
 
+/**
+ * Renders a list-item wrapper used for sidebar submenu entries.
+ *
+ * @param className - Additional CSS classes to apply to the list item
+ * @returns The `<li>` element serving as a submenu item container
+ */
 function SidebarMenuSubItem({
   className,
   ...props
@@ -666,6 +844,15 @@ function SidebarMenuSubItem({
   );
 }
 
+/**
+ * Renders a styled submenu link/button for the sidebar with optional slot-based rendering and size/active variants.
+ *
+ * @param asChild - If true, render a `Slot` so the caller can provide the root element; otherwise render an `a` element.
+ * @param size - Visual size variant: `"sm"` for smaller text, `"md"` for default text.
+ * @param isActive - Apply active styling when true.
+ * @param className - Additional CSS class names merged into the component.
+ * @returns A React element representing the sidebar submenu button.
+ */
 function SidebarMenuSubButton({
   asChild = false,
   size = "md",

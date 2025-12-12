@@ -73,6 +73,15 @@ const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue
 )
 
+/**
+ * Provides a form item container and exposes a generated unique `id` to descendants via FormItemContext.
+ *
+ * The component renders a div (data-slot="form-item") and forwards all received div props to that element.
+ *
+ * @param className - Additional CSS class names merged with the component's default classes
+ * @param props - Other props forwarded to the underlying div element
+ * @returns The rendered form item element with a provided context value `{ id }`
+ */
 function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   const id = React.useId()
 
@@ -87,6 +96,14 @@ function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders a label associated with the current FormField and reflects its validation state.
+ *
+ * The rendered label is linked to the field's input via `htmlFor` and exposes a `data-error`
+ * attribute when the field has a validation error.
+ *
+ * @returns The label element bound to the current form field with its error state reflected.
+ */
 function FormLabel({
   className,
   ...props
@@ -104,6 +121,12 @@ function FormLabel({
   )
 }
 
+/**
+ * Renders a Radix Slot wired to the current form field's IDs and error state.
+ *
+ * @param props - Props forwarded to the underlying Slot element
+ * @returns A Slot element with `id` set to the form item id, `aria-describedby` set to the description id (and message id when there is an error), `aria-invalid` reflecting whether the field has an error, and all other props forwarded.
+ */
 function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
 
@@ -122,6 +145,13 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
   )
 }
 
+/**
+ * Render the description paragraph for the current form field.
+ *
+ * Renders a paragraph element linked to the field's description id and marked with `data-slot="form-description"`.
+ *
+ * @returns A paragraph element with its `id` set to the field description id and merged `className`/props.
+ */
 function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   const { formDescriptionId } = useFormField()
 
@@ -135,6 +165,14 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/**
+ * Renders a field-level message: validation error when present, otherwise the provided children.
+ *
+ * If neither an error message nor children are present, nothing is rendered.
+ *
+ * @param className - Additional CSS classes applied to the message element
+ * @returns The message paragraph element or `null` when there is no content to display
+ */
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField()
   const body = error ? String(error?.message ?? "") : props.children

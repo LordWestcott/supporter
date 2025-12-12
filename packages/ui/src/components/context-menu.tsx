@@ -6,12 +6,25 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Provides the root container for a context menu.
+ *
+ * Renders the underlying ContextMenu root element with all received props and assigns a `data-slot="context-menu"`.
+ *
+ * @returns The context menu root element with forwarded props and `data-slot="context-menu"`.
+ */
 function ContextMenu({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
 }
 
+/**
+ * Renders the trigger element that opens the context menu.
+ *
+ * @param props - Props forwarded to the trigger element
+ * @returns The trigger element with a `data-slot="context-menu-trigger"` attribute
+ */
 function ContextMenuTrigger({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
@@ -20,6 +33,11 @@ function ContextMenuTrigger({
   )
 }
 
+/**
+ * Renders a grouping container for related context menu items.
+ *
+ * @returns The rendered context menu group element with a `data-slot="context-menu-group"` attribute.
+ */
 function ContextMenuGroup({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Group>) {
@@ -28,6 +46,12 @@ function ContextMenuGroup({
   )
 }
 
+/**
+ * Portal wrapper that renders menu content into a Radix context menu portal and sets a `data-slot` attribute.
+ *
+ * @param props - Props forwarded to `ContextMenuPrimitive.Portal`
+ * @returns The rendered `ContextMenuPrimitive.Portal` element with `data-slot="context-menu-portal"`
+ */
 function ContextMenuPortal({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Portal>) {
@@ -36,12 +60,26 @@ function ContextMenuPortal({
   )
 }
 
+/**
+ * Sub-menu container used for nested context menus.
+ *
+ * @param props - Props forwarded to the underlying context menu Sub primitive
+ * @returns A React element rendering the sub-menu with a `data-slot="context-menu-sub"` attribute
+ */
 function ContextMenuSub({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
   return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />
 }
 
+/**
+ * Group radio items inside a context menu and attach a stable `data-slot` attribute.
+ *
+ * Renders a radio-group element suitable for use in the context menu; accepts the same props
+ * as the underlying Radix `ContextMenuPrimitive.RadioGroup`.
+ *
+ * @returns The rendered radio group element with `data-slot="context-menu-radio-group"`.
+ */
 function ContextMenuRadioGroup({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>) {
@@ -53,6 +91,13 @@ function ContextMenuRadioGroup({
   )
 }
 
+/**
+ * Trigger element for opening a nested context menu that renders its children and a right chevron indicator.
+ *
+ * @param className - Optional additional CSS classes applied to the trigger
+ * @param inset - When `true`, applies inset styling (increased left padding)
+ * @returns A configured ContextMenuPrimitive.SubTrigger element that forwards remaining props and displays a chevron on the right
+ */
 function ContextMenuSubTrigger({
   className,
   inset,
@@ -77,6 +122,13 @@ function ContextMenuSubTrigger({
   )
 }
 
+/**
+ * Content container for a nested (sub) context menu.
+ *
+ * @param className - Additional CSS classes to merge with the component's default styles.
+ * @param props - All other props forwarded to Radix's `ContextMenuPrimitive.SubContent`.
+ * @returns The rendered `SubContent` element with the component's styling and `data-slot="context-menu-sub-content"`.
+ */
 function ContextMenuSubContent({
   className,
   ...props
@@ -93,6 +145,11 @@ function ContextMenuSubContent({
   )
 }
 
+/**
+ * Renders the context menu's content inside a portal and applies themed styling and a `data-slot` attribute.
+ *
+ * @returns The rendered content element for the context menu
+ */
 function ContextMenuContent({
   className,
   ...props
@@ -111,6 +168,13 @@ function ContextMenuContent({
   )
 }
 
+/**
+ * Renders a styled context menu item with optional inset spacing and a visual variant.
+ *
+ * @param inset - If true, applies inset padding to align the item with grouped or indented items.
+ * @param variant - Visual variant of the item; `"destructive"` applies destructive styling, `"default"` applies the standard styling.
+ * @returns The rendered context menu item element.
+ */
 function ContextMenuItem({
   className,
   inset,
@@ -134,6 +198,14 @@ function ContextMenuItem({
   )
 }
 
+/**
+ * Renders a checkbox-style item inside the context menu.
+ *
+ * @param className - Additional CSS classes applied to the root element
+ * @param children - Content displayed within the menu item
+ * @param checked - Whether the checkbox item is checked
+ * @returns A JSX element representing a context menu checkbox item
+ */
 function ContextMenuCheckboxItem({
   className,
   children,
@@ -160,6 +232,11 @@ function ContextMenuCheckboxItem({
   )
 }
 
+/**
+ * Renders a context-menu radio item that displays a circular selection indicator and accepts styling and interaction props.
+ *
+ * @returns A JSX element representing a radio-enabled context menu item with an inline circular indicator and forwarded props
+ */
 function ContextMenuRadioItem({
   className,
   children,
@@ -184,6 +261,12 @@ function ContextMenuRadioItem({
   )
 }
 
+/**
+ * Label used inside the context menu that optionally applies inset spacing.
+ *
+ * @param inset - When `true`, adds increased left padding for inset layout.
+ * @returns A React element representing a styled context menu label
+ */
 function ContextMenuLabel({
   className,
   inset,
@@ -204,6 +287,11 @@ function ContextMenuLabel({
   )
 }
 
+/**
+ * Renders a horizontal divider between context menu items.
+ *
+ * @returns A horizontal separator element for the context menu.
+ */
 function ContextMenuSeparator({
   className,
   ...props
@@ -217,6 +305,11 @@ function ContextMenuSeparator({
   )
 }
 
+/**
+ * Renders a right-aligned shortcut label for a context menu item.
+ *
+ * @returns A `span` element styled and marked with `data-slot="context-menu-shortcut"` containing the shortcut text
+ */
 function ContextMenuShortcut({
   className,
   ...props

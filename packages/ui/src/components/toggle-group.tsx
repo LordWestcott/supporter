@@ -17,6 +17,17 @@ const ToggleGroupContext = React.createContext<
   spacing: 0,
 })
 
+/**
+ * Renders a toggle group wrapper that provides variant, size, and spacing to its items.
+ *
+ * The component renders a Radix ToggleGroup root, sets data attributes and a CSS `--gap` variable,
+ * and exposes `{ variant, size, spacing }` via context for descendant items.
+ *
+ * @param variant - Visual variant to apply to the group and its items (provided to context).
+ * @param size - Visual size to apply to the group and its items (provided to context).
+ * @param spacing - Gap between toggle items in CSS units; also surfaced to items via context. Defaults to `0`.
+ * @returns The rendered ToggleGroup root element.
+ */
 function ToggleGroup({
   className,
   variant,
@@ -48,6 +59,14 @@ function ToggleGroup({
   )
 }
 
+/**
+ * Renders a styled toggle group item that takes its `variant`, `size`, and `spacing`
+ * from the surrounding ToggleGroup context when available, otherwise from the provided props.
+ *
+ * @param variant - Visual variant to apply; ignored when the parent ToggleGroup provides a variant.
+ * @param size - Size to apply; ignored when the parent ToggleGroup provides a size.
+ * @returns A JSX element for a toggle group item with context-aware variant, size, and spacing applied.
+ */
 function ToggleGroupItem({
   className,
   children,

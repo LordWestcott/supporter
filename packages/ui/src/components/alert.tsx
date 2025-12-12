@@ -19,6 +19,13 @@ const alertVariants = cva(
   }
 )
 
+/**
+ * Renders an alert container element with variant-based styling.
+ *
+ * @param className - Additional CSS class names to apply to the container
+ * @param variant - Visual variant for the alert; accepts `"default"` or `"destructive"`. Defaults to `"default"`.
+ * @returns A JSX element representing the alert container (a `div` with `role="alert"` and `data-slot="alert"`).
+ */
 function Alert({
   className,
   variant,
@@ -34,6 +41,11 @@ function Alert({
   )
 }
 
+/**
+ * Renders the alert title slot with fixed layout and typography styles.
+ *
+ * @returns A `div` element with `data-slot="alert-title"` and composed title styling
+ */
 function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -47,6 +59,13 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders the alert description slot with preset typography and layout classes.
+ *
+ * @param className - Additional class names to merge with the component's default styles
+ * @param props - Additional props are forwarded to the underlying `div` element
+ * @returns A `div` element representing the alert description with composed classes and forwarded props
+ */
 function AlertDescription({
   className,
   ...props

@@ -6,6 +6,15 @@ import { CheckIcon } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders a styled checkbox component built on Radix UI's Checkbox primitives.
+ *
+ * The component composes default UI styles with an optional `className`, forwards all received
+ * props to `CheckboxPrimitive.Root`, and renders a centered check icon for the checked state.
+ *
+ * @param className - Additional CSS class names merged with the component's default styles
+ * @returns The rendered checkbox element
+ */
 function Checkbox({
   className,
   ...props

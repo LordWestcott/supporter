@@ -5,6 +5,16 @@ import * as ProgressPrimitive from "@radix-ui/react-progress"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders a horizontal progress bar reflecting a value between 0 and 100.
+ *
+ * The `value` controls the filled portion; if `value` is `undefined` it is treated as 0.
+ *
+ * @param className - Optional additional CSS classes applied to the progress container
+ * @param value - Progress percentage where 0 means empty and 100 means full
+ * @param props - Additional props are forwarded to the underlying progress root element
+ * @returns A React element representing the progress bar
+ */
 function Progress({
   className,
   value,

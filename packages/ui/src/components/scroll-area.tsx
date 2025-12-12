@@ -5,6 +5,14 @@ import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders a styled scrollable container built on Radix UI ScrollArea primitives.
+ *
+ * @param className - Additional CSS classes appended to the root container
+ * @param children - Content rendered inside the scroll viewport
+ * @param props - All other props are forwarded to `ScrollAreaPrimitive.Root`
+ * @returns The composed ScrollArea root element containing a viewport, scrollbar, and corner
+ */
 function ScrollArea({
   className,
   children,
@@ -28,6 +36,16 @@ function ScrollArea({
   )
 }
 
+/**
+ * Render a styled ScrollArea scrollbar with configurable orientation.
+ *
+ * The component wraps Radix's ScrollAreaScrollbar and provides default styling
+ * for vertical and horizontal layouts, including an inner thumb element.
+ *
+ * @param className - Optional additional CSS classes to merge with the component's defaults
+ * @param orientation - Layout orientation of the scrollbar; `"vertical"` or `"horizontal"`. Defaults to `"vertical"`.
+ * @returns A React element representing a scrollbar suitable for use inside a ScrollArea.
+ */
 function ScrollBar({
   className,
   orientation = "vertical",

@@ -5,6 +5,17 @@ import * as SwitchPrimitive from "@radix-ui/react-switch"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Render a styled toggle switch built on Radix UI's Switch primitive.
+ *
+ * The component forwards all received props to the underlying Switch root and applies
+ * a default set of visual styles that can be extended via `className`. It includes
+ * data-slot attributes on the root and thumb for testing or integration hooks.
+ *
+ * @param className - Additional class names to merge with the component's default styles
+ * @param props - Props forwarded to the underlying Radix `SwitchPrimitive.Root`
+ * @returns A JSX element representing the styled switch component
+ */
 function Switch({
   className,
   ...props

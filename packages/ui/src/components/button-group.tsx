@@ -21,6 +21,13 @@ const buttonGroupVariants = cva(
   }
 )
 
+/**
+ * Group container that arranges and styles a set of buttons according to the specified orientation.
+ *
+ * @param className - Additional CSS class names to merge with the component's computed classes
+ * @param orientation - Layout orientation for the group; `"horizontal"` or `"vertical"`
+ * @returns A `div` element with `role="group"`, `data-slot="button-group"`, and variant classes applied for the given orientation
+ */
 function ButtonGroup({
   className,
   orientation,
@@ -37,6 +44,13 @@ function ButtonGroup({
   )
 }
 
+/**
+ * Renders a styled container for button-group text or content, using a `div` by default.
+ *
+ * @param className - Additional CSS classes to append to the default styling
+ * @param asChild - When true, renders a Radix `Slot` so a custom element can be used as the wrapper
+ * @returns The rendered wrapper element (a `div` or a `Slot`) with button-group text styles applied
+ */
 function ButtonGroupText({
   className,
   asChild = false,
@@ -57,6 +71,12 @@ function ButtonGroupText({
   )
 }
 
+/**
+ * Renders a Separator styled for use inside a ButtonGroup.
+ *
+ * @param orientation - The separator orientation, either `"vertical"` or `"horizontal"`. Defaults to `"vertical"`.
+ * @returns The Separator element with ButtonGroup-specific classes and attributes applied.
+ */
 function ButtonGroupSeparator({
   className,
   orientation = "vertical",

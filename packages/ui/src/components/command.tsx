@@ -13,6 +13,11 @@ import {
   DialogTitle,
 } from "@workspace/ui/components/dialog"
 
+/**
+ * Renders a styled command container with default layout, sizing, rounded corners, and a data-slot attribute.
+ *
+ * @returns A CommandPrimitive element with default styles and the provided `className` merged into its class list.
+ */
 function Command({
   className,
   ...props
@@ -29,6 +34,20 @@ function Command({
   )
 }
 
+/**
+ * Render a Dialog containing a styled command palette with accessible metadata.
+ *
+ * Renders a Dialog whose content is a Command wrapper; includes a screen-reader-only
+ * header with the provided title and description and forwards remaining Dialog props.
+ *
+ * @param title - Dialog title used for accessibility (default: "Command Palette")
+ * @param description - Dialog description used for accessibility (default: "Search for a command to run...")
+ * @param children - Command subtree to render inside the palette
+ * @param className - Additional classes applied to the DialogContent container
+ * @param showCloseButton - Whether to show the DialogContent close button (default: true)
+ * @param props - Additional Dialog props that are forwarded to the Dialog component
+ * @returns The Dialog React element containing the command palette
+ */
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
@@ -60,6 +79,13 @@ function CommandDialog({
   )
 }
 
+/**
+ * Render a styled command-palette input with a leading search icon and transparent background.
+ *
+ * Renders a wrapper containing a search icon and a CommandPrimitive.Input, and forwards all received props to the underlying input component.
+ *
+ * @returns The rendered command input element
+ */
 function CommandInput({
   className,
   ...props
@@ -82,6 +108,12 @@ function CommandInput({
   )
 }
 
+/**
+ * Styled wrapper around `CommandPrimitive.List` that provides a scrollable list area
+ * constrained for use inside the command palette.
+ *
+ * @returns The rendered `CommandPrimitive.List` element with max-height, vertical scrolling, and `data-slot="command-list"`.
+ */
 function CommandList({
   className,
   ...props
@@ -98,6 +130,12 @@ function CommandList({
   )
 }
 
+/**
+ * Renders a styled empty-state element for the command palette.
+ *
+ * @param props - Props forwarded to the underlying `CommandPrimitive.Empty` element.
+ * @returns The rendered `CommandPrimitive.Empty` element with default styling and `data-slot="command-empty"`.
+ */
 function CommandEmpty({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
@@ -110,6 +148,12 @@ function CommandEmpty({
   )
 }
 
+/**
+ * Renders a styled wrapper around cmdk's CommandPrimitive.Group.
+ *
+ * @param className - Additional CSS class names to merge with the component's default styles.
+ * @returns The rendered CommandPrimitive.Group element with preset styling and merged `className`.
+ */
 function CommandGroup({
   className,
   ...props
@@ -126,6 +170,11 @@ function CommandGroup({
   )
 }
 
+/**
+ * Renders a styled divider used between command palette groups or items.
+ *
+ * @returns A <CommandPrimitive.Separator> element with `data-slot="command-separator"` and default separator styling; additional props are forwarded to the underlying element.
+ */
 function CommandSeparator({
   className,
   ...props
@@ -139,6 +188,14 @@ function CommandSeparator({
   )
 }
 
+/**
+ * Renders a styled command palette item for use inside the Command components.
+ *
+ * Merges the provided `className` with default surface and state styles and forwards all other props to `CommandPrimitive.Item`.
+ *
+ * @param className - Additional CSS class names to apply to the item
+ * @returns A `CommandPrimitive.Item` element with the component's default styling and forwarded props
+ */
 function CommandItem({
   className,
   ...props
@@ -155,6 +212,14 @@ function CommandItem({
   )
 }
 
+/**
+ * Renders a right-aligned keyboard shortcut label for a command item.
+ *
+ * The element is a styled `span` with `data-slot="command-shortcut"` for placement
+ * inside command items and a compact, monospace-like appearance.
+ *
+ * @returns The rendered `span` used to display a command shortcut. 
+ */
 function CommandShortcut({
   className,
   ...props
