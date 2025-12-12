@@ -3,6 +3,7 @@
     "type": "module",
     "scripts": {
         "dev": "concurrently --names \"convex,svix\" --prefix-colors \"blue,green\" \"convex dev\" \"svix listen http://127.0.0.1:3211/clerk-users-webhook\"",
+        "dev:convexonly": "convex dev",
         "setup": "convex dev --until-success"
     },
     "exports": {
