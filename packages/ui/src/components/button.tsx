@@ -36,6 +36,14 @@ const buttonVariants = cva(
   }
 )
 
+/**
+ * Render a configurable Button component that applies visual variants and sizes.
+ *
+ * @param variant - Visual style variant to apply (e.g., "default", "destructive", "outline", "secondary", "ghost", "link")
+ * @param size - Size preset to apply (e.g., "default", "sm", "lg", "icon", "icon-sm", "icon-lg")
+ * @param asChild - If true, render the provided child element (using `Slot`) instead of a native `button`
+ * @returns The rendered React element: a styled `button` by default or the provided child element when `asChild` is true
+ */
 function Button({
   className,
   variant = "default",

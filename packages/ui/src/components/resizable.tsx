@@ -6,6 +6,12 @@ import * as ResizablePrimitive from "react-resizable-panels"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Styled wrapper around the resizable PanelGroup that applies default layout classes and forwards all props.
+ *
+ * @param className - Additional class names to merge with the component's default layout styles
+ * @returns The rendered PanelGroup element with applied default styling and forwarded props
+ */
 function ResizablePanelGroup({
   className,
   ...props
@@ -22,12 +28,26 @@ function ResizablePanelGroup({
   )
 }
 
+/**
+ * Renders a resizable layout panel with a consistent `data-slot` attribute.
+ *
+ * Forwards all received props to the rendered panel element.
+ *
+ * @returns A JSX element for a resizable panel with `data-slot="resizable-panel"`.
+ */
 function ResizablePanel({
   ...props
 }: React.ComponentProps<typeof ResizablePrimitive.Panel>) {
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />
 }
 
+/**
+ * Render a resizable panel handle with an optional centered grip icon.
+ *
+ * @param withHandle - Whether to include the small grip icon inside the handle.
+ * @param className - Additional CSS class names to apply to the handle container.
+ * @returns The rendered resize-handle element for use inside a resizable PanelGroup.
+ */
 function ResizableHandle({
   withHandle,
   className,

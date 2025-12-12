@@ -5,6 +5,14 @@ import * as SeparatorPrimitive from "@radix-ui/react-separator"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Render a styled separator element with configurable orientation and decorative behavior.
+ *
+ * @param className - Additional CSS class names to apply to the separator.
+ * @param orientation - Separator orientation, either "horizontal" or "vertical". Defaults to "horizontal".
+ * @param decorative - If `true`, marks the separator as decorative for assistive technologies. Defaults to `true`.
+ * @returns A React element representing the configured separator.
+ */
 function Separator({
   className,
   orientation = "horizontal",

@@ -28,6 +28,14 @@ const toggleVariants = cva(
   }
 )
 
+/**
+ * A styled Toggle button component built on Radix UI's TogglePrimitive.Root.
+ *
+ * @param className - Additional CSS classes to merge with the component's variant classes.
+ * @param variant - Visual variant to apply (e.g., `"default"`, `"outline"`).
+ * @param size - Size variant to apply (e.g., `"sm"`, `"default"`, `"lg"`).
+ * @returns A JSX element rendering a TogglePrimitive.Root with variant-driven and merged classes.
+ */
 function Toggle({
   className,
   variant,

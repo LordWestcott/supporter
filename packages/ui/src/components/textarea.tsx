@@ -2,6 +2,13 @@ import * as React from "react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Render a textarea with the component's default UI classes and optional additional classes; all other textarea props are forwarded to the native element.
+ *
+ * @param className - Optional additional CSS classes appended to the default class list.
+ * @param props - Remaining native textarea props that are spread onto the element.
+ * @returns The rendered textarea element.
+ */
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
     <textarea

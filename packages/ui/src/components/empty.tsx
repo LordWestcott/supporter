@@ -2,6 +2,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders a styled container for empty states.
+ *
+ * @param className - Additional CSS classes to merge with the component's default styles
+ * @param props - Other props are forwarded to the underlying `div` element
+ * @returns The `div` element used as the empty-state wrapper
+ */
 function Empty({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -15,6 +22,12 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders the header area for an empty-state layout.
+ *
+ * @param className - Additional class names to merge with the component's base styles
+ * @returns A div element configured as the empty-header slot with centered header styling
+ */
 function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -43,6 +56,12 @@ const emptyMediaVariants = cva(
   }
 )
 
+/**
+ * Renders a styled container for empty-state media or icons with variant-driven styling.
+ *
+ * @param variant - Visual variant to apply: `"default"` (transparent layout) or `"icon"` (centered icon with muted background and rounded container).
+ * @returns The div element used as the empty-state media/icon slot with appropriate classes and data attributes.
+ */
 function EmptyMedia({
   className,
   variant = "default",
@@ -58,6 +77,13 @@ function EmptyMedia({
   )
 }
 
+/**
+ * Renders the title area for an empty-state component.
+ *
+ * Renders a div with data-slot="empty-title" and default title typography classes; accepts and applies additional props and className.
+ *
+ * @returns A div element used as the empty-state title with base title styling and any provided classes/props
+ */
 function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -68,6 +94,15 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders the description area for an empty state.
+ *
+ * Applies muted text styling and link-specific styles (underline, hover color, underline offset),
+ * and forwards any additional props to the underlying element.
+ *
+ * @param className - Additional CSS classes to merge with the component's default classes
+ * @returns A div with data-slot="empty-description" containing the provided children and styling
+ */
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
@@ -81,6 +116,11 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/**
+ * Renders a centered container for empty-state content.
+ *
+ * @returns A div element serving as the empty-state content container with layout and typography classes applied.
+ */
 function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

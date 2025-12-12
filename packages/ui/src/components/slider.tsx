@@ -5,6 +5,19 @@ import * as SliderPrimitive from "@radix-ui/react-slider"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * A Radix-based Slider component that renders a track, filled range, and one thumb per value.
+ *
+ * Computes the effective value array from `value`, `defaultValue`, or `[min, max]` and renders
+ * a SliderPrimitive.Root containing Track, Range, and a Thumb for each computed value.
+ *
+ * @param className - Additional CSS class names applied to the root element
+ * @param defaultValue - Initial slider value(s); if an array, used to determine the number of thumbs
+ * @param value - Controlled slider value(s); if an array, used to determine the number of thumbs
+ * @param min - Minimum slider value (defaults to `0`)
+ * @param max - Maximum slider value (defaults to `100`)
+ * @returns A React element representing the composed slider
+ */
 function Slider({
   className,
   defaultValue,

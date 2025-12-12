@@ -8,6 +8,15 @@ import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
 import { Textarea } from "@workspace/ui/components/textarea"
 
+/**
+ * Renders a container div that composes an input group layout.
+ *
+ * The element has data-slot="input-group" and role="group", merges the provided
+ * `className` with internal layout, alignment, focus, and error state classes,
+ * and forwards all other props onto the div.
+ *
+ * @returns A div element that serves as the input group container with data-slot="input-group" and role="group".
+ */
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -57,6 +66,15 @@ const inputGroupAddonVariants = cva(
   }
 )
 
+/**
+ * Renders an addon container for an input group.
+ *
+ * The element receives variant-driven classes and attributes (`data-slot="input-group-addon"`, `data-align`).
+ * When clicked (unless the click target is a button), it focuses the first `input` inside the same input-group parent.
+ *
+ * @param align - Controls the addon's alignment within the input group; one of `"inline-start"`, `"inline-end"`, `"block-start"`, or `"block-end"`. Defaults to `"inline-start"`.
+ * @returns The rendered addon `div` element for use inside an input group.
+ */
 function InputGroupAddon({
   className,
   align = "inline-start",
@@ -97,6 +115,14 @@ const inputGroupButtonVariants = cva(
   }
 )
 
+/**
+ * Renders a Button configured as an input-group addon button.
+ *
+ * @param type - Button HTML type attribute (e.g., "button", "submit", "reset").
+ * @param variant - Visual variant applied to the button within the input group.
+ * @param size - Size variant that controls spacing and internal SVG sizing for the button.
+ * @returns A Button element styled and configured for placement inside an InputGroup.
+ */
 function InputGroupButton({
   className,
   type = "button",
@@ -116,6 +142,12 @@ function InputGroupButton({
   )
 }
 
+/**
+ * Renders styled text or icon content for an input group with consistent typography and SVG sizing.
+ *
+ * @param className - Additional CSS classes appended to the component's base styles
+ * @returns A span element configured as input group text with muted foreground color, horizontal layout, spacing, and SVG size helpers
+ */
 function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -128,6 +160,11 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+/**
+ * Renders an input element styled to integrate as the main control of an input group.
+ *
+ * @returns An `Input` element with `data-slot="input-group-control"`, flexible layout, no border or background, focus ring suppressed, and any provided `className` merged into its classes.
+ */
 function InputGroupInput({
   className,
   ...props
@@ -144,6 +181,13 @@ function InputGroupInput({
   )
 }
 
+/**
+ * Textarea element styled and wired for use inside an input group.
+ *
+ * Renders a Textarea with layout and focus styling suitable for composing with other InputGroup parts and sets `data-slot="input-group-control"`.
+ *
+ * @returns The rendered textarea element for inclusion in an input group
+ */
 function InputGroupTextarea({
   className,
   ...props

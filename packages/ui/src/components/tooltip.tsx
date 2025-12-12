@@ -5,6 +5,12 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Wraps Radix's TooltipProvider to apply a default open delay and a data-slot attribute.
+ *
+ * @param delayDuration - Milliseconds to wait before showing the tooltip (default: 0)
+ * @returns A TooltipPrimitive.Provider React element with `data-slot="tooltip-provider"` and all other props forwarded
+ */
 function TooltipProvider({
   delayDuration = 0,
   ...props
@@ -18,6 +24,12 @@ function TooltipProvider({
   )
 }
 
+/**
+ * Renders a Tooltip root wrapped with the library's TooltipProvider.
+ *
+ * @param props - Props forwarded to the underlying Radix `TooltipPrimitive.Root`
+ * @returns A React element containing the Tooltip root within the TooltipProvider
+ */
 function Tooltip({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
@@ -28,12 +40,26 @@ function Tooltip({
   )
 }
 
+/**
+ * Render a Tooltip trigger element that forwards all received props and sets a `data-slot`.
+ *
+ * @param props - Props forwarded to the underlying Radix Tooltip Trigger component
+ * @returns The rendered Tooltip Trigger element
+ */
 function TooltipTrigger({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
+/**
+ * Renders tooltip content inside a portal with themed styling, entrance/exit animations, and an arrow.
+ *
+ * @param className - Additional CSS classes to merge with the component's default styles.
+ * @param sideOffset - Distance in pixels between the trigger and the content; defaults to `0`.
+ * @param children - Elements displayed inside the tooltip panel.
+ * @returns The tooltip content element (wrapped in a portal) including an arrow element.
+ */
 function TooltipContent({
   className,
   sideOffset = 0,

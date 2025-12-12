@@ -6,6 +6,12 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Render a Menubar root element with default styling and a `data-slot="menubar"` attribute.
+ *
+ * @param className - Additional CSS classes to merge with the component's default styles
+ * @returns A React element representing the Menubar root with applied styling and attributes
+ */
 function Menubar({
   className,
   ...props
@@ -22,24 +28,44 @@ function Menubar({
   )
 }
 
+/**
+ * Render a Menubar Menu wrapper that forwards all props and marks the element with data-slot "menubar-menu".
+ *
+ * @returns The Menubar Menu element with forwarded props and `data-slot="menubar-menu"`.
+ */
 function MenubarMenu({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Menu>) {
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />
 }
 
+/**
+ * Wraps Radix's Menubar Group, adding a data-slot and forwarding all props.
+ *
+ * @returns A Menubar Group element with `data-slot="menubar-group"` and the provided props applied.
+ */
 function MenubarGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Group>) {
   return <MenubarPrimitive.Group data-slot="menubar-group" {...props} />
 }
 
+/**
+ * Renders a Menubar portal host for rendering menubar content outside the normal DOM flow.
+ *
+ * @returns A Radix Menubar Portal element with `data-slot="menubar-portal"` that forwards all received props.
+ */
 function MenubarPortal({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Portal>) {
   return <MenubarPrimitive.Portal data-slot="menubar-portal" {...props} />
 }
 
+/**
+ * Wraps Radix UI's RadioGroup primitive, forwards all props, and sets `data-slot="menubar-radio-group"`.
+ *
+ * @returns A RadioGroup element with the `data-slot="menubar-radio-group"` attribute and the provided props forwarded.
+ */
 function MenubarRadioGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.RadioGroup>) {
@@ -48,6 +74,15 @@ function MenubarRadioGroup({
   )
 }
 
+/**
+ * Renders a styled menubar trigger element with the design-system's default focus and open-state styles.
+ *
+ * The component forwards all received props to Radix's `MenubarPrimitive.Trigger` and attaches a
+ * `data-slot="menubar-trigger"` attribute.
+ *
+ * @param className - Additional CSS classes to merge with the component's default styling
+ * @returns The Menubar trigger React element
+ */
 function MenubarTrigger({
   className,
   ...props
@@ -64,6 +99,15 @@ function MenubarTrigger({
   )
 }
 
+/**
+ * Renders menubar popover content inside a portal with preset alignment, offsets, and styling.
+ *
+ * @param className - Additional class names to merge with the component's default styling
+ * @param align - Content alignment relative to the trigger; defaults to `"start"`
+ * @param alignOffset - Pixel offset applied to alignment; defaults to `-4`
+ * @param sideOffset - Pixel offset applied to the side; defaults to `8`
+ * @returns The menubar content element rendered within a portal
+ */
 function MenubarContent({
   className,
   align = "start",
@@ -88,6 +132,16 @@ function MenubarContent({
   )
 }
 
+/**
+ * Renders a styled menubar item element with optional inset padding and a destructive variant.
+ *
+ * This component applies consistent styling, sets `data-slot="menubar-item"`, exposes `data-inset`
+ * and `data-variant` attributes, and forwards all other props to the underlying Radix `Item`.
+ *
+ * @param inset - When true, adds left padding to visually indent the item.
+ * @param variant - Visual variant of the item; `"destructive"` applies destructive styling.
+ * @returns A `MenubarPrimitive.Item` element with composed classes, data attributes, and forwarded props.
+ */
 function MenubarItem({
   className,
   inset,
@@ -111,6 +165,14 @@ function MenubarItem({
   )
 }
 
+/**
+ * Render a styled menubar checkbox item that displays a check indicator when selected.
+ *
+ * @param className - Additional CSS classes to apply to the item container.
+ * @param children - Content to render inside the item.
+ * @param checked - Whether the checkbox item is checked.
+ * @returns The menubar checkbox item element.
+ */
 function MenubarCheckboxItem({
   className,
   children,
@@ -137,6 +199,13 @@ function MenubarCheckboxItem({
   )
 }
 
+/**
+ * Render a menubar radio item with a circular selection indicator and consistent styling.
+ *
+ * @param className - Additional CSS class names to append to the component's default styles
+ * @param children - Content to display inside the radio item
+ * @returns A React element representing a styled menubar radio item
+ */
 function MenubarRadioItem({
   className,
   children,
@@ -161,6 +230,16 @@ function MenubarRadioItem({
   )
 }
 
+/**
+ * Render a styled label specifically for use inside the menubar components.
+ *
+ * The component applies consistent padding and font styles, adds a left
+ * inset when `inset` is true, and sets `data-slot="menubar-label"` and
+ * `data-inset` attributes for styling and integration with the design system.
+ *
+ * @param inset - If true, applies left inset padding to align with item icons
+ * @returns The rendered menubar label element
+ */
 function MenubarLabel({
   className,
   inset,
@@ -181,6 +260,13 @@ function MenubarLabel({
   )
 }
 
+/**
+ * Render a horizontal separator styled for the menubar.
+ *
+ * Renders a menubar separator element with consistent spacing and border styling and includes the `data-slot="menubar-separator"` attribute for design-system consumers.
+ *
+ * @returns The menubar separator element
+ */
 function MenubarSeparator({
   className,
   ...props
@@ -194,6 +280,11 @@ function MenubarSeparator({
   )
 }
 
+/**
+ * Renders a right-aligned, low-emphasis shortcut text span for use inside menubar items.
+ *
+ * @returns A `span` element styled for subtle, right-aligned shortcut text and annotated with `data-slot="menubar-shortcut"`.
+ */
 function MenubarShortcut({
   className,
   ...props
@@ -210,12 +301,23 @@ function MenubarShortcut({
   )
 }
 
+/**
+ * Wraps Radix UI's MenubarPrimitive.Sub, forwarding all props and adding a `data-slot="menubar-sub"` attribute.
+ *
+ * @returns A Menubar sub element with `data-slot="menubar-sub"` and all received props forwarded.
+ */
 function MenubarSub({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Sub>) {
   return <MenubarPrimitive.Sub data-slot="menubar-sub" {...props} />
 }
 
+/**
+ * Renders a styled menubar sub-trigger that displays its children and a trailing chevron icon.
+ *
+ * @param inset - When `true`, applies additional left padding to visually inset the trigger.
+ * @returns A Menubar sub-trigger element with composed styling and a right-facing chevron icon.
+ */
 function MenubarSubTrigger({
   className,
   inset,
@@ -240,6 +342,14 @@ function MenubarSubTrigger({
   )
 }
 
+/**
+ * Render the submenu content element for a menubar with consistent styling.
+ *
+ * Forwards all props to Radix's SubContent, applies menubar-specific styling, and sets
+ * the `data-slot="menubar-sub-content"` attribute.
+ *
+ * @returns A Radix SubContent element styled and configured for menubar submenus with forwarded props.
+ */
 function MenubarSubContent({
   className,
   ...props

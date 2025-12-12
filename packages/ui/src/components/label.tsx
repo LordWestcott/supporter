@@ -5,6 +5,13 @@ import * as LabelPrimitive from "@radix-ui/react-label"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Render a label element with standardized styling and a `data-slot="label"` attribute.
+ *
+ * @param className - Additional CSS classes to append to the component's default styles
+ * @param props - Remaining props forwarded to the rendered label element
+ * @returns A React element representing a label with composed styling and a `data-slot` of `"label"`
+ */
 function Label({
   className,
   ...props

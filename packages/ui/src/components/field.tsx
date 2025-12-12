@@ -7,6 +7,15 @@ import { cn } from "@workspace/ui/lib/utils"
 import { Label } from "@workspace/ui/components/label"
 import { Separator } from "@workspace/ui/components/separator"
 
+/**
+ * Renders a fieldset wrapper for grouping related form fields.
+ *
+ * Applies a vertical column layout with configurable spacing and reduces gap when direct
+ * checkbox or radio group children are present. Forwards all received props to the
+ * underlying `<fieldset>`.
+ *
+ * @returns A `<fieldset>` element with `data-slot="field-set"`, layout classes for column flow and gaps, and any forwarded props
+ */
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <fieldset
@@ -21,6 +30,12 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   )
 }
 
+/**
+ * Render a legend for a field group with a selectable visual variant.
+ *
+ * @param variant - Visual variant to apply: `"legend"` (default, larger text) or `"label"` (smaller text)
+ * @returns A legend element styled for use within a Field composition
+ */
 function FieldLegend({
   className,
   variant = "legend",
@@ -41,6 +56,14 @@ function FieldLegend({
   )
 }
 
+/**
+ * Renders a responsive container for grouping related form fields.
+ *
+ * The element exposes `data-slot="field-group"` for styling/composition and applies layout and spacing classes
+ * that adapt gaps and alignment for nested field groups and specific child slots.
+ *
+ * @returns A div element used as the field group container
+ */
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -78,6 +101,12 @@ const fieldVariants = cva(
   }
 )
 
+/**
+ * Group related form controls and apply orientation-based styling.
+ *
+ * @param orientation - Layout orientation: "vertical", "horizontal", or "responsive"
+ * @returns A div element with role="group" and classes/data attributes reflecting the chosen orientation
+ */
 function Field({
   className,
   orientation = "vertical",
@@ -94,6 +123,13 @@ function Field({
   )
 }
 
+/**
+ * Renders a container for field content that provides vertical layout, spacing, and group context.
+ *
+ * The element includes a `data-slot="field-content"` attribute for composition and styling hooks.
+ *
+ * @returns A div element that wraps field children and applies flex-column layout and spacing.
+ */
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -107,6 +143,11 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders a Label configured as the field's label slot with layout and state-aware styling.
+ *
+ * @returns A `Label` element with `data-slot="field-label"`, merged class names for responsive layout, grouping, and state styles, and any forwarded props.
+ */
 function FieldLabel({
   className,
   ...props
@@ -125,6 +166,12 @@ function FieldLabel({
   )
 }
 
+/**
+ * Renders an inline field title area styled for small, medium-weight text and with disabled-state opacity.
+ *
+ * @param className - Additional CSS classes merged with the component's base styles.
+ * @returns The rendered div element serving as the field title slot.
+ */
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -138,6 +185,11 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders a paragraph used as a field description with styling that responds to orientation and link states.
+ *
+ * @returns A paragraph element rendered as the field description (contains `data-slot="field-description"`).
+ */
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -153,6 +205,13 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/**
+ * Renders a horizontal separator with an optional centered content slot.
+ *
+ * @param children - Optional content rendered centered inside the separator.
+ * @param className - Additional class names applied to the outer container.
+ * @returns A div containing a full-width separator line and, when provided, a centered content span.
+ */
 function FieldSeparator({
   children,
   className,
@@ -183,6 +242,18 @@ function FieldSeparator({
   )
 }
 
+/**
+ * Renders field-level error content: either provided children or deduplicated error messages.
+ *
+ * If `children` is provided, it is rendered verbatim. Otherwise `errors` is deduplicated by
+ * message; when there is a single unique message it is rendered as plain text, and when there
+ * are multiple unique messages they are rendered as a list. If there is no content, nothing is rendered.
+ *
+ * @param className - Additional CSS classes applied to the container
+ * @param children - Custom content to render instead of the generated error messages
+ * @param errors - Array of error-like objects with an optional `message` string; messages are deduplicated by value
+ * @returns The rendered error element (a div with role="alert") or `null` when there is no content
+ */
 function FieldError({
   className,
   children,

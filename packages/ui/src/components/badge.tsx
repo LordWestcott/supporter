@@ -25,6 +25,14 @@ const badgeVariants = cva(
   }
 )
 
+/**
+ * Render a styled badge element with a selectable visual variant and optional Slot rendering.
+ *
+ * @param className - Additional CSS classes to merge with the badge's generated classes
+ * @param variant - Visual style variant for the badge (e.g., "default", "secondary", "destructive", "outline")
+ * @param asChild - When `true`, render a Radix `Slot` instead of a `span`, allowing the caller to supply the outer element
+ * @returns A React element representing the badge
+ */
 function Badge({
   className,
   variant,

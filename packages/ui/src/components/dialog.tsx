@@ -6,30 +6,60 @@ import { XIcon } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Renders a Dialog root element with a `data-slot="dialog"` attribute to enable styling and composition.
+ *
+ * @param props - Props forwarded to the underlying DialogPrimitive.Root component.
+ * @returns The rendered Dialog root element.
+ */
 function Dialog({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
+/**
+ * Renders a dialog trigger element with a consistent `data-slot="dialog-trigger"` attribute.
+ *
+ * Forwards all provided props to the underlying trigger element.
+ *
+ * @returns The trigger element used to open the dialog with the `data-slot="dialog-trigger"` marker.
+ */
 function DialogTrigger({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
+/**
+ * Renders a dialog portal element with a fixed `data-slot="dialog-portal"`.
+ *
+ * @param props - Props forwarded to the underlying Radix Dialog Portal component
+ * @returns The dialog portal element
+ */
 function DialogPortal({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
 }
 
+/**
+ * Renders a dialog close control with a data-slot attribute for styling and composition.
+ *
+ * @returns A JSX element that renders the dialog close trigger.
+ */
 function DialogClose({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
+/**
+ * Renders the dialog backdrop overlay with standardized styling and open/close animations.
+ *
+ * @param className - Additional CSS classes to merge with the default overlay styles
+ * @returns A DialogPrimitive.Overlay element configured with a fixed, semi-transparent backdrop and state-based enter/exit animations
+ */
 function DialogOverlay({
   className,
   ...props
@@ -46,6 +76,15 @@ function DialogOverlay({
   )
 }
 
+/**
+ * Renders the dialog's content area inside a portal with an overlay and optional close control.
+ *
+ * Renders children inside a positioned, styled content container and includes an accessible close
+ * control when `showCloseButton` is `true`.
+ *
+ * @param showCloseButton - Whether to render the built-in close button in the content (default: `true`).
+ * @returns The rendered dialog content element.
+ */
 function DialogContent({
   className,
   children,
@@ -80,6 +119,14 @@ function DialogContent({
   )
 }
 
+/**
+ * Renders the dialog header element with responsive layout and the data-slot "dialog-header".
+ *
+ * Merges the provided `className` with default layout and typography classes and forwards remaining props to the container `div`.
+ *
+ * @param className - Additional CSS classes to apply to the header container.
+ * @returns The header container element for the dialog.
+ */
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -90,6 +137,15 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders a responsive footer container for dialog actions.
+ *
+ * The element uses a data-slot of "dialog-footer" and applies default responsive
+ * layout classes (column-reverse on small screens, row-aligned to the end on larger screens).
+ *
+ * @param className - Additional CSS classes merged with the component's defaults
+ * @returns A `div` element that serves as the dialog footer and contains the provided children
+ */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -103,6 +159,12 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Renders a dialog title element styled for the Dialog system and marked with the `dialog-title` slot.
+ *
+ * @param className - Additional CSS classes merged with the component's default typography classes
+ * @returns A configured `DialogPrimitive.Title` element
+ */
 function DialogTitle({
   className,
   ...props
@@ -116,6 +178,12 @@ function DialogTitle({
   )
 }
 
+/**
+ * Renders the dialog description element with standardized styling and the data-slot "dialog-description".
+ *
+ * @param className - Optional additional CSS classes to merge with the component's default styles.
+ * @returns A DialogPrimitive.Description element with merged class names and the `data-slot="dialog-description"` attribute.
+ */
 function DialogDescription({
   className,
   ...props

@@ -1,5 +1,11 @@
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Render a stylized keyboard key element with preset utility classes and a data-slot of "kbd".
+ *
+ * @param className - Additional CSS class names to merge with the component's default classes
+ * @returns A React `kbd` element with predefined styling and any provided props applied
+ */
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
@@ -15,6 +21,11 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   )
 }
 
+/**
+ * Renders a keyboard-key group as a `<kbd>` element with inline-flex layout and gap spacing.
+ *
+ * @returns A `<kbd>` element with `data-slot="kbd-group"`, inline-flex alignment, a small gap between children, and any additional `className` or props applied.
+ */
 function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <kbd

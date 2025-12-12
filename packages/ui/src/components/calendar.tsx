@@ -15,6 +15,18 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 import { Button, buttonVariants } from "@workspace/ui/components/button"
 
+/**
+ * Render a styled DayPicker calendar with opinionated defaults and customizable slots.
+ *
+ * @param className - Additional classes applied to the calendar container
+ * @param classNames - Partial mapping of DayPicker sub-element classNames to override or extend defaults
+ * @param showOutsideDays - Whether to render days from adjacent months (outside days)
+ * @param captionLayout - Layout mode for the month caption (e.g., `"label"` or `"dropdown"`)
+ * @param buttonVariant - Variant to apply to navigation buttons
+ * @param formatters - Formatter overrides merged with the component's default `formatMonthDropdown`
+ * @param components - Component slot overrides merged with the component's default slots
+ * @returns The configured DayPicker React element with the library's classNames, components, and behavior applied
+ */
 function Calendar({
   className,
   classNames,
@@ -179,6 +191,18 @@ function Calendar({
   )
 }
 
+/**
+ * Render a calendar day as a styled button with state-driven attributes.
+ *
+ * When `modifiers.focused` is true the button receives focus. The component sets data attributes
+ * that reflect selection and range state so styles can respond to `selected`, `range_start`,
+ * `range_middle`, and `range_end`.
+ *
+ * @param className - Additional CSS class names to append to the default day classes
+ * @param day - The DayPicker day object representing the date for this button
+ * @param modifiers - Modifier flags from DayPicker describing selection, focus, and range states
+ * @returns A Button element representing the specified calendar day
+ */
 function CalendarDayButton({
   className,
   day,

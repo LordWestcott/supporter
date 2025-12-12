@@ -5,12 +5,22 @@ import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+/**
+ * Wraps the Radix HoverCard root, forwarding all props and adding a data-slot attribute.
+ *
+ * @returns A React element that renders `HoverCardPrimitive.Root` with `data-slot="hover-card"` and all supplied props.
+ */
 function HoverCard({
   ...props
 }: React.ComponentProps<typeof HoverCardPrimitive.Root>) {
   return <HoverCardPrimitive.Root data-slot="hover-card" {...props} />
 }
 
+/**
+ * Renders the trigger element for the HoverCard and forwards all props to the underlying Radix primitive.
+ *
+ * @returns A React element that serves as the HoverCard trigger with the provided props and a `data-slot="hover-card-trigger"` attribute.
+ */
 function HoverCardTrigger({
   ...props
 }: React.ComponentProps<typeof HoverCardPrimitive.Trigger>) {
@@ -19,6 +29,14 @@ function HoverCardTrigger({
   )
 }
 
+/**
+ * Renders hover card content inside a portal with built-in styling and entry/exit animations.
+ *
+ * @param className - Additional CSS class names appended to the component's composed styles
+ * @param align - Content alignment relative to the trigger; defaults to `"center"`
+ * @param sideOffset - Distance in pixels between the content and the trigger; defaults to `4`
+ * @returns A React element that displays the hover card content within a portal
+ */
 function HoverCardContent({
   className,
   align = "center",
