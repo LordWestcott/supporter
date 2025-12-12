@@ -21,6 +21,9 @@ coverage
 # Vercel
 .vercel
 
+# Sentry
+.env.sentry-build-plugin
+
 # Build Outputs
 .next/
 out/
