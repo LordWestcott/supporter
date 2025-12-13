@@ -5,7 +5,7 @@ import { use } from "react";
 
 interface Props {
   searchParams: Promise<{
-    o: string;
+    o?: string;
   }>;
 }
 
