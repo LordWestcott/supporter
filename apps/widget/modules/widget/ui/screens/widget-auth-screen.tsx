@@ -3,9 +3,10 @@
 import { useMutation } from "convex/react";
 import z from "zod";
 import { WidgetHeader } from "../components/widget-header";
-import { Form, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  Form,
   FormControl,
   FormField,
   FormItem,
@@ -14,6 +15,7 @@ import {
 import { Input } from "@workspace/ui/components/input";
 import { Button } from "@workspace/ui/components/button";
 import { api } from "@workspace/backend/_generated/api";
+import { Doc } from "@workspace/backend/_generated/dataModel";
 
 const formSchema = z.object({
   name: z.string().min(1, { message: "Name is required" }),
@@ -39,12 +41,10 @@ export const WidgetAuthScreen = () => {
       return;
     }
 
-    const ipHash = await getIpHash(ip);
-
     const metadata: Doc<"contactSessions">["metadata"] = {
       userAgent: navigator.userAgent,
       language: navigator.language,
-      languages: navigator.languages,
+      languages: navigator.languages.map((language) => language.toString()),
       platform: navigator.platform,
       vendor: navigator.vendor,
       screenResolution: {

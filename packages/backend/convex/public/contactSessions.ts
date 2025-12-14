@@ -8,7 +8,6 @@ export const create = mutation({
     name: v.string(),
     email: v.string(),
     organizationId: v.id("organizations"),
-    expiresAt: v.number(),
     metadata: v.optional(
       v.object({
         userAgent: v.optional(v.string()),
