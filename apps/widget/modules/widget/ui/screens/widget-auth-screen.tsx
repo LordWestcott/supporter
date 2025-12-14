@@ -62,11 +62,16 @@ export const WidgetAuthScreen = () => {
       currentUrl: window.location.href,
     };
 
-    const contactSessionId = await createContactSession({
-      ...values,
-      organizationId: TEMP_ORGANIZATION_ID,
-      metadata,
-    });
+    try {
+      const contactSessionId = await createContactSession({
+        ...values,
+        organizationId: TEMP_ORGANIZATION_ID,
+        metadata,
+      });
+    } catch (error) {
+      //TODO handle error
+      console.error(error);
+    }
 
     console.log(contactSessionId);
   };
