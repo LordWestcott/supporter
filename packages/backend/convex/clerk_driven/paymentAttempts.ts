@@ -1,4 +1,5 @@
-import { internalMutation, MutationCtx } from "../_generated/server.js";
+import { internal } from "../_generated/api.js";
+import { internalMutation, internalQuery } from "../_generated/server.js";
 import { v } from "convex/values";
 
 export const upsertFromClerk = internalMutation({
@@ -29,7 +30,11 @@ export const upsertFromClerk = internalMutation({
       totals: data.totals,
     };
 
-    const existingAttempt = await paymentAttemptById(ctx, data.id);
+    const existingAttempt = await ctx.runQuery(
+      internal.clerk_driven.paymentAttempts.getPaymentAttemptById,
+      { id: data.id }
+    );
+
     if (existingAttempt === null) {
       await ctx.db.insert("paymentAttempts", paymentAttemptAttributes);
     } else {
@@ -38,9 +43,12 @@ export const upsertFromClerk = internalMutation({
   },
 });
 
-async function paymentAttemptById(ctx: MutationCtx, id: string) {
-  return await ctx.db
-    .query("paymentAttempts")
-    .filter((q) => q.eq(q.field("id"), id))
-    .first();
-}
+export const getPaymentAttemptById = internalQuery({
+  args: { id: v.string() },
+  handler: async (ctx, { id }) => {
+    return await ctx.db
+      .query("paymentAttempts")
+      .filter((q) => q.eq(q.field("id"), id))
+      .first();
+  },
+});

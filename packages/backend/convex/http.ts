@@ -17,7 +17,7 @@ http.route({
     switch (event.type) {
       case "user.created": // intentional fallthrough
       case "user.updated":
-        await ctx.runMutation(internal.users.upsertFromClerk, {
+        await ctx.runMutation(internal.clerk_driven.users.upsertFromClerk, {
           data: event.data,
         });
         break;
@@ -28,21 +28,29 @@ http.route({
           console.error("user.deleted webhook missing user ID", event.data);
           return new Response("Missing user ID", { status: 400 });
         }
-        await ctx.runMutation(internal.users.deleteFromClerk, { clerkUserId });
+        await ctx.runMutation(internal.clerk_driven.users.deleteFromClerk, {
+          clerkUserId,
+        });
         break;
       }
 
       case "paymentAttempt.updated":
-        await ctx.runMutation(internal.paymentAttempts.upsertFromClerk, {
-          data: event.data,
-        });
+        await ctx.runMutation(
+          internal.clerk_driven.paymentAttempts.upsertFromClerk,
+          {
+            data: event.data,
+          }
+        );
         break;
 
       case "organization.created": // intentional fallthrough
       case "organization.updated":
-        await ctx.runMutation(internal.organizations.upsertFromClerk, {
-          data: event.data,
-        });
+        await ctx.runMutation(
+          internal.clerk_driven.organizations.upsertFromClerk,
+          {
+            data: event.data,
+          }
+        );
         break;
 
       case "organization.deleted": {
@@ -54,9 +62,12 @@ http.route({
           );
           return new Response("Missing organization ID", { status: 400 });
         }
-        await ctx.runMutation(internal.organizations.deleteFromClerk, {
-          clerkOrganizationId,
-        });
+        await ctx.runMutation(
+          internal.clerk_driven.organizations.deleteFromClerk,
+          {
+            clerkOrganizationId,
+          }
+        );
         break;
       }
 
@@ -64,7 +75,7 @@ http.route({
       case "organizationInvitation.accepted": // intentional fallthrough
       case "organizationInvitation.revoked":
         await ctx.runMutation(
-          internal.organizationInvitations.upsertFromClerk,
+          internal.clerk_driven.organizationInvitations.upsertFromClerk,
           {
             data: event.data,
           }
@@ -74,7 +85,7 @@ http.route({
       case "organizationMembership.created": // intentional fallthrough
       case "organizationMembership.updated":
         await ctx.runMutation(
-          internal.organizationMemberships.upsertFromClerk,
+          internal.clerk_driven.organizationMemberships.upsertFromClerk,
           {
             data: event.data,
           }
@@ -84,7 +95,7 @@ http.route({
       case "organizationMembership.deleted": {
         const clerkMembershipId = event.data.id!;
         await ctx.runMutation(
-          internal.organizationMemberships.deleteFromClerk,
+          internal.clerk_driven.organizationMemberships.deleteFromClerk,
           {
             clerkMembershipId,
           }

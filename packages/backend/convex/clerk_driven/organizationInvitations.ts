@@ -1,4 +1,5 @@
-import { internalMutation } from "../_generated/server.js";
+import { internal } from "../_generated/api.js";
+import { internalMutation, internalQuery } from "../_generated/server.js";
 import { v } from "convex/values";
 
 //FROM CLERK TO CONVEX
@@ -7,7 +8,9 @@ export const upsertFromClerk = internalMutation({
   async handler(ctx, { data }) {
     // Look up the user by external ID to get the foreign key reference
     const userId = data.user_id
-      ? await getUserByExternalId(ctx, data.user_id)
+      ? await ctx.runQuery(internal.clerk_driven.users.getUserByExternalId, {
+          externalId: data.user_id,
+        })
       : null;
 
     const invitationAttributes = {
@@ -25,7 +28,10 @@ export const upsertFromClerk = internalMutation({
       url: data.url ?? null,
     };
 
-    const invitation = await invitationByExternalId(ctx, data.id);
+    const invitation = await ctx.runQuery(
+      internal.clerk_driven.organizationInvitations.getInvitationByExternalId,
+      { externalId: data.id }
+    );
     if (invitation === null) {
       await ctx.db.insert("organizationInvitations", invitationAttributes);
     } else {
@@ -37,7 +43,10 @@ export const upsertFromClerk = internalMutation({
 export const deleteFromClerk = internalMutation({
   args: { clerkInvitationId: v.string() },
   async handler(ctx, { clerkInvitationId }) {
-    const invitation = await invitationByExternalId(ctx, clerkInvitationId);
+    const invitation = await ctx.runQuery(
+      internal.clerk_driven.organizationInvitations.getInvitationByExternalId,
+      { externalId: clerkInvitationId }
+    );
 
     if (invitation === null) {
       console.warn(
@@ -49,16 +58,12 @@ export const deleteFromClerk = internalMutation({
   },
 });
 
-async function invitationByExternalId(ctx: { db: any }, externalId: string) {
-  return await ctx.db
-    .query("organizationInvitations")
-    .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
-    .unique();
-}
-
-async function getUserByExternalId(ctx: { db: any }, externalId: string) {
-  return await ctx.db
-    .query("users")
-    .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
-    .unique();
-}
+export const getInvitationByExternalId = internalQuery({
+  args: { externalId: v.string() },
+  handler: async (ctx, { externalId }) => {
+    return await ctx.db
+      .query("organizationInvitations")
+      .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
+      .unique();
+  },
+});

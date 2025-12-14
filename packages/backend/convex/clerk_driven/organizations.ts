@@ -1,14 +1,32 @@
-import { internalMutation } from "../_generated/server.js";
+import {
+  internalMutation,
+  query,
+  action,
+  internalQuery,
+} from "../_generated/server.js";
 import { v } from "convex/values";
+import type { Doc } from "../_generated/dataModel.js";
+import { api, internal } from "../_generated/api.js";
+import { createClerkClient } from "@clerk/backend";
+
+if (!process.env.CLERK_SECRET_KEY) {
+  throw new Error("CLERK_SECRET_KEY is not set");
+}
+
+const clerkClient = createClerkClient({
+  secretKey: process.env.CLERK_SECRET_KEY || "",
+});
 
 //FROM CLERK TO CONVEX
 export const upsertFromClerk = internalMutation({
   args: { data: v.any() }, // no runtime validation, trust Clerk
   async handler(ctx, { data }) {
     // Look up the user by external ID to get the foreign key reference
-    const createdByUserId = data.created_by
-      ? await getUserByExternalId(ctx, data.created_by)
-      : null;
+
+    const createdByUser = await ctx.runQuery(
+      internal.clerk_driven.users.getUserByExternalId,
+      { externalId: data.created_by ?? null }
+    );
 
     const organizationAttributes = {
       externalId: data.id,
@@ -20,11 +38,14 @@ export const upsertFromClerk = internalMutation({
       createdAt: data.created_at,
       updatedAt: data.updated_at,
       createdByExternalUserId: data.created_by ?? null,
-      createdByUserId: createdByUserId?._id ?? null,
+      createdByUserId: createdByUser?._id ?? null,
       instanceId: data.instance_id ?? null,
     };
 
-    const organization = await organizationByExternalId(ctx, data.id);
+    const organization = await ctx.runQuery(
+      internal.clerk_driven.organizations.getOrganizationByExternalId,
+      { externalId: data.id }
+    );
     if (organization === null) {
       await ctx.db.insert("organizations", organizationAttributes);
     } else {
@@ -37,9 +58,10 @@ export const deleteFromClerk = internalMutation({
   args: { clerkOrganizationId: v.string() },
   async handler(ctx, { clerkOrganizationId }) {
     // Look up by external ID (Clerk organization ID)
-    const organization = await organizationByExternalId(
-      ctx,
-      clerkOrganizationId
+
+    const organization = await ctx.runQuery(
+      internal.clerk_driven.organizations.getOrganizationByExternalId,
+      { externalId: clerkOrganizationId }
     );
 
     if (organization === null) {
@@ -78,16 +100,59 @@ export const deleteFromClerk = internalMutation({
   },
 });
 
-async function organizationByExternalId(ctx: { db: any }, externalId: string) {
-  return await ctx.db
-    .query("organizations")
-    .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
-    .unique();
-}
+// QUERIES
+export const getOrganizationByIdQuery = query({
+  args: { organizationId: v.id("organizations") },
+  handler: async (ctx, { organizationId }) => {
+    return await ctx.db.get(organizationId);
+  },
+});
 
-async function getUserByExternalId(ctx: { db: any }, externalId: string) {
-  return await ctx.db
-    .query("users")
-    .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
-    .unique();
-}
+export const getOrganizationById = query({
+  args: { organizationId: v.id("organizations") },
+  handler: async (ctx, { organizationId }) => {
+    return await ctx.db.get(organizationId);
+  },
+});
+
+export const getOrganizationByExternalId = internalQuery({
+  args: { externalId: v.string() },
+  handler: async (ctx, { externalId }) => {
+    return await ctx.db
+      .query("organizations")
+      .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
+      .unique();
+  },
+});
+
+// ACTIONS
+export const validateOrganization = action({
+  args: { organizationId: v.id("organizations") },
+  handler: async (
+    ctx,
+    { organizationId }
+  ): Promise<
+    | { valid: false; reason: string }
+    | { valid: true; organization: Doc<"organizations"> }
+  > => {
+    // Organization must be present in convex and clerk.
+    const organization = await ctx.runQuery(
+      api.clerk_driven.organizations.getOrganizationById,
+      { organizationId }
+    );
+
+    if (!organization) {
+      return { valid: false, reason: "Organization not found" };
+    }
+    try {
+      await clerkClient.organizations.getOrganization({
+        organizationId: organization.externalId,
+      });
+
+      return { valid: true, organization };
+    } catch (error) {
+      console.error("Error getting organization from Clerk", error);
+      return { valid: false, reason: "Organization not found" };
+    }
+  },
+});
