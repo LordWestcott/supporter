@@ -1,0 +1,59 @@
+import { v } from "convex/values";
+import { mutation } from "../_generated/server.js";
+
+const SESSION_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+export const create = mutation({
+  args: {
+    name: v.string(),
+    email: v.string(),
+    organizationId: v.id("organizations"),
+    expiresAt: v.number(),
+    metadata: v.optional(
+      v.object({
+        userAgent: v.optional(v.string()),
+        language: v.optional(v.string()),
+        languages: v.optional(v.array(v.string())),
+        platform: v.optional(v.string()),
+        vendor: v.optional(v.string()),
+        screenResolution: v.optional(
+          v.object({
+            width: v.number(),
+            height: v.number(),
+          })
+        ),
+        viewportSize: v.optional(
+          v.object({
+            width: v.number(),
+            height: v.number(),
+          })
+        ),
+        timezone: v.optional(v.string()),
+        timezoneOffset: v.optional(v.number()),
+        cookiesEnabled: v.optional(v.boolean()),
+        referrer: v.optional(v.string()),
+        currentUrl: v.optional(v.string()),
+      })
+    ),
+  },
+  handler: async (ctx, args) => {
+    const now = Date.now();
+    const expiresAt = now + SESSION_DURATION_MS;
+
+    // Ensure organization exists.
+    const organization = await ctx.db.get(args.organizationId);
+    if (!organization) {
+      throw new Error("Organization not found");
+    }
+
+    const contactSessionId = await ctx.db.insert("contactSessions", {
+      name: args.name,
+      email: args.email,
+      organizationId: args.organizationId,
+      expiresAt,
+      metadata: args.metadata,
+    });
+
+    return contactSessionId;
+  },
+});

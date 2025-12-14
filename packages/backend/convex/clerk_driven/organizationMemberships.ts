@@ -1,4 +1,4 @@
-import { internalMutation } from "./_generated/server.js";
+import { internalMutation } from "../_generated/server.js";
 import { v } from "convex/values";
 
 //FROM CLERK TO CONVEX
