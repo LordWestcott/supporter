@@ -1,4 +1,4 @@
-import { internalMutation, MutationCtx } from "./_generated/server.js";
+import { internalMutation, MutationCtx } from "../_generated/server.js";
 import { v } from "convex/values";
 
 export const upsertFromClerk = internalMutation({
