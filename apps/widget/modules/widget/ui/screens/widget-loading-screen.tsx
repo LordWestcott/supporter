@@ -9,8 +9,8 @@ import {
   screenAtom,
 } from "@/modules/widget/atoms/widget-atoms";
 import { WidgetHeader } from "../components/widget-header";
-import { Loader2Icon, ReceiptRussianRuble } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Loader2Icon } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { api } from "@workspace/backend/_generated/api";
 import { useAction, useMutation } from "convex/react";
 import { Id } from "@workspace/backend/_generated/dataModel";
@@ -34,13 +34,15 @@ export const WidgetLoadingScreen = ({
   const loadingMessage = useAtomValue(loadingMessageAtom);
   const setLoadingMessage = useSetAtom(loadingMessageAtom);
   const setOrganizationId = useSetAtom(organizationIdAtom);
-  const stateOrganizationId = useAtomValue(organizationIdAtom);
 
-  const contactSessionId = useAtomValue(
-    contactSessionIdAtomFamily(
-      (organizationId as Id<"organizations">) || ("" as Id<"organizations">)
-    )
+  const contactSessionIdAtom = useMemo(
+    () =>
+      contactSessionIdAtomFamily(
+        (organizationId as Id<"organizations">) || ("" as Id<"organizations">)
+      ),
+    [organizationId]
   );
+  const contactSessionId = useAtomValue(contactSessionIdAtom);
 
   const validateOrganization = useAction(
     api.clerk_driven.organizations.validateOrganization

@@ -19,6 +19,7 @@ import { Doc, Id } from "@workspace/backend/_generated/dataModel";
 import {
   contactSessionIdAtomFamily,
   organizationIdAtom,
+  screenAtom,
 } from "../../atoms/widget-atoms";
 import { useAtomValue, useSetAtom } from "jotai";
 
@@ -28,6 +29,7 @@ const formSchema = z.object({
 });
 
 export const WidgetAuthScreen = () => {
+  const setScreen = useSetAtom(screenAtom);
   const organizationId = useAtomValue(organizationIdAtom);
   const setContactSessionId = useSetAtom(
     contactSessionIdAtomFamily(
@@ -43,7 +45,6 @@ export const WidgetAuthScreen = () => {
   });
 
   const createContactSession = useMutation(api.public.contactSessions.create);
-
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     if (!organizationId) {
       return;
@@ -78,6 +79,7 @@ export const WidgetAuthScreen = () => {
       });
 
       setContactSessionId(contactSessionId);
+      setScreen("selection");
     } catch (error) {
       //TODO handle error
       console.error(error);
