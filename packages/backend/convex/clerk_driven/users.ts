@@ -1,12 +1,20 @@
-import { internalMutation, query, QueryCtx } from "../_generated/server.js";
+import {
+  internalMutation,
+  internalQuery,
+  query,
+} from "../_generated/server.js";
 import { UserJSON } from "@clerk/backend";
 import { v, Validator } from "convex/values";
+import { internal } from "../_generated/api.js";
+import type { Doc } from "../_generated/dataModel.js";
 
-//FROM CLERK TO CONVEX
-export const current = query({
-  args: {},
-  handler: async (ctx) => {
-    return await getCurrentUser(ctx);
+export const getUserByExternalId = internalQuery({
+  args: { externalId: v.string() },
+  handler: async (ctx, { externalId }) => {
+    return await ctx.db
+      .query("users")
+      .withIndex("byExternalId", (q) => q.eq("externalId", externalId))
+      .unique();
   },
 });
 
@@ -18,7 +26,10 @@ export const upsertFromClerk = internalMutation({
       externalId: data.id,
     };
 
-    const user = await userByExternalId(ctx, data.id);
+    const user = await ctx.runQuery(
+      internal.clerk_driven.users.getUserByExternalId,
+      { externalId: data.id }
+    );
     if (user === null) {
       await ctx.db.insert("users", userAttributes);
     } else {
@@ -31,7 +42,10 @@ export const deleteFromClerk = internalMutation({
   args: { clerkUserId: v.string() },
   async handler(ctx, { clerkUserId }) {
     // Look up by external ID (Clerk user ID)
-    const user = await userByExternalId(ctx, clerkUserId);
+    const user = await ctx.runQuery(
+      internal.clerk_driven.users.getUserByExternalId,
+      { externalId: clerkUserId }
+    );
 
     if (user === null) {
       // User doesn't exist - this is fine for idempotent deletes
@@ -45,29 +59,15 @@ export const deleteFromClerk = internalMutation({
   },
 });
 
-/**
- * Get the current user or throw an error if the user is not found.
- * This is what you should use in your mutations and queries.
- * @param ctx - The query context
- * @returns The current user
- */
-export async function getCurrentUserOrThrow(ctx: QueryCtx) {
-  const userRecord = await getCurrentUser(ctx);
-  if (!userRecord) throw new Error("Can't get current user");
-  return userRecord;
-}
-
-export async function getCurrentUser(ctx: QueryCtx) {
-  const identity = await ctx.auth.getUserIdentity();
-  if (identity === null) {
-    return null;
-  }
-  return await userByExternalId(ctx, identity.subject);
-}
-
-async function userByExternalId(ctx: QueryCtx, externalId: string) {
-  return await ctx.db
-    .query("users")
-    .withIndex("byExternalId", (q) => q.eq("externalId", externalId))
-    .unique();
-}
+export const getCurrentUser = query({
+  args: {},
+  handler: async (ctx): Promise<Doc<"users"> | null> => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (identity === null) {
+      return null;
+    }
+    return await ctx.runQuery(internal.clerk_driven.users.getUserByExternalId, {
+      externalId: identity.subject,
+    });
+  },
+});

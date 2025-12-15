@@ -15,17 +15,27 @@ import {
 import { Input } from "@workspace/ui/components/input";
 import { Button } from "@workspace/ui/components/button";
 import { api } from "@workspace/backend/_generated/api";
-import { Doc } from "@workspace/backend/_generated/dataModel";
+import { Doc, Id } from "@workspace/backend/_generated/dataModel";
+import {
+  contactSessionIdAtomFamily,
+  organizationIdAtom,
+  screenAtom,
+} from "../../atoms/widget-atoms";
+import { useAtomValue, useSetAtom } from "jotai";
 
 const formSchema = z.object({
   name: z.string().min(1, { message: "Name is required" }),
   email: z.string().email({ message: "Invalid email address" }),
 });
 
-//Temporary organization id
-const TEMP_ORGANIZATION_ID = "123";
-
 export const WidgetAuthScreen = () => {
+  const setScreen = useSetAtom(screenAtom);
+  const organizationId = useAtomValue(organizationIdAtom);
+  const setContactSessionId = useSetAtom(
+    contactSessionIdAtomFamily(
+      (organizationId as Id<"organizations">) || ("" as Id<"organizations">)
+    )
+  );
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -35,9 +45,8 @@ export const WidgetAuthScreen = () => {
   });
 
   const createContactSession = useMutation(api.public.contactSessions.create);
-
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    if (!TEMP_ORGANIZATION_ID) {
+    if (!organizationId) {
       return;
     }
 
@@ -65,15 +74,16 @@ export const WidgetAuthScreen = () => {
     try {
       const contactSessionId = await createContactSession({
         ...values,
-        organizationId: TEMP_ORGANIZATION_ID,
+        organizationId: organizationId as Id<"organizations">,
         metadata,
       });
+
+      setContactSessionId(contactSessionId);
+      setScreen("selection");
     } catch (error) {
       //TODO handle error
       console.error(error);
     }
-
-    console.log(contactSessionId);
   };
 
   return (

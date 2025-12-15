@@ -1,4 +1,5 @@
-import { internalMutation } from "../_generated/server.js";
+import { internal } from "../_generated/api.js";
+import { internalMutation, internalQuery } from "../_generated/server.js";
 import { v } from "convex/values";
 
 //FROM CLERK TO CONVEX
@@ -7,12 +8,17 @@ export const upsertFromClerk = internalMutation({
   async handler(ctx, { data }) {
     // Look up the user by external ID to get the foreign key reference
     const userId = data.public_user_data?.user_id
-      ? await getUserByExternalId(ctx, data.public_user_data.user_id)
+      ? await ctx.runQuery(internal.clerk_driven.users.getUserByExternalId, {
+          externalId: data.public_user_data.user_id,
+        })
       : null;
 
     // Look up the organization by external ID to get the foreign key reference
     const organizationId = data.organization?.id
-      ? await getOrganizationByExternalId(ctx, data.organization.id)
+      ? await ctx.runQuery(
+          internal.clerk_driven.organizations.getOrganizationByExternalId,
+          { externalId: data.organization.id }
+        )
       : null;
 
     const membershipAttributes = {
@@ -28,7 +34,10 @@ export const upsertFromClerk = internalMutation({
       updatedAt: data.updated_at,
     };
 
-    const membership = await membershipByExternalId(ctx, data.id);
+    const membership = await ctx.runQuery(
+      internal.clerk_driven.organizationMemberships.getMembershipByExternalId,
+      { externalId: data.id }
+    );
     if (membership === null) {
       await ctx.db.insert("organizationMemberships", membershipAttributes);
     } else {
@@ -40,7 +49,10 @@ export const upsertFromClerk = internalMutation({
 export const deleteFromClerk = internalMutation({
   args: { clerkMembershipId: v.string() },
   async handler(ctx, { clerkMembershipId }) {
-    const membership = await membershipByExternalId(ctx, clerkMembershipId);
+    const membership = await ctx.runQuery(
+      internal.clerk_driven.organizationMemberships.getMembershipByExternalId,
+      { externalId: clerkMembershipId }
+    );
 
     if (membership === null) {
       console.warn(
@@ -52,26 +64,12 @@ export const deleteFromClerk = internalMutation({
   },
 });
 
-async function membershipByExternalId(ctx: { db: any }, externalId: string) {
-  return await ctx.db
-    .query("organizationMemberships")
-    .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
-    .unique();
-}
-
-async function getUserByExternalId(ctx: { db: any }, externalId: string) {
-  return await ctx.db
-    .query("users")
-    .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
-    .unique();
-}
-
-async function getOrganizationByExternalId(
-  ctx: { db: any },
-  externalId: string
-) {
-  return await ctx.db
-    .query("organizations")
-    .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
-    .unique();
-}
+export const getMembershipByExternalId = internalQuery({
+  args: { externalId: v.string() },
+  handler: async (ctx, { externalId }) => {
+    return await ctx.db
+      .query("organizationMemberships")
+      .withIndex("byExternalId", (q: any) => q.eq("externalId", externalId))
+      .unique();
+  },
+});
