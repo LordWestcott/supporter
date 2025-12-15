@@ -13,10 +13,11 @@ export const organizationIdAtom = atom<Id<"organizations"> | null>(null);
 export const contactSessionIdAtomFamily = (
   organizationId: Id<"organizations">
 ) =>
-  atomWithStorage<Id<"contactSessions"> | null>(
+  atomWithStorage<Id<"widgetContactSessions"> | null>(
     `${CONTACT_SESSION_KEY}_${organizationId}`,
     null
   );
 
 export const errorMessageAtom = atom<string | null>(null);
 export const loadingMessageAtom = atom<string | null>(null);
+export const conversationIdAtom = atom<Id<"widgetConversations"> | null>(null);

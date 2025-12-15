@@ -1,5 +1,5 @@
-import { internal } from "../_generated/api.js";
-import { internalMutation, internalQuery } from "../_generated/server.js";
+import { internal } from "../../_generated/api.js";
+import { internalMutation, internalQuery } from "../../_generated/server.js";
 import { v } from "convex/values";
 
 //FROM CLERK TO CONVEX
@@ -8,7 +8,7 @@ export const upsertFromClerk = internalMutation({
   async handler(ctx, { data }) {
     // Look up the user by external ID to get the foreign key reference
     const userId = data.user_id
-      ? await ctx.runQuery(internal.clerk_driven.users.getUserByExternalId, {
+      ? await ctx.runQuery(internal.system.clerk_driven.users.getByExternalId, {
           externalId: data.user_id,
         })
       : null;
@@ -29,7 +29,8 @@ export const upsertFromClerk = internalMutation({
     };
 
     const invitation = await ctx.runQuery(
-      internal.clerk_driven.organizationInvitations.getInvitationByExternalId,
+      internal.system.clerk_driven.organizationInvitations
+        .getInvitationByExternalId,
       { externalId: data.id }
     );
     if (invitation === null) {
@@ -44,7 +45,8 @@ export const deleteFromClerk = internalMutation({
   args: { clerkInvitationId: v.string() },
   async handler(ctx, { clerkInvitationId }) {
     const invitation = await ctx.runQuery(
-      internal.clerk_driven.organizationInvitations.getInvitationByExternalId,
+      internal.system.clerk_driven.organizationInvitations
+        .getInvitationByExternalId,
       { externalId: clerkInvitationId }
     );
 

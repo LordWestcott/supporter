@@ -4,7 +4,9 @@ import { useAtomValue } from "jotai";
 import { screenAtom } from "@/modules/widget/atoms/widget-atoms";
 import { WidgetAuthScreen } from "@/modules/widget/ui/screens/widget-auth-screen";
 import { WidgetErrorScreen } from "@/modules/widget/ui/screens/widget-error-screen";
-import { WidgetLoadingScreen } from "../screens/widget-loading-screen";
+import { WidgetLoadingScreen } from "@/modules/widget/ui/screens/widget-loading-screen";
+import { WidgetSelectionScreen } from "@/modules/widget/ui/screens/widget-selection-screen";
+import { WidgetChatScreen } from "@/modules/widget/ui/screens/widget-chat-screen";
 
 interface Props {
   organizationId: string | null;
@@ -16,10 +18,10 @@ export const WidgetView = ({ organizationId }: Props) => {
   const screenComponents = {
     loading: <WidgetLoadingScreen organizationId={organizationId} />,
     error: <WidgetErrorScreen />,
-    selection: <p>TODO: Selection screen</p>,
+    selection: <WidgetSelectionScreen />,
     auth: <WidgetAuthScreen />,
     inbox: <p>TODO: Inbox screen</p>,
-    chat: <p>TODO: Chat screen</p>,
+    chat: <WidgetChatScreen />,
     contact: <p>TODO: Contact screen</p>,
   };
   return (

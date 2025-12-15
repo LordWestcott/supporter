@@ -1,7 +1,7 @@
 import { defineTable } from "convex/server";
 import { v } from "convex/values";
 
-export const contactSessions = defineTable({
+export const widgetContactSessions = defineTable({
   name: v.string(),
   email: v.string(),
   organizationId: v.id("organizations"),

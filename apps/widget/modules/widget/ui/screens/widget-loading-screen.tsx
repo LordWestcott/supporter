@@ -42,11 +42,9 @@ export const WidgetLoadingScreen = ({
       ),
     [organizationId]
   );
-  const contactSessionId = useAtomValue(contactSessionIdAtom);
+  const widgetContactSessionId = useAtomValue(contactSessionIdAtom);
 
-  const validateOrganization = useAction(
-    api.clerk_driven.organizations.validateOrganization
-  );
+  const validateOrganization = useAction(api.public.organizations.validateOne);
 
   // 1. Validate Organization.
   useEffect(() => {
@@ -89,15 +87,15 @@ export const WidgetLoadingScreen = ({
   ]);
 
   //2. Validate Session (if exists)
-  const validateContactSession = useMutation(
-    api.public.contactSessions.validateContactSession
+  const validateWidgetContactSession = useMutation(
+    api.public.widget.widgetContactSessions.validateContactSession
   );
   useEffect(() => {
     if (step !== "session") return;
 
     setLoadingMessage("Finding Session...");
 
-    if (!contactSessionId) {
+    if (!widgetContactSessionId) {
       setSessionValid(false);
       setStep("done");
       return;
@@ -105,8 +103,9 @@ export const WidgetLoadingScreen = ({
 
     setLoadingMessage("Verifying session...");
 
-    validateContactSession({
-      contactSessionId: contactSessionId as Id<"contactSessions">,
+    validateWidgetContactSession({
+      widgetContactSessionId:
+        widgetContactSessionId as Id<"widgetContactSessions">,
     })
       .then((result) => {
         setSessionValid(result.valid);
@@ -118,8 +117,8 @@ export const WidgetLoadingScreen = ({
       });
   }, [
     step,
-    contactSessionId,
-    validateContactSession,
+    widgetContactSessionId,
+    validateWidgetContactSession,
     setLoadingMessage,
     setSessionValid,
     setStep,
@@ -129,9 +128,9 @@ export const WidgetLoadingScreen = ({
   useEffect(() => {
     if (step !== "done") return;
 
-    const hasValidSession = contactSessionId && sessionValid;
+    const hasValidSession = widgetContactSessionId && sessionValid;
     setScreen(hasValidSession ? "selection" : "auth");
-  }, [step, setScreen, contactSessionId, sessionValid]);
+  }, [step, setScreen, widgetContactSessionId, sessionValid]);
 
   return (
     <>

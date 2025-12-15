@@ -5,7 +5,8 @@ import { organizations } from "./schemas/organizations.js";
 import { organizationInvitations } from "./schemas/organizationInvitations.js";
 import { organizationMemberships } from "./schemas/organizationMemberships.js";
 import { testTable } from "./schemas/testTable.js";
-import { contactSessions } from "./schemas/contactSessions.js";
+import { widgetContactSessions } from "./schemas/widgetContactSessions.js";
+import { widgetConversations } from "./schemas/widgetConversations.js";
 
 export default defineSchema({
   // Clerk driven tables
@@ -16,7 +17,8 @@ export default defineSchema({
   organizationMemberships,
 
   //Application driven tables
-  contactSessions,
+  widgetContactSessions,
+  widgetConversations,
 
   // Test tables
   testTable,
