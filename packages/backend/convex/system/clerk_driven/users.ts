@@ -2,13 +2,13 @@ import {
   internalMutation,
   internalQuery,
   query,
-} from "../_generated/server.js";
+} from "../../_generated/server.js";
 import { UserJSON } from "@clerk/backend";
 import { v, Validator } from "convex/values";
-import { internal } from "../_generated/api.js";
-import type { Doc } from "../_generated/dataModel.js";
+import { internal } from "../../_generated/api.js";
+import type { Doc } from "../../_generated/dataModel.js";
 
-export const getUserByExternalId = internalQuery({
+export const getByExternalId = internalQuery({
   args: { externalId: v.string() },
   handler: async (ctx, { externalId }) => {
     return await ctx.db
@@ -27,7 +27,7 @@ export const upsertFromClerk = internalMutation({
     };
 
     const user = await ctx.runQuery(
-      internal.clerk_driven.users.getUserByExternalId,
+      internal.system.clerk_driven.users.getByExternalId,
       { externalId: data.id }
     );
     if (user === null) {
@@ -43,7 +43,7 @@ export const deleteFromClerk = internalMutation({
   async handler(ctx, { clerkUserId }) {
     // Look up by external ID (Clerk user ID)
     const user = await ctx.runQuery(
-      internal.clerk_driven.users.getUserByExternalId,
+      internal.system.clerk_driven.users.getByExternalId,
       { externalId: clerkUserId }
     );
 
@@ -56,18 +56,5 @@ export const deleteFromClerk = internalMutation({
       return;
     }
     await ctx.db.delete(user._id);
-  },
-});
-
-export const getCurrentUser = query({
-  args: {},
-  handler: async (ctx): Promise<Doc<"users"> | null> => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (identity === null) {
-      return null;
-    }
-    return await ctx.runQuery(internal.clerk_driven.users.getUserByExternalId, {
-      externalId: identity.subject,
-    });
   },
 });

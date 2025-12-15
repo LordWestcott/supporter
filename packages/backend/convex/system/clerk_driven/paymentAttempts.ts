@@ -1,5 +1,5 @@
-import { internal } from "../_generated/api.js";
-import { internalMutation, internalQuery } from "../_generated/server.js";
+import { internal } from "../../_generated/api.js";
+import { internalMutation, internalQuery } from "../../_generated/server.js";
 import { v } from "convex/values";
 
 export const upsertFromClerk = internalMutation({
@@ -31,7 +31,7 @@ export const upsertFromClerk = internalMutation({
     };
 
     const existingAttempt = await ctx.runQuery(
-      internal.clerk_driven.paymentAttempts.getPaymentAttemptById,
+      internal.system.clerk_driven.paymentAttempts.GetOne,
       { id: data.id }
     );
 
@@ -43,7 +43,7 @@ export const upsertFromClerk = internalMutation({
   },
 });
 
-export const getPaymentAttemptById = internalQuery({
+export const GetOne = internalQuery({
   args: { id: v.string() },
   handler: async (ctx, { id }) => {
     return await ctx.db

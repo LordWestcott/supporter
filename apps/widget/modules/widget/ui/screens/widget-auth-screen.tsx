@@ -44,13 +44,15 @@ export const WidgetAuthScreen = () => {
     },
   });
 
-  const createContactSession = useMutation(api.public.contactSessions.create);
+  const createWidgetContactSession = useMutation(
+    api.public.widget.widgetContactSessions.create
+  );
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     if (!organizationId) {
       return;
     }
 
-    const metadata: Doc<"contactSessions">["metadata"] = {
+    const metadata: Doc<"widgetContactSessions">["metadata"] = {
       userAgent: navigator.userAgent,
       language: navigator.language,
       languages: navigator.languages.map((language) => language.toString()),
@@ -72,13 +74,15 @@ export const WidgetAuthScreen = () => {
     };
 
     try {
-      const contactSessionId = await createContactSession({
+      const widgetContactSessionId = await createWidgetContactSession({
         ...values,
         organizationId: organizationId as Id<"organizations">,
         metadata,
       });
 
-      setContactSessionId(contactSessionId);
+      setContactSessionId(
+        widgetContactSessionId as Id<"widgetContactSessions">
+      );
       setScreen("selection");
     } catch (error) {
       //TODO handle error

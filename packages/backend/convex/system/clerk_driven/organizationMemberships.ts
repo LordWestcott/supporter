@@ -1,5 +1,5 @@
-import { internal } from "../_generated/api.js";
-import { internalMutation, internalQuery } from "../_generated/server.js";
+import { internal } from "../../_generated/api.js";
+import { internalMutation, internalQuery } from "../../_generated/server.js";
 import { v } from "convex/values";
 
 //FROM CLERK TO CONVEX
@@ -8,7 +8,7 @@ export const upsertFromClerk = internalMutation({
   async handler(ctx, { data }) {
     // Look up the user by external ID to get the foreign key reference
     const userId = data.public_user_data?.user_id
-      ? await ctx.runQuery(internal.clerk_driven.users.getUserByExternalId, {
+      ? await ctx.runQuery(internal.system.clerk_driven.users.getByExternalId, {
           externalId: data.public_user_data.user_id,
         })
       : null;
@@ -16,7 +16,7 @@ export const upsertFromClerk = internalMutation({
     // Look up the organization by external ID to get the foreign key reference
     const organizationId = data.organization?.id
       ? await ctx.runQuery(
-          internal.clerk_driven.organizations.getOrganizationByExternalId,
+          internal.system.clerk_driven.organizations.getByExternalId,
           { externalId: data.organization.id }
         )
       : null;
@@ -35,7 +35,8 @@ export const upsertFromClerk = internalMutation({
     };
 
     const membership = await ctx.runQuery(
-      internal.clerk_driven.organizationMemberships.getMembershipByExternalId,
+      internal.system.clerk_driven.organizationMemberships
+        .getMembershipByExternalId,
       { externalId: data.id }
     );
     if (membership === null) {
@@ -50,7 +51,8 @@ export const deleteFromClerk = internalMutation({
   args: { clerkMembershipId: v.string() },
   async handler(ctx, { clerkMembershipId }) {
     const membership = await ctx.runQuery(
-      internal.clerk_driven.organizationMemberships.getMembershipByExternalId,
+      internal.system.clerk_driven.organizationMemberships
+        .getMembershipByExternalId,
       { externalId: clerkMembershipId }
     );
 
