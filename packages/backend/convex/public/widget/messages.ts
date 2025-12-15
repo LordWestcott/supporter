@@ -40,6 +40,13 @@ export const create = action({
       });
     }
 
+    if (conversation.widgetContactSessionId !== args.widgetContactSessionId) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        message: "Conversation does not belong to this contact session",
+      });
+    }
+
     if (conversation.status === "resolved") {
       throw new ConvexError({
         code: "BAD_REQUEST", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
@@ -81,6 +88,20 @@ export const getMany = query({
       throw new ConvexError({
         code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
         message: "Contact session expired",
+      });
+    }
+
+    const conversation = await ctx.runQuery(
+      internal.system.widget.widgetConversations.getByThreadId,
+      { threadId: args.threadId }
+    );
+    if (
+      !conversation ||
+      conversation.widgetContactSessionId !== args.widgetContactSessionId
+    ) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        message: "Conversation does not belong to this session",
       });
     }
 

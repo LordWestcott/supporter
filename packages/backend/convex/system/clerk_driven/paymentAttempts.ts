@@ -31,7 +31,7 @@ export const upsertFromClerk = internalMutation({
     };
 
     const existingAttempt = await ctx.runQuery(
-      internal.system.clerk_driven.paymentAttempts.GetOne,
+      internal.system.clerk_driven.paymentAttempts.getOne,
       { id: data.id }
     );
 
@@ -43,7 +43,7 @@ export const upsertFromClerk = internalMutation({
   },
 });
 
-export const GetOne = internalQuery({
+export const getOne = internalQuery({
   args: { id: v.string() },
   handler: async (ctx, { id }) => {
     return await ctx.db

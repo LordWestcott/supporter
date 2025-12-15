@@ -38,7 +38,6 @@ export const WidgetSelectionScreen = () => {
   );
 
   const handleNewChat = async () => {
-    setIsPending(true);
     if (!organizationId) {
       setScreen("error");
       setErrorMessage("Missing organization ID");
@@ -50,6 +49,7 @@ export const WidgetSelectionScreen = () => {
       return;
     }
 
+    setIsPending(true);
     try {
       const newConversationId = await createWidgetConversation({
         organizationId: organizationId as Id<"organizations">,

@@ -7,8 +7,6 @@ export type CurrentUser = {
   name: string;
 };
 
-//TODO: Figure out if this should be internal.
-//FIXME: 100% we should not be returning the whole user object here.
 export const getCurrent = query({
   args: {},
   handler: async (ctx): Promise<CurrentUser | null> => {

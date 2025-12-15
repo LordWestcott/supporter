@@ -12,7 +12,11 @@ export const getOne = query({
   },
   handler: async (ctx, args) => {
     const session = await ctx.db.get(args.widgetContactSessionId);
-    if (!session || session.expiresAt < Date.now()) {
+    if (
+      !session ||
+      session.expiresAt < Date.now() ||
+      session.organizationId !== args.organizationId
+    ) {
       throw new ConvexError({
         code: "UNAUTHORIZED",
         message: "Invalid session",
@@ -47,7 +51,11 @@ export const create = mutation({
   },
   handler: async (ctx, args) => {
     const session = await ctx.db.get(args.widgetContactSessionId);
-    if (!session || session.expiresAt < Date.now()) {
+    if (
+      !session ||
+      session.expiresAt < Date.now() ||
+      session.organizationId !== args.organizationId
+    ) {
       throw new ConvexError({
         code: "UNAUTHORIZED",
         message: "Invalid session",
