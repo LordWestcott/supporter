@@ -73,11 +73,9 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Container element for action controls positioned within a Card layout.
+ * Container for action controls within a Card layout; rendered as a `div` with `data-slot="card-action"`.
  *
- * The element is annotated with `data-slot="card-action"` and accepts additional CSS classes via `className`.
- *
- * @returns The `div` element used to host card action content
+ * @returns The `div` element rendered as the card's action area.
  */
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   return (

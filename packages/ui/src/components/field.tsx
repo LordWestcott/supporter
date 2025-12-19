@@ -29,10 +29,10 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
 }
 
 /**
- * Renders a legend for a field group and applies a visual variant.
+ * Renders a field group legend with a visual size variant.
  *
- * @param variant - Visual variant to apply: `legend` (default, larger text) or `label` (smaller text)
- * @returns The legend element with variant-specific styling for use within a Field composition
+ * @param variant - "legend" for larger text (default) or "label" for smaller text
+ * @returns The rendered `legend` element with variant-specific styling and data attributes
  */
 function FieldLegend({
   className,
@@ -100,10 +100,10 @@ const fieldVariants = cva(
 )
 
 /**
- * Render a grouped field container with orientation-aware layout classes.
+ * Renders a grouped field container that exposes orientation and styling hooks.
  *
- * @param orientation - Layout orientation: `"vertical"`, `"horizontal"`, or `"responsive"`. Controls `data-orientation` and the applied layout classes.
- * @returns A `div` element with `role="group"`, `data-slot="field"`, `data-orientation` set to the provided orientation, and classes reflecting the chosen layout
+ * @param orientation - Layout orientation: "vertical", "horizontal", or "responsive". Controls the `data-orientation` attribute and applied layout classes.
+ * @returns A `div` element with `role="group"`, `data-slot="field"`, `data-orientation` set to the provided orientation, and classes corresponding to the chosen layout.
  */
 function Field({
   className,
@@ -165,10 +165,9 @@ function FieldLabel({
 }
 
 /**
- * Render an inline field title used for compact, medium-weight text with reduced opacity when disabled.
+ * Renders a compact inline field title used as the field label slot, styled with medium weight and reduced opacity when disabled.
  *
- * @param className - Additional CSS classes merged with the component's base styles.
- * @returns The div element used as the field title slot.
+ * @returns The div element serving as the field title slot.
  */
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -184,9 +183,9 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Render a paragraph used as a field description with orientation- and link-aware styling.
+ * Renders a paragraph for field descriptions with orientation- and link-aware styling.
  *
- * Forwards all <p> props to the underlying element and exposes the composition slot `data-slot="field-description"`.
+ * Forwards all `<p>` props to the underlying element and exposes the composition slot `data-slot="field-description"`.
  *
  * @returns A paragraph element with `data-slot="field-description"`.
  */

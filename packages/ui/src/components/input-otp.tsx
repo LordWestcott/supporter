@@ -7,10 +7,10 @@ import { MinusIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Renders an OTPInput with preset container and input class names while allowing additional class names and all OTPInput props.
+ * Render an OTPInput with preset container and input styling while allowing additional class names and passthrough props.
  *
- * @param containerClassName - Additional class names appended to the OTPInput container's class list
- * @returns The OTPInput element with merged container and input class names
+ * @param containerClassName - Extra class names appended to the OTPInput container's class list
+ * @returns The rendered OTPInput element with merged container and input class names
  */
 function InputOTP({
   className,
@@ -84,9 +84,9 @@ function InputOTPSlot({
 }
 
 /**
- * Render a visual separator between OTP slots.
+ * Renders a visual separator used between OTP slots.
  *
- * @returns A `div` element with `role="separator"` that contains a `MinusIcon`
+ * @returns A div element with role `separator` containing a MinusIcon
  */
 function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (

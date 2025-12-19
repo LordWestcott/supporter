@@ -244,10 +244,9 @@ function CarouselPrevious({
 }
 
 /**
- * Render the next navigation button for a Carousel, positioned according to orientation and disabled when forward scrolling is unavailable.
+ * Render the carousel's next navigation button; positioning adapts to orientation and the button is disabled when forward scrolling is unavailable.
  *
- * @param props - Props forwarded to the underlying Button (supports `className`, `variant`, `size`, and other Button props). Defaults: `variant="outline"`, `size="icon"`.
- * @returns The Carousel's next navigation Button element.
+ * @returns The next navigation Button element.
  */
 function CarouselNext({
   className,

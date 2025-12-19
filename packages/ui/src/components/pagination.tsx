@@ -93,12 +93,12 @@ function PaginationLink({
 }
 
 /**
- * Render the "previous page" pagination control.
+ * Renders the previous-page pagination control.
  *
  * The control has an accessible label `aria-label="Go to previous page"`, displays a left
  * chevron icon, and shows the text "Previous" on screens at `sm` and larger.
  *
- * @returns The PaginationLink configured as the previous-page control
+ * @returns The pagination link element configured as the previous-page control
  */
 function PaginationPrevious({
   className,

@@ -80,9 +80,7 @@ const navigationMenuTriggerStyle = cva(
 )
 
 /**
- * Renders a styled navigation menu trigger with a chevron icon that rotates when the menu is open.
- *
- * Forwards all props to the underlying NavigationMenu Trigger and renders children inside the trigger.
+ * Render a styled navigation menu trigger that displays children and a chevron icon which rotates when the menu is open.
  *
  * @returns The navigation menu trigger element
  */

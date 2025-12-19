@@ -45,10 +45,10 @@ function AlertDialogPortal({
 }
 
 /**
- * Renders the dialog backdrop with project-specific animation and semi-transparent black styling.
+ * Render the alert dialog backdrop with the component's default animations and semi-transparent black background.
  *
- * @param className - Additional CSS classes to merge with the component's default overlay classes
- * @returns A React element representing the alert dialog overlay
+ * @param className - Additional CSS classes merged with the overlay's default classes
+ * @returns The alert dialog overlay element
  */
 function AlertDialogOverlay({
   className,
@@ -67,12 +67,12 @@ function AlertDialogOverlay({
 }
 
 /**
- * Render the alert dialog content inside a portal with an overlay and project-specific styling.
+ * Renders alert dialog content inside a portal with an overlay and project-specific styling.
  *
- * The content is centered, responsive, and includes open/close animations and standardized layout classes.
- * All additional props are forwarded to the underlying Radix AlertDialog.Content element.
+ * The element is centered, responsive, includes open/close animations, and forwards all received props
+ * to the underlying Radix AlertDialog.Content.
  *
- * @returns The rendered AlertDialog content React element
+ * @returns The alert dialog content React element wrapped in a portal and overlay
  */
 function AlertDialogContent({
   className,

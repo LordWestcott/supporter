@@ -74,9 +74,9 @@ function DropdownMenuContent({
 }
 
 /**
- * Render a dropdown menu group element with a standardized slot attribute.
+ * Renders a grouped section inside a dropdown menu and applies a standardized slot attribute.
  *
- * @returns The dropdown group element with `data-slot="dropdown-menu-group"`.
+ * @returns A `DropdownMenuPrimitive.Group` element with `data-slot="dropdown-menu-group"`
  */
 function DropdownMenuGroup({
   ...props
@@ -87,11 +87,11 @@ function DropdownMenuGroup({
 }
 
 /**
- * Render a styled dropdown menu item that supports an optional inset and visual variant.
+ * Renders a dropdown menu item with optional inset spacing and a visual variant.
  *
- * @param inset - If true, applies inset spacing for leading visuals (e.g., icons).
- * @param variant - Visual style: `"default"` for normal styling or `"destructive"` for emphasis.
- * @returns The rendered JSX element for the dropdown menu item.
+ * @param inset - If true, applies inset spacing for leading visuals such as icons.
+ * @param variant - Visual style to apply: `"default"` for normal appearance or `"destructive"` for emphasis.
+ * @returns A JSX element representing the dropdown menu item.
  */
 function DropdownMenuItem({
   className,
@@ -153,9 +153,9 @@ function DropdownMenuCheckboxItem({
 }
 
 /**
- * Render a radio group for use inside the dropdown menu.
+ * Renders a radio group for dropdown menus with a standardized data-slot.
  *
- * @returns The `RadioGroup` element with `data-slot="dropdown-menu-radio-group"` and all provided props forwarded.
+ * @returns The `RadioGroup` element with `data-slot="dropdown-menu-radio-group"` and any provided props forwarded.
  */
 function DropdownMenuRadioGroup({
   ...props
@@ -247,7 +247,7 @@ function DropdownMenuSeparator({
 /**
  * Right-aligned shortcut label for dropdown menu items.
  *
- * @returns The rendered `span` element with muted, small text and right-aligned styling
+ * @returns A span element used to display a right-aligned shortcut label with muted foreground and small text.
  */
 function DropdownMenuShortcut({
   className,
@@ -277,10 +277,10 @@ function DropdownMenuSub({
 }
 
 /**
- * Render a styled submenu trigger that shows a right chevron indicator.
+ * Renders a submenu trigger styled with a right chevron indicator.
  *
- * @param inset - When true, adds left padding to align the trigger with inset menu items.
- * @returns The rendered submenu trigger element.
+ * @param inset - If true, adds left padding to align the trigger with inset menu items.
+ * @returns A SubTrigger element containing the trigger content and a right-aligned chevron icon.
  */
 function DropdownMenuSubTrigger({
   className,

@@ -111,10 +111,10 @@ const itemMediaVariants = cva(
 )
 
 /**
- * Renders the item's media container and applies variant-specific styling.
+ * Render the item's media container with variant-specific styling.
  *
- * @param variant - Controls the media styling. `"default"` applies no special sizing, `"icon"` styles the media as a small icon container, and `"image"` styles the media as an image container with overflow and cover behavior.
- * @returns A div element representing the item media slot with variant-aware classes and attributes.
+ * @param variant - Selects the media appearance: `"default"` (no special sizing), `"icon"` (small framed icon), or `"image"` (framed image with overflow and cover behavior)
+ * @returns A div used as the item's media slot with variant-aware classes and attributes
  */
 function ItemMedia({
   className,
@@ -134,7 +134,8 @@ function ItemMedia({
 /**
  * Render the item's content area and mark it with `data-slot="item-content"`.
  *
- * The container grows to fill available space and collapses to intrinsic size when adjacent to another `item-content` slot.
+ * The container grows to fill available space and collapses to its intrinsic size
+ * when adjacent to another `item-content` slot.
  *
  * @returns The content container element with layout classes and `data-slot="item-content"`
  */
@@ -152,9 +153,9 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the item's title area with compact typography and horizontal spacing.
+ * Render the item's title area with compact typography and horizontal spacing.
  *
- * @returns The title container element with `data-slot="item-title"`.
+ * @returns A div element used as the item's title; includes the attribute `data-slot="item-title"`.
  */
 function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -205,9 +206,9 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the header region for an item, laying out content on opposite sides.
+ * Render the header region for an item that places content on opposite sides.
  *
- * @returns The header element for an item with spacing and alignment applied.
+ * @returns A div element with `data-slot="item-header"` and layout classes that align children with space between them.
  */
 function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (

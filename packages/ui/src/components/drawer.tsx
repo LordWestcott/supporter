@@ -6,7 +6,7 @@ import { Drawer as DrawerPrimitive } from "vaul"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Marks the drawer slot for composition by rendering Vaul's DrawerPrimitive.Root and forwards all received props.
+ * Marks the drawer composition slot and forwards received props to Vaul's DrawerPrimitive.Root.
  *
  * @returns A React element of DrawerPrimitive.Root with `data-slot="drawer"`
  */
@@ -73,13 +73,13 @@ function DrawerOverlay({
 }
 
 /**
- * Render drawer content inside a portal with an overlay and direction-aware layout.
+ * Renders drawer content inside a portal with an overlay and direction-aware layout.
  *
- * Renders a portal that contains the overlay and the drawer content element, and adds
- * data-slot attributes for "drawer-portal" and "drawer-content" to enable consistent composition.
+ * Adds data-slot attributes ("drawer-portal" on the portal and "drawer-content" on the content)
+ * and composes direction-dependent classes to control placement, sizing, and borders.
  *
  * @param className - Additional CSS classes to merge into the content element's class list
- * @returns A React element containing the portal-backed drawer content and overlay
+ * @returns A React element containing the portal-backed drawer content and its overlay
  */
 function DrawerContent({
   className,
@@ -130,10 +130,10 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Render the drawer footer anchored to the bottom of the drawer that provides vertical spacing.
+ * Renders a drawer footer anchored to the bottom that provides vertical spacing.
  *
- * @param className - Additional CSS classes to merge with the footer's default layout classes
- * @returns The `div` element used as the drawer footer with default spacing and layout classes
+ * @param className - Additional CSS classes to merge with the footer's default layout (`mt-auto flex flex-col gap-2 p-4`)
+ * @returns The footer `div` element with default spacing and layout classes
  */
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -146,10 +146,10 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the drawer title with a standardized data-slot and base typography.
+ * Render the drawer title using a consistent data-slot and base typography.
  *
- * @param className - Additional CSS classes to merge with the default text-foreground and font-semibold
- * @returns The DrawerPrimitive.Title element with merged `className` and `data-slot="drawer-title"`
+ * @param className - Additional CSS classes merged with `text-foreground font-semibold`
+ * @returns The rendered DrawerPrimitive.Title element with merged `className` and `data-slot="drawer-title"`
  */
 function DrawerTitle({
   className,

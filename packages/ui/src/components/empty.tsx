@@ -78,11 +78,11 @@ function EmptyMedia({
 }
 
 /**
- * Renders the title region for an empty-state layout.
+ * Render the title region for an empty-state layout.
  *
- * Applies base title typography and merges any provided `className`; forwards remaining props to the element.
+ * The element receives base title typography and any provided `className`; all other props are forwarded to the rendered element.
  *
- * @returns The `div` element used as the empty-state title.
+ * @returns The `div` element representing the empty-state title.
  */
 function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (

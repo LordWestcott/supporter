@@ -62,7 +62,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
  * Renders the alert description slot with preset typography and layout classes.
  *
  * @param className - Additional class names to merge with the component's default styles
- * @returns The `div` element for the alert description with composed classes and forwarded props
+ * @returns The alert description `div` element with composed classes
  */
 function AlertDescription({
   className,

@@ -7,10 +7,10 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Render the Menubar root with default design-system styling and a `data-slot="menubar"` attribute.
+ * Renders the menubar root with design-system styling and a `data-slot="menubar"` attribute.
  *
- * @param className - Additional CSS classes to merge with the component's default styles
- * @returns The Menubar root element
+ * @param className - Additional CSS classes merged with the component's default styles
+ * @returns The rendered menubar root element
  */
 function Menubar({
   className,
@@ -51,7 +51,7 @@ function MenubarGroup({
 }
 
 /**
- * Renders a Menubar portal host for rendering menubar content outside the normal DOM flow.
+ * Host portal for menubar content that renders outside the normal DOM flow.
  *
  * @returns A Radix Menubar Portal element with `data-slot="menubar-portal"` that forwards all received props.
  */
@@ -62,9 +62,9 @@ function MenubarPortal({
 }
 
 /**
- * Renders a radio group element annotated with `data-slot="menubar-radio-group"`.
+ * Renders a RadioGroup for menubar controls and annotates it with `data-slot="menubar-radio-group"`.
  *
- * @returns A RadioGroup element with `data-slot="menubar-radio-group"` and any provided props applied.
+ * @returns The RadioGroup element with `data-slot="menubar-radio-group"` and any supplied props applied.
  */
 function MenubarRadioGroup({
   ...props
@@ -99,9 +99,9 @@ function MenubarTrigger({
 }
 
 /**
- * Renders menubar popover content inside a portal with preset alignment, offsets, and styling.
+ * Render menubar popover content inside a portal with preset alignment, offsets, and styling.
  *
- * @param className - Additional class names to merge with the component's default styling
+ * @param className - Additional class names merged with the component's default styling
  * @param align - Content alignment relative to the trigger (e.g., `"start"`, `"center"`, `"end"`)
  * @param alignOffset - Pixel offset applied to alignment
  * @param sideOffset - Pixel offset applied to the side
@@ -228,12 +228,12 @@ function MenubarRadioItem({
 }
 
 /**
- * Styled label for use inside menubar components.
+ * Render a styled label for use inside menubar components.
  *
- * Applies consistent padding and font styles, sets `data-slot="menubar-label"`,
- * and sets `data-inset` when `inset` is true to increase left padding for icon alignment.
+ * Applies padding and font styles, sets `data-slot="menubar-label"`, and sets
+ * `data-inset` when `inset` is true to add left padding for alignment with item icons.
  *
- * @param inset - When true, increases left padding to align the label with item icons
+ * @param inset - When true, adds extra left padding so the label aligns with item icons
  * @returns The menubar label element
  */
 function MenubarLabel({
@@ -307,10 +307,10 @@ function MenubarSub({
 }
 
 /**
- * Renders a styled menubar sub-trigger that displays its children and a trailing chevron icon.
+ * Render a menubar sub-trigger that displays its children with a trailing chevron icon.
  *
- * @param inset - When `true`, applies additional left padding to visually inset the trigger.
- * @returns A Menubar sub-trigger element with composed styling and a right-facing chevron icon.
+ * @param inset - If true, applies extra left padding to visually inset the trigger.
+ * @returns The menubar sub-trigger element with composed styling and a right-facing chevron icon.
  */
 function MenubarSubTrigger({
   className,
@@ -337,9 +337,9 @@ function MenubarSubTrigger({
 }
 
 /**
- * Renders a menubar submenu container with design-system styling and `data-slot="menubar-sub-content"`.
+ * Renders the submenu content for a menubar with design-system styling and data-slot="menubar-sub-content".
  *
- * @returns The Radix SubContent element with applied design-system classes and `data-slot="menubar-sub-content"`.
+ * @returns The Radix SubContent element with applied design-system classes and `data-slot="menubar-sub-content"`
  */
 function MenubarSubContent({
   className,

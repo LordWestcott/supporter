@@ -35,18 +35,17 @@ function Command({
 }
 
 /**
- * Renders a Dialog containing a styled command palette with accessible metadata.
+ * Renders a dialog containing a styled command palette with accessible metadata.
  *
- * The dialog includes a screen-reader-only header for the provided title and description
- * and renders the supplied command subtree inside a styled Command container.
+ * Includes a screen-reader-only header for the provided title and description and
+ * places the supplied command subtree inside a styled Command container.
  *
  * @param title - Accessible dialog title (default: "Command Palette")
  * @param description - Accessible dialog description (default: "Search for a command to run...")
  * @param children - Command subtree to render inside the palette
  * @param className - Additional classes applied to the DialogContent container
  * @param showCloseButton - Whether to show the DialogContent close button (default: true)
- * @param props - Additional Dialog props forwarded to the Dialog component
- * @returns The Dialog element containing the command palette
+ * @returns The rendered Dialog element containing the command palette
  */
 function CommandDialog({
   title = "Command Palette",
@@ -80,13 +79,12 @@ function CommandDialog({
 }
 
 /**
- * Render a command palette input with a leading search icon.
+ * Renders a command palette input with a leading search icon.
  *
- * The component renders a wrapper containing a search icon and a focusable input suitable for use
- * inside the command palette. Accepts any props supported by the underlying `CommandPrimitive.Input`
- * (including `className`) which will be forwarded to the input element.
+ * Forwards all props to the underlying CommandPrimitive.Input and applies layout,
+ * data-slot attributes, and default styling for the input wrapper and icon.
  *
- * @returns A React element containing the command input and its decorative search icon
+ * @returns A React element containing the styled input and its decorative search icon
  */
 function CommandInput({
   className,
@@ -134,10 +132,9 @@ function CommandList({
 }
 
 /**
- * Renders a styled empty-state element for the command palette.
+ * Renders the command palette's styled empty-state element.
  *
- * @param props - Props forwarded to the underlying `CommandPrimitive.Empty` element.
- * @returns The rendered `CommandPrimitive.Empty` element with default styling and `data-slot="command-empty"`.
+ * @returns The `CommandPrimitive.Empty` element with default padding, centered small text, and `data-slot="command-empty"`. 
  */
 function CommandEmpty({
   ...props
@@ -152,9 +149,9 @@ function CommandEmpty({
 }
 
 /**
- * Wraps cmdk's CommandPrimitive.Group with default styling and a data-slot attribute.
+ * Renders a styled CommandPrimitive.Group with standardized slot and padding.
  *
- * @returns The rendered CommandPrimitive.Group element with default styling and the provided `className` merged.
+ * @returns A CommandPrimitive.Group element with data-slot="command-group" and merged styling classes.
  */
 function CommandGroup({
   className,

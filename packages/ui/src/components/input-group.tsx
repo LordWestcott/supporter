@@ -114,9 +114,9 @@ const inputGroupButtonVariants = cva(
 )
 
 /**
- * Render a Button configured as an input-group addon.
+ * Renders a Button configured for use as an input-group addon.
  *
- * @returns A Button element styled for input-group usage with a `data-size` attribute and merged classes reflecting the chosen size and variant.
+ * @returns A Button element styled for input-group usage, with a `data-size` attribute and classes composed from the selected size and variant
  */
 function InputGroupButton({
   className,
@@ -156,9 +156,9 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
 }
 
 /**
- * Renders an input element styled to integrate as the main control of an input group.
+ * Render the main input control for an input group.
  *
- * @returns An `Input` element with `data-slot="input-group-control"`, flexible layout, no border or background, focus ring suppressed, and any provided `className` merged into its classes.
+ * @returns The `Input` element with `data-slot="input-group-control"`, classes for flexible layout, no border or background, suppressed focus ring, and any provided `className` merged into its classes.
  */
 function InputGroupInput({
   className,

@@ -66,11 +66,11 @@ function AccordionTrigger({
 }
 
 /**
- * Renders an accordion content panel with open/closed animations, overflow handling, and inner padding.
+ * Render the accordion content panel with open/closed animations, overflow handling, and inner padding.
  *
- * @param className - Additional CSS classes applied to the inner padded container.
- * @param children - Content to display inside the accordion panel.
- * @returns The rendered accordion content element with animation and padding.
+ * @param className - Additional CSS classes applied to the inner padded container
+ * @param children - Elements to display inside the accordion panel
+ * @returns The accordion content element with open/closed animations and inner padding
  */
 function AccordionContent({
   className,
