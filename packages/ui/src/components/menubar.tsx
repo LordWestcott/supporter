@@ -40,7 +40,7 @@ function MenubarMenu({
 }
 
 /**
- * Wraps Radix's Menubar Group, adding a data-slot and forwarding all props.
+ * Render a Menubar Group element with a standardized `data-slot` and forwarded props.
  *
  * @returns A Menubar Group element with `data-slot="menubar-group"` and the provided props applied.
  */
@@ -228,13 +228,12 @@ function MenubarRadioItem({
 }
 
 /**
- * Render a styled label for use inside menubar components.
+ * Renders a styled label for menubar content.
  *
- * Applies padding and font styles, sets `data-slot="menubar-label"`, and sets
- * `data-inset` when `inset` is true to add left padding for alignment with item icons.
+ * Sets `data-slot="menubar-label"` and applies left padding when `inset` is true so the label aligns with item icons.
  *
- * @param inset - When true, adds extra left padding so the label aligns with item icons
- * @returns The menubar label element
+ * @param inset - When true, adds extra left padding to align the label with item icons
+ * @returns The rendered menubar label element
  */
 function MenubarLabel({
   className,
@@ -307,10 +306,10 @@ function MenubarSub({
 }
 
 /**
- * Render a menubar sub-trigger that displays its children with a trailing chevron icon.
+ * Renders a menubar submenu trigger that displays its children with a trailing chevron icon.
  *
- * @param inset - If true, applies extra left padding to visually inset the trigger.
- * @returns The menubar sub-trigger element with composed styling and a right-facing chevron icon.
+ * @param inset - When true, applies additional left padding to visually inset the trigger.
+ * @returns The menubar sub-trigger element containing the provided children and a right-facing chevron icon.
  */
 function MenubarSubTrigger({
   className,
@@ -337,9 +336,9 @@ function MenubarSubTrigger({
 }
 
 /**
- * Renders the submenu content for a menubar with design-system styling and data-slot="menubar-sub-content".
+ * Submenu content for a menubar with design-system styling and `data-slot="menubar-sub-content"`.
  *
- * @returns The Radix SubContent element with applied design-system classes and `data-slot="menubar-sub-content"`
+ * @returns The Radix SubContent element with design-system classes and `data-slot="menubar-sub-content"`.
  */
 function MenubarSubContent({
   className,

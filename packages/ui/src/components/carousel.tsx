@@ -204,14 +204,11 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders a previous-slide navigation button for the enclosing Carousel.
+ * Render the carousel's previous navigation button; positioning adapts to orientation and the button is disabled when backward scrolling is unavailable.
  *
- * The button is positioned according to the carousel orientation, shows a left arrow icon,
- * is disabled when previous scrolling is not possible, and invokes the carousel's `scrollPrev`
- * when activated. Accepts the same props as the underlying `Button` component; `variant`
- * defaults to `"outline"` and `size` defaults to `"icon"`.
- *
- * @returns The carousel "previous" navigation button element
+ * @param variant - Button variant; defaults to `"outline"`.
+ * @param size - Button size; defaults to `"icon"`.
+ * @returns The previous navigation Button element.
  */
 function CarouselPrevious({
   className,

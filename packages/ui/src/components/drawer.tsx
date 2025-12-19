@@ -146,10 +146,10 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Render the drawer title using a consistent data-slot and base typography.
+ * Renders the drawer title element with a standardized `data-slot` and base typography.
  *
- * @param className - Additional CSS classes merged with `text-foreground font-semibold`
- * @returns The rendered DrawerPrimitive.Title element with merged `className` and `data-slot="drawer-title"`
+ * @param className - Additional CSS classes to merge with `text-foreground font-semibold`
+ * @returns The `DrawerPrimitive.Title` element with merged `className` and `data-slot="drawer-title"`
  */
 function DrawerTitle({
   className,

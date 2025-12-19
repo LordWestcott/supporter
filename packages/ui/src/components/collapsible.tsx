@@ -15,7 +15,7 @@ function Collapsible({
 }
 
 /**
- * Renders Radix's CollapsibleTrigger with data-slot="collapsible-trigger" and forwards received props.
+ * Renders Radix's CollapsibleTrigger with a `data-slot="collapsible-trigger"` attribute and forwards received props.
  *
  * @returns A CollapsibleTrigger element with `data-slot="collapsible-trigger"` and the received props applied
  */

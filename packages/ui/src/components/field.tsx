@@ -142,9 +142,9 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders a Label configured as the field's label slot with layout and state-aware styling.
+ * Render the field label slot with responsive layout and state-aware styling.
  *
- * @returns A `Label` element with `data-slot="field-label"`, merged class names for responsive layout, grouping, and state styles, and any forwarded props.
+ * @returns The `Label` element with `data-slot="field-label"`, merged class names for layout and visual states, and any forwarded props.
  */
 function FieldLabel({
   className,

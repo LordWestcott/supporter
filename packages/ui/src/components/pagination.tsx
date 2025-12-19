@@ -64,10 +64,12 @@ type PaginationLinkProps = {
 /**
  * Renders a pagination link anchor with appropriate styling and ARIA state when active.
  *
+ * When `isActive` is true, the link receives active styling and `aria-current="page"`.
+ *
  * @param className - Additional CSS classes to apply to the anchor
- * @param isActive - Whether this link represents the current page; when `true` sets `aria-current="page"` and applies active styling
+ * @param isActive - Whether this link represents the current page
  * @param size - Size variant forwarded to the underlying button styles
- * @returns The anchor element used as a pagination control
+ * @returns The anchor element for a pagination control
  */
 function PaginationLink({
   className,
@@ -93,10 +95,10 @@ function PaginationLink({
 }
 
 /**
- * Renders the previous-page pagination control.
+ * Renders the previous-page pagination control with an accessible label and icon.
  *
- * The control has an accessible label `aria-label="Go to previous page"`, displays a left
- * chevron icon, and shows the text "Previous" on screens at `sm` and larger.
+ * The control has aria-label="Go to previous page", displays a left chevron icon,
+ * and shows the text "Previous" on screens `sm` and larger.
  *
  * @returns The pagination link element configured as the previous-page control
  */

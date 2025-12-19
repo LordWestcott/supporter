@@ -6,10 +6,9 @@ import * as PopoverPrimitive from "@radix-ui/react-popover"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Renders a popover root element and forwards all received props to it.
+ * Renders a popover root element with all received props applied.
  *
- * @param props - Props to apply to the popover root element
- * @returns The rendered popover root element
+ * @returns The popover root element with all received props applied
  */
 function Popover({
   ...props
@@ -18,10 +17,9 @@ function Popover({
 }
 
 /**
- * Renders a popover trigger element and forwards all received props to the underlying Radix Popover Trigger.
+ * Renders a popover trigger element that marks the underlying Radix Trigger with `data-slot="popover-trigger"`.
  *
- * @param props - Props forwarded to PopoverPrimitive.Trigger
- * @returns A PopoverPrimitive.Trigger element with `data-slot="popover-trigger"` and the provided props
+ * @returns The Radix Popover Trigger element with `data-slot="popover-trigger"` and all provided props applied.
  */
 function PopoverTrigger({
   ...props
@@ -30,14 +28,12 @@ function PopoverTrigger({
 }
 
 /**
- * Render popover content positioned relative to its trigger, mounted in a Radix Portal.
+ * Renders popover content positioned relative to its trigger and mounted in a Radix Portal.
  *
- * Renders a styled PopoverPrimitive.Content element inside PopoverPrimitive.Portal and composes the component's default classes with any provided `className`.
- *
- * @param className - Additional CSS classes appended to the component's default styles.
+ * @param className - Additional CSS classes to append to the component's default styles.
  * @param align - Alignment of the content relative to the trigger; defaults to "center".
  * @param sideOffset - Distance in pixels between the trigger and the content; defaults to 4.
- * @returns The rendered popover content element.
+ * @returns The popover content element.
  */
 function PopoverContent({
   className,

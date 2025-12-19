@@ -81,10 +81,11 @@ function CommandDialog({
 /**
  * Renders a command palette input with a leading search icon.
  *
- * Forwards all props to the underlying CommandPrimitive.Input and applies layout,
- * data-slot attributes, and default styling for the input wrapper and icon.
+ * The input receives any props supported by the underlying command primitive input;
+ * the provided `className` is merged with default input classes.
  *
- * @returns A React element containing the styled input and its decorative search icon
+ * @param className - Additional class names to append to the input element
+ * @returns The rendered input element together with its decorative search icon
  */
 function CommandInput({
   className,
@@ -109,11 +110,11 @@ function CommandInput({
 }
 
 /**
- * Renders a styled, scroll-constrained CommandPrimitive.List for the command palette.
+ * Renders a styled, vertically scrollable command list with a 300px maximum height.
  *
- * Adds `data-slot="command-list"` and applies vertical scrolling with a 300px max height.
+ * Applies `data-slot="command-list"` and merges any provided className with the default scroll and sizing styles.
  *
- * @returns The CommandPrimitive.List element configured as a vertically scrollable list with a 300px max height.
+ * @returns A `CommandPrimitive.List` element configured as a vertically scrollable list with a max height of 300px.
  */
 function CommandList({
   className,

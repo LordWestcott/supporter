@@ -66,7 +66,7 @@ function AccordionTrigger({
 }
 
 /**
- * Render the accordion content panel with open/closed animations, overflow handling, and inner padding.
+ * Renders the accordion content panel with open/closed animations, overflow handling, and inner padding
  *
  * @param className - Additional CSS classes applied to the inner padded container
  * @param children - Elements to display inside the accordion panel

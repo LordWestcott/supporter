@@ -40,12 +40,12 @@ const buttonVariants = cva(
 );
 
 /**
- * Render a styled button or apply button styles to a provided child element.
+ * Renders a styled button or applies button styles to a provided child element.
  *
  * @param variant - Visual style to apply (e.g., "default", "destructive", "outline", "secondary", "ghost", "link", "transparent")
  * @param size - Size preset to apply (e.g., "default", "sm", "lg", "icon", "icon-sm", "icon-lg")
  * @param asChild - When `true`, render the provided child element via `Slot` instead of a native `button`
- * @returns A styled `button` element, or the provided child element with button styling when `asChild` is `true`
+ * @returns The rendered element: a native `button`, or the provided child element with button styling when `asChild` is `true`
  */
 function Button({
   className,

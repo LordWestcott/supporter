@@ -245,9 +245,9 @@ function DropdownMenuSeparator({
 }
 
 /**
- * Right-aligned shortcut label for dropdown menu items.
+ * Render a right-aligned shortcut label for dropdown menu items.
  *
- * @returns A span element used to display a right-aligned shortcut label with muted foreground and small text.
+ * @returns A `span` element with `data-slot="dropdown-menu-shortcut"` and styling for right-aligned, muted, small text.
  */
 function DropdownMenuShortcut({
   className,
@@ -266,9 +266,9 @@ function DropdownMenuShortcut({
 }
 
 /**
- * Render a Radix DropdownMenu Sub component with a standardized `data-slot`.
+ * Renders a dropdown submenu wrapper that attaches data-slot="dropdown-menu-sub".
  *
- * @returns A `DropdownMenuPrimitive.Sub` element with `data-slot="dropdown-menu-sub"` and the incoming props forwarded
+ * @returns The underlying DropdownMenuPrimitive.Sub element with `data-slot="dropdown-menu-sub"`.
  */
 function DropdownMenuSub({
   ...props

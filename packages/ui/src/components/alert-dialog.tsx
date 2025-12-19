@@ -31,10 +31,9 @@ function AlertDialogTrigger({
 }
 
 /**
- * Renders an AlertDialog Portal and attaches a `data-slot="alert-dialog-portal"`.
+ * Render the alert dialog portal with a fixed `data-slot="alert-dialog-portal"` attribute.
  *
- * @param props - Props forwarded to the underlying Portal component
- * @returns The Portal element for the AlertDialog
+ * @returns The portal element for the alert dialog
  */
 function AlertDialogPortal({
   ...props
@@ -45,10 +44,10 @@ function AlertDialogPortal({
 }
 
 /**
- * Render the alert dialog backdrop with the component's default animations and semi-transparent black background.
+ * Renders the alert dialog overlay with default animations and a semi-transparent black backdrop.
  *
- * @param className - Additional CSS classes merged with the overlay's default classes
- * @returns The alert dialog overlay element
+ * @param className - Additional CSS classes to merge with the overlay's defaults
+ * @returns The overlay element
  */
 function AlertDialogOverlay({
   className,
