@@ -169,9 +169,9 @@ function DropdownMenuRadioGroup({
 }
 
 /**
- * Render a dropdown radio menu item with a left-aligned selection indicator.
+ * Render a dropdown radio item with a left-aligned selection indicator.
  *
- * @returns The `RadioItem` element with a left selection indicator and merged styling.
+ * @returns A `RadioItem` element rendered with a left-aligned selection indicator and merged styling.
  */
 function DropdownMenuRadioItem({
   className,
