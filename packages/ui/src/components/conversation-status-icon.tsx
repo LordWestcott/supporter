@@ -9,7 +9,7 @@ interface ConversationStatusIconProps {
 const statusConfig = {
   resolved: {
     icon: CheckIcon,
-    bgColor: "bg-[#3FB6]",
+    bgColor: "bg-[#33FF66]",
   },
   unresolved: {
     icon: ArrowRightIcon,

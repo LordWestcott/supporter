@@ -1,10 +1,10 @@
 import { ConvexError, v } from "convex/values";
 import { query } from "../../_generated/server.js";
 import { supportAgent } from "../../system/ai/agents/supportAgent.js";
-import { MessageDoc } from "@convex-dev/agent";
 import { internal } from "@workspace/backend/_generated/api.js";
 import { paginationOptsValidator, PaginationResult } from "convex/server";
 import { Doc } from "@workspace/backend/_generated/dataModel.js";
+import { MessageDoc } from "@convex-dev/agent";
 
 export const getMany = query({
   args: {
@@ -82,7 +82,6 @@ export const getMany = query({
 
     const conversationsWithAdditionalData = await Promise.all(
       conversations.page.map(async (conversation) => {
-        let lastMessage: MessageDoc | null = null;
         const contactSession = await ctx.db.get(
           conversation.widgetContactSessionId
         );
@@ -97,9 +96,8 @@ export const getMany = query({
             cursor: null,
           },
         });
-        if (messages.page.length > 0) {
-          lastMessage = messages.page[0] ?? null;
-        }
+        const lastMessage: MessageDoc | null =
+          messages.page.length > 0 ? (messages.page[0] ?? null) : null;
 
         return {
           ...conversation,

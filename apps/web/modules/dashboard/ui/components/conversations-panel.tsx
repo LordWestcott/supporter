@@ -41,10 +41,12 @@ export const ConversationsPanel = () => {
 
   const conversations = usePaginatedQuery(
     api.private.widget.widgetConversations.getMany,
-    {
-      externalOrganizationId: clerkOrgId,
-      status: statusFilter === "all" ? undefined : statusFilter,
-    },
+    clerkOrgId
+      ? {
+          externalOrganizationId: clerkOrgId,
+          status: statusFilter === "all" ? undefined : statusFilter,
+        }
+      : "skip",
     {
       initialNumItems: 10,
     }
@@ -61,6 +63,94 @@ export const ConversationsPanel = () => {
     loadMore: conversations.loadMore,
     loadSize: 10,
   });
+
+  let conversationsContent: React.ReactNode;
+  if (isLoadingFirstPage) {
+    conversationsContent = <SkeletonConversations />;
+  } else if (conversations.results.length === 0) {
+    conversationsContent = (
+      <div className="flex flex-1 items-center justify-center p-8 text-center text-muted-foreground">
+        <p>No conversations found</p>
+      </div>
+    );
+  } else {
+    conversationsContent = (
+      <ScrollArea className="max-h-[calc(100vh-53px)] p-2">
+        <div className="flex w-full flex-1 flex-col text-sm">
+          {conversations.results.map((conversation) => {
+            const isLastMessageFromOperator =
+              conversation.lastMessage?.message?.role !== "user";
+            const country = getCountryFromTimezone(
+              conversation.contactSession.metadata?.timezone ?? ""
+            );
+            const countryFlagUrl = country?.code
+              ? getCountryFlagUrl(country.code)
+              : undefined;
+
+            return (
+              <Link
+                href={`/conversations/${conversation._id}`}
+                key={conversation._id}
+                className={cn(
+                  "relative flex cursor-pointer items-start gap-3 border-b p-4 py-5 text-sm leading-tight hover:bg-accent hover:text-accent-foreground",
+                  pathname === `/conversations/${conversation._id}` &&
+                    "bg-accent text-accent-foreground"
+                )}
+              >
+                <div
+                  className={cn(
+                    "-translate-y-1/2 absolute top-1/2 left-0 h-[64%] w-1 rounded-r-full bg-neutral-300 opacity-0 transition-opacity",
+                    pathname === `/conversations/${conversation._id}` &&
+                      "opacity-100"
+                  )}
+                />
+                <DicebearAvatar
+                  seed={conversation.contactSession._id}
+                  badgeImageUrl={countryFlagUrl}
+                  size={40}
+                  className="shrink-0"
+                />
+                <div className="flex-1">
+                  <div className="flex w-full items-center gap-2">
+                    <span className="truncate font-bold">
+                      {conversation.contactSession.name}
+                    </span>
+                    <span className="ml-auto shrink-0 text-muted-foreground text-xs">
+                      {formatDistanceToNow(
+                        new Date(conversation.contactSession._creationTime)
+                      )}
+                    </span>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <div className="flex w-0 grow items-center gap-1">
+                      {isLastMessageFromOperator && (
+                        <CornerUpLeftIcon className="size-3 shrink-0 text-muted-foreground" />
+                      )}
+                      <span
+                        className={cn(
+                          "line-clamp-1 text-muted-foreground text-xs",
+                          !isLastMessageFromOperator && "font-bold text-black"
+                        )}
+                      >
+                        {conversation.lastMessage?.text}
+                      </span>
+                    </div>
+                    <ConversationStatusIcon status={conversation.status} />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+          <InfiniteScrollTrigger
+            canLoadMore={canLoadMore}
+            isLoadingMore={isLoadingMore}
+            onLoadMore={handleLoadMore}
+            ref={topElementRef}
+          />
+        </div>
+      </ScrollArea>
+    );
+  }
 
   return (
     <div className="flex h-full w-full flex-col bg-background text-sidebar-foreground">
@@ -101,84 +191,7 @@ export const ConversationsPanel = () => {
           </SelectContent>
         </Select>
       </div>
-      {isLoadingFirstPage ? (
-        <SkeletonConversations />
-      ) : (
-        <ScrollArea className="max-h-[calc(100vh-53px)] p-2">
-          <div className="flex w-full flex-1 flex-col text-sm">
-            {conversations.results.map((conversation) => {
-              const isLastMessageFromOperator =
-                conversation.lastMessage?.message?.role !== "user";
-              const country = getCountryFromTimezone(
-                conversation.contactSession.metadata?.timezone ?? ""
-              );
-              const countryFlagUrl = country?.code
-                ? getCountryFlagUrl(country.code)
-                : undefined;
-
-              return (
-                <Link
-                  href={`/conversations/${conversation._id}`}
-                  key={conversation._id}
-                  className={cn(
-                    "relative flex cursor-pointer items-start gap-3 border-b p-4 py-5 text-sm leading-tight hover:bg-accent hover:text-accent-foreground",
-                    pathname === `/conversations/${conversation._id}` &&
-                      "bg-accent text-accent-foreground"
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "-translate-y-1/2 absolute top-1/2 left-0 h-[64%] w-1 rounded-r-full bg-neutral-300 opacity-0 transition-opacity",
-                      pathname === `/conversations/${conversation._id}` &&
-                        "opacity-100"
-                    )}
-                  />
-                  <DicebearAvatar
-                    seed={conversation.contactSession._id}
-                    badgeImageUrl={countryFlagUrl}
-                    size={40}
-                    className="shrink-0"
-                  />
-                  <div className="flex-1">
-                    <div className="flex w-full items-center gap-2">
-                      <span className="truncate font-bold">
-                        {conversation.contactSession.name}
-                      </span>
-                      <span className="ml-auto shrink-0 text-muted-foreground text-xs">
-                        {formatDistanceToNow(
-                          new Date(conversation.contactSession._creationTime)
-                        )}
-                      </span>
-                    </div>
-                    <div className="mt-1 flex items-center justify-between gap-2">
-                      <div className="flex w-0 grow items-center gap-1">
-                        {isLastMessageFromOperator && (
-                          <CornerUpLeftIcon className="size-3 shrink-0 text-muted-foreground" />
-                        )}
-                        <span
-                          className={cn(
-                            "line-clamp-1 text-muted-foreground text-xs",
-                            !isLastMessageFromOperator && "font-bold text-black"
-                          )}
-                        >
-                          {conversation.lastMessage?.text}
-                        </span>
-                      </div>
-                      <ConversationStatusIcon status={conversation.status} />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-            <InfiniteScrollTrigger
-              canLoadMore={canLoadMore}
-              isLoadingMore={isLoadingMore}
-              onLoadMore={handleLoadMore}
-              ref={topElementRef}
-            />
-          </div>
-        </ScrollArea>
-      )}
+      {conversationsContent}
     </div>
   );
 };
