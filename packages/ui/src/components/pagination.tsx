@@ -62,10 +62,10 @@ type PaginationLinkProps = {
   React.ComponentProps<"a">
 
 /**
- * Render a pagination anchor with appropriate styling and ARIA state for active pages.
+ * Renders a pagination link anchor with appropriate styling and ARIA state when active.
  *
  * @param className - Additional CSS classes to apply to the anchor
- * @param isActive - Whether this link represents the current page; sets `aria-current` and toggles active styling
+ * @param isActive - Whether this link represents the current page; when `true` sets `aria-current="page"` and applies active styling
  * @param size - Size variant forwarded to the underlying button styles
  * @returns The anchor element used as a pagination control
  */
@@ -93,12 +93,12 @@ function PaginationLink({
 }
 
 /**
- * Renders a pagination control for navigating to the previous page.
+ * Render the "previous page" pagination control.
  *
- * Renders a PaginationLink preconfigured with a left chevron, an accessible
- * label ("Go to previous page"), and the text "Previous" visible on larger screens.
+ * The control has an accessible label `aria-label="Go to previous page"`, displays a left
+ * chevron icon, and shows the text "Previous" on screens at `sm` and larger.
  *
- * @returns A PaginationLink element configured as the "previous" page control
+ * @returns The PaginationLink configured as the previous-page control
  */
 function PaginationPrevious({
   className,

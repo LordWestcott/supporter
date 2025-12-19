@@ -7,10 +7,9 @@ import { ChevronDownIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Renders the accordion root element and attaches a data-slot attribute for styling hooks.
+ * Renders the accordion root element and attaches a `data-slot="accordion"` attribute for styling hooks.
  *
- * @param props - Props forwarded to the underlying root element.
- * @returns A React element that renders the accordion root with the applied props and data-slot="accordion".
+ * @returns The accordion root element with `data-slot="accordion"`
  */
 function Accordion({
   ...props
@@ -67,13 +66,11 @@ function AccordionTrigger({
 }
 
 /**
- * Renders an Accordion content panel using Radix's Content primitive with built-in animation, overflow handling, and inner padding.
+ * Renders an accordion content panel with open/closed animations, overflow handling, and inner padding.
  *
- * The component adds a data-slot of "accordion-content", applies open/closed animation classes and overflow-hidden, and wraps children in a padded inner container.
- *
- * @param className - Additional CSS classes applied to the inner content container.
+ * @param className - Additional CSS classes applied to the inner padded container.
  * @param children - Content to display inside the accordion panel.
- * @returns The rendered Accordion content element.
+ * @returns The rendered accordion content element with animation and padding.
  */
 function AccordionContent({
   className,

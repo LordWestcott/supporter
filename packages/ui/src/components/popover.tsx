@@ -18,10 +18,10 @@ function Popover({
 }
 
 /**
- * Renders a popover trigger element and forwards all received props to the underlying Radix Trigger.
+ * Render a popover trigger that forwards received props to the Radix Popover Trigger.
  *
- * @param props - Props forwarded to the underlying PopoverPrimitive.Trigger component
- * @returns A React element that renders the popover trigger with the provided props
+ * @param props - Props forwarded to PopoverPrimitive.Trigger
+ * @returns A React element rendering the popover trigger
  */
 function PopoverTrigger({
   ...props
@@ -30,12 +30,12 @@ function PopoverTrigger({
 }
 
 /**
- * Render styled popover content inside a portal.
+ * Renders styled popover content inside a Radix Portal.
  *
  * @param className - Additional CSS classes appended to the component's default styles.
  * @param align - Positioning alignment of the content relative to the trigger (defaults to "center").
  * @param sideOffset - Distance in pixels between the trigger and the content (defaults to 4).
- * @returns The popover content element.
+ * @returns The rendered popover content element.
  */
 function PopoverContent({
   className,

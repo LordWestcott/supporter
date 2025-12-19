@@ -7,9 +7,7 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Provides the root container for a context menu.
- *
- * Renders the underlying ContextMenu root element with all received props and assigns a `data-slot="context-menu"`.
+ * Renders a context menu root element that forwards all props and sets `data-slot="context-menu"`.
  *
  * @returns The context menu root element with forwarded props and `data-slot="context-menu"`.
  */
@@ -20,10 +18,10 @@ function ContextMenu({
 }
 
 /**
- * Renders the trigger element that opens the context menu.
+ * Render the trigger element that opens the context menu.
  *
- * @param props - Props forwarded to the trigger element
- * @returns The trigger element with a `data-slot="context-menu-trigger"` attribute
+ * @param props - Props forwarded to Radix ContextMenu.Trigger; `data-slot="context-menu-trigger"` is added
+ * @returns The trigger element with `data-slot="context-menu-trigger"` applied
  */
 function ContextMenuTrigger({
   ...props
@@ -73,10 +71,9 @@ function ContextMenuSub({
 }
 
 /**
- * Group radio items inside a context menu and attach a stable `data-slot` attribute.
+ * Group related radio items within a context menu and attach a stable `data-slot` attribute.
  *
- * Renders a radio-group element suitable for use in the context menu; accepts the same props
- * as the underlying Radix `ContextMenuPrimitive.RadioGroup`.
+ * Forwards received props to the rendered radio group element.
  *
  * @returns The rendered radio group element with `data-slot="context-menu-radio-group"`.
  */
@@ -92,11 +89,11 @@ function ContextMenuRadioGroup({
 }
 
 /**
- * Trigger element for opening a nested context menu that renders its children and a right chevron indicator.
+ * Renders a sub-menu trigger that displays its children and a right chevron indicator.
  *
- * @param className - Optional additional CSS classes applied to the trigger
- * @param inset - When `true`, applies inset styling (increased left padding)
- * @returns A configured ContextMenuPrimitive.SubTrigger element that forwards remaining props and displays a chevron on the right
+ * @param className - Optional additional CSS classes applied to the trigger element
+ * @param inset - When `true`, apply inset spacing (increases left padding)
+ * @returns A configured ContextMenuPrimitive.SubTrigger element used to open a nested context menu
  */
 function ContextMenuSubTrigger({
   className,
@@ -146,9 +143,9 @@ function ContextMenuSubContent({
 }
 
 /**
- * Renders the context menu's content inside a portal and applies themed styling and a `data-slot` attribute.
+ * Renders the context menu content inside a Portal with themed styling and data-slot="context-menu-content".
  *
- * @returns The rendered content element for the context menu
+ * @returns The context menu content element.
  */
 function ContextMenuContent({
   className,
@@ -201,10 +198,7 @@ function ContextMenuItem({
 /**
  * Renders a checkbox-style item inside the context menu.
  *
- * @param className - Additional CSS classes applied to the root element
- * @param children - Content displayed within the menu item
- * @param checked - Whether the checkbox item is checked
- * @returns A JSX element representing a context menu checkbox item
+ * @returns A checkbox-style context menu item element.
  */
 function ContextMenuCheckboxItem({
   className,

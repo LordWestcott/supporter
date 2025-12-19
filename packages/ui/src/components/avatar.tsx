@@ -6,10 +6,10 @@ import * as AvatarPrimitive from "@radix-ui/react-avatar"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Render a styled Avatar root that forwards props to Radix Avatar.Root.
+ * Renders a styled Avatar root element with preset classes and data attributes.
  *
- * @param className - Additional CSS class names to merge with the component's default avatar styles
- * @returns A Radix Avatar Root element with default avatar styling, a `data-slot="avatar"` attribute, and any forwarded props
+ * @param className - Additional CSS class names merged with the component's default avatar styles
+ * @returns The Radix Avatar.Root element with default avatar styling and a `data-slot="avatar"` attribute
  */
 function Avatar({
   className,
@@ -28,9 +28,9 @@ function Avatar({
 }
 
 /**
- * Renders a styled Radix Avatar Image element with default sizing and merged class names.
+ * Renders a styled Radix Avatar.Image with preset sizing and merged class names.
  *
- * @returns The Avatar Image element with "aspect-square size-full" applied, `className` merged, and all other props forwarded.
+ * @returns A React element for the avatar image with `aspect-square` and `size-full` classes applied, the provided `className` merged, and all other props forwarded.
  */
 function AvatarImage({
   className,
@@ -46,10 +46,10 @@ function AvatarImage({
 }
 
 /**
- * Render an avatar fallback element shown when the avatar image is unavailable.
+ * Renders a fallback element displayed when an avatar image is unavailable.
  *
  * @param className - Additional CSS classes to merge with the component's default styles.
- * @returns A Radix Avatar.Fallback element with centered content and rounded, muted background styles.
+ * @returns The fallback element containing centered content with a rounded, muted background.
  */
 function AvatarFallback({
   className,

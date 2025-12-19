@@ -7,10 +7,10 @@ import { MinusIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Wraps OTPInput with preset container and input styling while forwarding all OTPInput props.
+ * Renders an OTPInput with preset container and input class names while allowing additional class names and all OTPInput props.
  *
- * @param containerClassName - Additional class names to append to the OTPInput container
- * @returns The configured OTPInput element with composed container and input class names
+ * @param containerClassName - Additional class names appended to the OTPInput container's class list
+ * @returns The OTPInput element with merged container and input class names
  */
 function InputOTP({
   className,
@@ -48,10 +48,10 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Render an individual OTP input slot that displays its character and an optional fake caret.
+ * Renders a single OTP input slot that displays its character and, when active, an optional blinking caret.
  *
- * @param index - The zero-based slot index to read state (char, active, caret) from OTPInputContext
- * @returns A div element representing the slot with visual active/validation states and an optional blinking caret
+ * @param index - Zero-based index of the slot to read state (character, active, caret) from OTPInputContext
+ * @returns A `div` element representing the slot with visual active/validation states; includes a blinking caret when present
  */
 function InputOTPSlot({
   index,
@@ -84,9 +84,9 @@ function InputOTPSlot({
 }
 
 /**
- * Renders a visual separator used between OTP slots.
+ * Render a visual separator between OTP slots.
  *
- * @returns A div element with `role="separator"` containing a `MinusIcon`
+ * @returns A `div` element with `role="separator"` that contains a `MinusIcon`
  */
 function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
