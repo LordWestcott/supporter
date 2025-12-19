@@ -169,9 +169,9 @@ function DropdownMenuRadioGroup({
 }
 
 /**
- * Renders a styled radio menu item for a dropdown, including a left-side selection indicator.
+ * Render a dropdown radio menu item with a left-aligned selection indicator.
  *
- * @returns A `RadioItem` element configured for use inside the dropdown menu that forwards received props and renders its children.
+ * @returns The `RadioItem` element with a left selection indicator and merged styling.
  */
 function DropdownMenuRadioItem({
   className,
