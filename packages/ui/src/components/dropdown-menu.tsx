@@ -226,10 +226,10 @@ function DropdownMenuLabel({
 }
 
 /**
- * Renders a styled dropdown menu separator element.
+ * Renders a horizontal separator with standardized styling and a data-slot attribute for dropdown menus.
  *
  * @param className - Additional class names to apply to the separator
- * @returns A JSX element representing a horizontal separator for the dropdown menu
+ * @returns A horizontal separator element for the dropdown menu
  */
 function DropdownMenuSeparator({
   className,
@@ -245,9 +245,9 @@ function DropdownMenuSeparator({
 }
 
 /**
- * Renders a right-aligned shortcut label for dropdown menu items.
+ * Renders a right-aligned shortcut label for a dropdown menu item.
  *
- * @returns A span element with `data-slot="dropdown-menu-shortcut"` styled for muted, small, right-aligned shortcut text.
+ * @returns The span element used as the shortcut label, with `data-slot="dropdown-menu-shortcut"` and default muted, small, right-aligned styling.
  */
 function DropdownMenuShortcut({
   className,

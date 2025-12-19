@@ -7,9 +7,9 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Wraps Radix ContextMenu Root and adds data-slot="context-menu".
+ * Render a ContextMenu root element that adds data-slot="context-menu" and forwards all props.
  *
- * @returns ContextMenuPrimitive.Root element with forwarded props and a data-slot attribute of "context-menu"
+ * @returns A ContextMenu root element with `data-slot="context-menu"` and the provided props applied
  */
 function ContextMenu({
   ...props
@@ -89,10 +89,10 @@ function ContextMenuRadioGroup({
 }
 
 /**
- * Render a styled sub-menu trigger that displays its children and a right chevron indicator.
+ * Renders a styled sub-menu trigger that displays its children and a right chevron indicator.
  *
  * @param inset - When `true`, adds left padding to align the trigger with other inset menu items.
- * @returns A SubTrigger element for opening a nested context menu.
+ * @returns A SubTrigger element that opens a nested context menu.
  */
 function ContextMenuSubTrigger({
   className,

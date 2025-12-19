@@ -18,8 +18,9 @@ function AlertDialog({
 }
 
 /**
- * Renders an AlertDialog trigger that forwards all props and includes a `data-slot="alert-dialog-trigger"` attribute for identification.
+ * Renders an AlertDialog trigger element that forwards all props and sets `data-slot="alert-dialog-trigger"`.
  *
+ * @param props - Props forwarded to Radix UI's AlertDialog.Trigger
  * @returns The trigger element that toggles the alert dialog when activated.
  */
 function AlertDialogTrigger({

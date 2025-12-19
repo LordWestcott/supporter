@@ -7,10 +7,10 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Renders the menubar root with design-system styling and a `data-slot="menubar"` attribute.
+ * Render the menubar root with design-system styling and a `data-slot="menubar"` attribute.
  *
- * @param className - Additional CSS classes merged with the component's default styles
- * @returns The rendered menubar root element
+ * @param className - Additional CSS classes to merge with the component's default styles
+ * @returns The underlying Menubar Root element
  */
 function Menubar({
   className,
@@ -29,9 +29,9 @@ function Menubar({
 }
 
 /**
- * Render a Menubar Menu wrapper marked with `data-slot="menubar-menu"` and forward all props.
+ * Renders a Menubar Menu wrapper with data-slot="menubar-menu".
  *
- * @returns A Menubar primitive `Menu` element with forwarded props and `data-slot="menubar-menu"`.
+ * @returns A `MenubarPrimitive.Menu` element with forwarded props and `data-slot="menubar-menu"`.
  */
 function MenubarMenu({
   ...props

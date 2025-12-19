@@ -17,9 +17,9 @@ function Popover({
 }
 
 /**
- * Render a popover trigger element marked with `data-slot="popover-trigger"`.
+ * Renders a popover trigger element with `data-slot="popover-trigger"`.
  *
- * @returns The Radix Popover Trigger element with `data-slot="popover-trigger"` and any provided props applied.
+ * @returns The Popover Trigger element with `data-slot="popover-trigger"` and any provided props applied.
  */
 function PopoverTrigger({
   ...props
