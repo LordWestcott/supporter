@@ -1,15 +1,10 @@
 import { internal } from "../_generated/api.js";
-import { query } from "../_generated/server.js";
-import { Id } from "../_generated/dataModel.js";
+import { internalQuery } from "../_generated/server.js";
+import { Doc } from "../_generated/dataModel.js";
 
-export type CurrentUser = {
-  _id: Id<"users">;
-  name: string;
-};
-
-export const getCurrent = query({
+export const getCurrent = internalQuery({
   args: {},
-  handler: async (ctx): Promise<CurrentUser | null> => {
+  handler: async (ctx): Promise<Doc<"users"> | null> => {
     const identity = await ctx.auth.getUserIdentity();
     if (identity === null) {
       return null;
@@ -24,9 +19,6 @@ export const getCurrent = query({
       return null;
     }
 
-    return {
-      _id: user._id,
-      name: user.name,
-    };
+    return user;
   },
 });
