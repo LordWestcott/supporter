@@ -198,12 +198,12 @@ function DropdownMenuRadioItem({
 }
 
 /**
- * Render a styled label for a dropdown menu.
+ * Renders a dropdown menu label with standardized spacing and optional inset alignment.
  *
- * Renders a Radix DropdownMenu Label with standardized spacing and a data-slot attribute for targeting.
+ * Applies data-slot="dropdown-menu-label" and standardized padding; when `inset` is true, adds left padding to align the label with indented items.
  *
- * @param inset - When `true`, applies inset left padding to align the label with indented items.
- * @returns A Label element configured for use inside the DropdownMenu component set.
+ * @param inset - If `true`, applies additional left padding to align with inset menu items.
+ * @returns The rendered DropdownMenu label element.
  */
 function DropdownMenuLabel({
   className,

@@ -7,9 +7,10 @@ import { cn } from "@workspace/ui/lib/utils"
 import { buttonVariants } from "@workspace/ui/components/button"
 
 /**
- * Renders the Radix AlertDialog Root element with a project-specific `data-slot`.
+ * Render a Radix AlertDialog Root element with the project `data-slot` attribute.
  *
- * @returns The AlertDialog Root element with `data-slot="alert-dialog"` and any provided props forwarded
+ * @param props - Props forwarded to Radix UI's AlertDialog.Root
+ * @returns The AlertDialog Root element with `data-slot="alert-dialog"`
  */
 function AlertDialog({
   ...props

@@ -79,10 +79,10 @@ function CommandDialog({
 }
 
 /**
- * Render a command-palette search input with a leading search icon.
+ * Renders a command-palette search input with a leading search icon.
  *
- * @param className - Additional class names appended to the input element
- * @returns A wrapper element containing the search icon and the input element used by the command palette
+ * @param className - Additional class names to apply to the input element
+ * @returns A wrapper element containing the search icon and the command input element
  */
 function CommandInput({
   className,
