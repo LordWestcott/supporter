@@ -3,10 +3,9 @@
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
 
 /**
- * Wraps Radix's Collapsible.Root and attaches a data-slot="collapsible" attribute.
+ * Renders a collapsible root element with a `data-slot="collapsible"` attribute and forwards all props.
  *
- * @param props - Props forwarded to the underlying CollapsiblePrimitive.Root
- * @returns The rendered CollapsiblePrimitive.Root element with `data-slot="collapsible"` and forwarded props
+ * @returns A Collapsible root element with `data-slot="collapsible"` and the incoming props applied
  */
 function Collapsible({
   ...props

@@ -29,9 +29,9 @@ function Menubar({
 }
 
 /**
- * Render a Menubar Menu wrapper that forwards all props and marks the element with data-slot "menubar-menu".
+ * Render a Menubar Menu wrapper marked with `data-slot="menubar-menu"` and forward all props.
  *
- * @returns The Menubar Menu element with forwarded props and `data-slot="menubar-menu"`.
+ * @returns A Menubar primitive `Menu` element with forwarded props and `data-slot="menubar-menu"`.
  */
 function MenubarMenu({
   ...props

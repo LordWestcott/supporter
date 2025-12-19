@@ -31,8 +31,9 @@ function AlertDialogTrigger({
 }
 
 /**
- * Render the alert dialog portal with a fixed `data-slot="alert-dialog-portal"` attribute.
+ * Renders an AlertDialog portal and adds a fixed `data-slot="alert-dialog-portal"` attribute.
  *
+ * @param props - Props forwarded to Radix UI's AlertDialog Primitive Portal
  * @returns The portal element for the alert dialog
  */
 function AlertDialogPortal({

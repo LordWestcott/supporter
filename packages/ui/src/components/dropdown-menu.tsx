@@ -245,9 +245,9 @@ function DropdownMenuSeparator({
 }
 
 /**
- * Render a right-aligned shortcut label for dropdown menu items.
+ * Renders a right-aligned shortcut label for dropdown menu items.
  *
- * @returns A `span` element with `data-slot="dropdown-menu-shortcut"` and styling for right-aligned, muted, small text.
+ * @returns A span element with `data-slot="dropdown-menu-shortcut"` styled for muted, small, right-aligned shortcut text.
  */
 function DropdownMenuShortcut({
   className,

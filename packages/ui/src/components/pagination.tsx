@@ -62,11 +62,10 @@ type PaginationLinkProps = {
   React.ComponentProps<"a">
 
 /**
- * Renders a pagination link anchor with appropriate styling and ARIA state when active.
+ * Render an anchor used as a pagination link with styling and ARIA state when active.
  *
- * When `isActive` is true, the link receives active styling and `aria-current="page"`.
+ * Sets `aria-current="page"` and applies the active visual variant when `isActive` is true.
  *
- * @param className - Additional CSS classes to apply to the anchor
  * @param isActive - Whether this link represents the current page
  * @param size - Size variant forwarded to the underlying button styles
  * @returns The anchor element for a pagination control

@@ -110,11 +110,13 @@ function CommandInput({
 }
 
 /**
- * Renders a styled, vertically scrollable command list with a 300px maximum height.
+ * Render a styled, vertically scrollable command list with a 300px maximum height.
  *
- * Applies `data-slot="command-list"` and merges any provided className with the default scroll and sizing styles.
+ * Applies a `data-slot="command-list"` attribute and merges any provided `className` with default
+ * scroll and sizing styles.
  *
- * @returns A `CommandPrimitive.List` element configured as a vertically scrollable list with a max height of 300px.
+ * @param className - Additional CSS classes to merge with the component's default styles
+ * @returns The `CommandPrimitive.List` element configured as a vertically scrollable list with a max height of 300px
  */
 function CommandList({
   className,

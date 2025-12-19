@@ -6,9 +6,9 @@ import * as PopoverPrimitive from "@radix-ui/react-popover"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Renders a popover root element with all received props applied.
+ * Renders a Popover root element marked with `data-slot="popover"`.
  *
- * @returns The popover root element with all received props applied
+ * @returns A React element representing the Popover root with the provided props applied
  */
 function Popover({
   ...props
@@ -17,9 +17,9 @@ function Popover({
 }
 
 /**
- * Renders a popover trigger element that marks the underlying Radix Trigger with `data-slot="popover-trigger"`.
+ * Render a popover trigger element marked with `data-slot="popover-trigger"`.
  *
- * @returns The Radix Popover Trigger element with `data-slot="popover-trigger"` and all provided props applied.
+ * @returns The Radix Popover Trigger element with `data-slot="popover-trigger"` and any provided props applied.
  */
 function PopoverTrigger({
   ...props

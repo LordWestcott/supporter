@@ -204,7 +204,9 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Render the carousel's previous navigation button; positioning adapts to orientation and the button is disabled when backward scrolling is unavailable.
+ * Render the carousel previous navigation button with orientation-aware positioning.
+ *
+ * The button is disabled when backward scrolling is unavailable.
  *
  * @param variant - Button variant; defaults to `"outline"`.
  * @param size - Button size; defaults to `"icon"`.

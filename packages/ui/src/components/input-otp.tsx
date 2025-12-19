@@ -7,10 +7,10 @@ import { MinusIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Renders an OTP input with preset container and input styling while allowing additional class names and passthrough props.
+ * Render an OTPInput configured with default container and input class names while accepting additional classes and passthrough props.
  *
- * @param containerClassName - Additional class names appended to the OTPInput container
- * @returns The OTPInput element with merged container and input class names
+ * @param containerClassName - Class names appended to the OTPInput container
+ * @returns The rendered OTPInput element with container and input class names merged with any provided values
  */
 function InputOTP({
   className,

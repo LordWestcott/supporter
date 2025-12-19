@@ -57,10 +57,10 @@ const emptyMediaVariants = cva(
 )
 
 /**
- * Render the empty-state media/icon container styled according to the selected variant.
+ * Renders the empty-state media/icon container styled according to the selected variant.
  *
- * @param variant - "default" for a transparent layout or "icon" for a centered icon with muted background and rounded container
- * @returns The `div` element used as the empty-state media slot with applied classes and `data-variant` attribute
+ * @param variant - Selects the visual variant: `"default"` for a transparent layout or `"icon"` for a centered icon with muted background, rounded container, and responsive sizing
+ * @returns The `div` element used as the empty-state media slot with applied classes and a `data-variant` attribute
  */
 function EmptyMedia({
   className,
