@@ -5,9 +5,9 @@ import { ChevronRight, MoreHorizontal } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Breadcrumb navigation container.
+ * Renders the breadcrumb navigation container.
  *
- * @returns A `nav` element configured with `aria-label="breadcrumb"` and `data-slot="breadcrumb"` with any provided props applied.
+ * @returns A `nav` element with `aria-label="breadcrumb"` and `data-slot="breadcrumb"` with any provided props applied.
  */
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
@@ -53,11 +53,10 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 /**
- * Renders a breadcrumb link element, optionally using a provided child element instead of an anchor.
+ * Render a breadcrumb link, optionally replacing the default anchor with a provided child element.
  *
- * @param asChild - When `true`, the component renders the provided child element in place of an `<a>` so the caller can control the actual element and its semantics.
- * @param props - Remaining props are forwarded to the rendered element.
- * @returns A JSX element representing the breadcrumb link with composed class names and forwarded props.
+ * @param asChild - If `true`, renders the provided child element instead of an `<a>`.
+ * @returns The rendered breadcrumb link element.
  */
 function BreadcrumbLink({
   asChild,

@@ -65,15 +65,12 @@ const itemVariants = cva(
 )
 
 /**
- * Renders a composable item container that exposes variant and size styling and a `data-slot="item"` hook.
+ * Render a styled item container with selectable visual variant and size and a `data-slot="item"` hook.
  *
- * The component applies variant- and size-specific classes, sets `data-variant` and `data-size` attributes, and can
- * render either a plain `div` or delegate rendering to a Radix `Slot` when `asChild` is `true`.
- *
- * @param className - Additional classes to merge with the computed item classes
- * @param variant - Visual variant to apply (controls background/border styles)
- * @param size - Size preset to apply (controls padding and gap)
- * @param asChild - When `true`, uses a `Slot` so a child element becomes the rendered element; otherwise renders a `div`
+ * @param className - Additional CSS classes to merge with the computed item classes
+ * @param variant - Visual variant to apply, affecting background and border styling
+ * @param size - Size preset to apply, affecting padding and gap
+ * @param asChild - When `true`, use the child element as the rendered element (via Radix `Slot`)
  * @returns A JSX element representing the styled item container
  */
 function Item({
@@ -155,10 +152,9 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the title area for an item with compact typography and horizontal spacing.
+ * Renders the item's title area with compact typography and horizontal spacing.
  *
- * @param className - Additional CSS classes to apply to the title container
- * @returns The rendered title element for use inside an Item
+ * @returns The title container element with `data-slot="item-title"`.
  */
 function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -194,11 +190,10 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
 }
 
 /**
- * Container for item action controls that lays out children horizontally with consistent spacing.
+ * Render a horizontal container for item action controls with consistent spacing.
  *
- * @param className - Additional CSS classes merged with the component's base classes
- * @param props - Additional props forwarded to the underlying `div`
- * @returns A `div` element that wraps and positions action elements for an item
+ * @param className - Additional CSS classes to merge with the component's base classes
+ * @returns A `div` element containing item action controls
  */
 function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -229,9 +224,11 @@ function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the footer section for an Item, arranging child content horizontally and spacing it between edges.
+ * Renders the footer region for an item, laying out children horizontally and spacing them between edges.
  *
- * @returns A `div` element that serves as the item's footer container.
+ * The rendered container has data-slot="item-footer" and forwards all other props to the underlying `div`.
+ *
+ * @returns The footer `div` element for the item.
  */
 function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (

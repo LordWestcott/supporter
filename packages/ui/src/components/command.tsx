@@ -80,11 +80,9 @@ function CommandDialog({
 }
 
 /**
- * Render a styled command-palette input with a leading search icon and transparent background.
+ * Renders a command-palette input with a leading search icon and transparent background.
  *
- * Renders a wrapper containing a search icon and a CommandPrimitive.Input, and forwards all received props to the underlying input component.
- *
- * @returns The rendered command input element
+ * @returns The command input element
  */
 function CommandInput({
   className,
@@ -109,10 +107,11 @@ function CommandInput({
 }
 
 /**
- * Styled wrapper around `CommandPrimitive.List` that provides a scrollable list area
- * constrained for use inside the command palette.
+ * Render a styled, scroll-constrained CommandPrimitive.List for use inside the command palette.
  *
- * @returns The rendered `CommandPrimitive.List` element with max-height, vertical scrolling, and `data-slot="command-list"`.
+ * Provides a vertically scrollable list area and sets `data-slot="command-list"` for styling.
+ *
+ * @returns The rendered CommandPrimitive.List element configured as a scrollable, max-height-constrained list.
  */
 function CommandList({
   className,
@@ -171,9 +170,9 @@ function CommandGroup({
 }
 
 /**
- * Renders a styled divider used between command palette groups or items.
+ * Renders a styled divider between command palette groups or items.
  *
- * @returns A <CommandPrimitive.Separator> element with `data-slot="command-separator"` and default separator styling; additional props are forwarded to the underlying element.
+ * @returns A CommandPrimitive.Separator element with `data-slot="command-separator"` and merged separator styling.
  */
 function CommandSeparator({
   className,

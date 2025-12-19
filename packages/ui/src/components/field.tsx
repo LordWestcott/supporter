@@ -31,10 +31,10 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
 }
 
 /**
- * Render a legend for a field group with a selectable visual variant.
+ * Renders a legend for a field group and applies a visual variant.
  *
- * @param variant - Visual variant to apply: `"legend"` (default, larger text) or `"label"` (smaller text)
- * @returns A legend element styled for use within a Field composition
+ * @param variant - Visual variant to apply: `legend` (default, larger text) or `label` (smaller text)
+ * @returns The legend element with variant-specific styling for use within a Field composition
  */
 function FieldLegend({
   className,
@@ -102,10 +102,10 @@ const fieldVariants = cva(
 )
 
 /**
- * Group related form controls and apply orientation-based styling.
+ * Groups related form controls and applies layout classes based on the specified orientation.
  *
  * @param orientation - Layout orientation: "vertical", "horizontal", or "responsive"
- * @returns A div element with role="group" and classes/data attributes reflecting the chosen orientation
+ * @returns A `div` element with role="group", `data-slot="field"`, `data-orientation` set to the given orientation, and classes reflecting the chosen layout
  */
 function Field({
   className,
@@ -186,9 +186,11 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders a paragraph used as a field description with styling that responds to orientation and link states.
+ * Renders a paragraph that displays a field description and adapts styling for orientation and link states.
  *
- * @returns A paragraph element rendered as the field description (contains `data-slot="field-description"`).
+ * Forwards all <p> props to the rendered element and exposes the composition slot `data-slot="field-description"`.
+ *
+ * @returns A paragraph element with `data-slot="field-description"`.
  */
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (

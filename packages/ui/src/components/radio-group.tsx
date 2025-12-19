@@ -28,8 +28,8 @@ function RadioGroup({
 /**
  * Render a styled radio group item with a centered circular indicator.
  *
- * @param className - Additional class names to append to the component's default styling
- * @returns The radio item element with default styling and a centered circular indicator; all other props are forwarded to the underlying radio item
+ * @param className - Additional class names appended to the component's default styling
+ * @returns A React element representing the styled radio group item with a centered indicator
  */
 function RadioGroupItem({
   className,

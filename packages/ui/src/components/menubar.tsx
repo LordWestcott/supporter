@@ -7,10 +7,10 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Render a Menubar root element with default styling and a `data-slot="menubar"` attribute.
+ * Renders a Menubar root element with default design-system styling and a `data-slot="menubar"` attribute.
  *
  * @param className - Additional CSS classes to merge with the component's default styles
- * @returns A React element representing the Menubar root with applied styling and attributes
+ * @returns The Menubar root element with applied styling and attributes
  */
 function Menubar({
   className,
@@ -62,9 +62,9 @@ function MenubarPortal({
 }
 
 /**
- * Wraps Radix UI's RadioGroup primitive, forwards all props, and sets `data-slot="menubar-radio-group"`.
+ * Renders a radio group element annotated with `data-slot="menubar-radio-group"` and forwards all props.
  *
- * @returns A RadioGroup element with the `data-slot="menubar-radio-group"` attribute and the provided props forwarded.
+ * @returns A radio group element with `data-slot="menubar-radio-group"` and the provided props applied.
  */
 function MenubarRadioGroup({
   ...props
@@ -75,13 +75,12 @@ function MenubarRadioGroup({
 }
 
 /**
- * Renders a styled menubar trigger element with the design-system's default focus and open-state styles.
+ * Styled menubar trigger that applies the design system's focus and open-state styles.
  *
- * The component forwards all received props to Radix's `MenubarPrimitive.Trigger` and attaches a
- * `data-slot="menubar-trigger"` attribute.
+ * Forwards received props to the underlying trigger element and sets `data-slot="menubar-trigger"`.
  *
  * @param className - Additional CSS classes to merge with the component's default styling
- * @returns The Menubar trigger React element
+ * @returns The rendered menubar trigger element
  */
 function MenubarTrigger({
   className,
@@ -103,10 +102,10 @@ function MenubarTrigger({
  * Renders menubar popover content inside a portal with preset alignment, offsets, and styling.
  *
  * @param className - Additional class names to merge with the component's default styling
- * @param align - Content alignment relative to the trigger; defaults to `"start"`
- * @param alignOffset - Pixel offset applied to alignment; defaults to `-4`
- * @param sideOffset - Pixel offset applied to the side; defaults to `8`
- * @returns The menubar content element rendered within a portal
+ * @param align - Content alignment relative to the trigger (e.g., `"start"`, `"center"`, `"end"`)
+ * @param alignOffset - Pixel offset applied to alignment
+ * @param sideOffset - Pixel offset applied to the side
+ * @returns The rendered menubar content element
  */
 function MenubarContent({
   className,
@@ -166,12 +165,11 @@ function MenubarItem({
 }
 
 /**
- * Render a styled menubar checkbox item that displays a check indicator when selected.
+ * Renders a menubar checkbox item that displays a check indicator when checked.
  *
  * @param className - Additional CSS classes to apply to the item container.
- * @param children - Content to render inside the item.
- * @param checked - Whether the checkbox item is checked.
- * @returns The menubar checkbox item element.
+ * @param checked - Whether the checkbox item is selected.
+ * @returns The rendered menubar checkbox item element.
  */
 function MenubarCheckboxItem({
   className,
@@ -200,11 +198,10 @@ function MenubarCheckboxItem({
 }
 
 /**
- * Render a menubar radio item with a circular selection indicator and consistent styling.
+ * Renders a menubar radio item with a circular selection indicator and consistent styling.
  *
- * @param className - Additional CSS class names to append to the component's default styles
- * @param children - Content to display inside the radio item
- * @returns A React element representing a styled menubar radio item
+ * @param className - Additional CSS class names appended to the component's default styles
+ * @returns A React element for the styled menubar radio item
  */
 function MenubarRadioItem({
   className,
@@ -231,14 +228,13 @@ function MenubarRadioItem({
 }
 
 /**
- * Render a styled label specifically for use inside the menubar components.
+ * Renders a styled label for use inside menubar components.
  *
- * The component applies consistent padding and font styles, adds a left
- * inset when `inset` is true, and sets `data-slot="menubar-label"` and
- * `data-inset` attributes for styling and integration with the design system.
+ * Applies consistent padding and font styles, sets data-slot="menubar-label",
+ * and adds a left inset when `inset` is true via the `data-inset` attribute.
  *
- * @param inset - If true, applies left inset padding to align with item icons
- * @returns The rendered menubar label element
+ * @param inset - When true, increases left padding to align with item icons
+ * @returns The menubar label element
  */
 function MenubarLabel({
   className,
@@ -261,9 +257,7 @@ function MenubarLabel({
 }
 
 /**
- * Render a horizontal separator styled for the menubar.
- *
- * Renders a menubar separator element with consistent spacing and border styling and includes the `data-slot="menubar-separator"` attribute for design-system consumers.
+ * Renders a horizontal separator for the menubar with consistent spacing and border styling.
  *
  * @returns The menubar separator element
  */
@@ -302,7 +296,7 @@ function MenubarShortcut({
 }
 
 /**
- * Wraps Radix UI's MenubarPrimitive.Sub, forwarding all props and adding a `data-slot="menubar-sub"` attribute.
+ * Renders a Menubar sub container annotated with `data-slot="menubar-sub"`.
  *
  * @returns A Menubar sub element with `data-slot="menubar-sub"` and all received props forwarded.
  */
@@ -343,12 +337,9 @@ function MenubarSubTrigger({
 }
 
 /**
- * Render the submenu content element for a menubar with consistent styling.
+ * Renders submenu content for a menubar with consistent design-system styling and a data-slot attribute.
  *
- * Forwards all props to Radix's SubContent, applies menubar-specific styling, and sets
- * the `data-slot="menubar-sub-content"` attribute.
- *
- * @returns A Radix SubContent element styled and configured for menubar submenus with forwarded props.
+ * @returns The Radix SubContent element configured for menubar submenus (includes styling and `data-slot="menubar-sub-content"`).
  */
 function MenubarSubContent({
   className,

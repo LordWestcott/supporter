@@ -1,10 +1,12 @@
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Render a stylized keyboard key element with preset utility classes and a data-slot of "kbd".
+ * Renders a stylized keyboard key element with preset utility classes and a data-slot of `kbd`.
+ *
+ * Applies default utility classes, merges any provided `className`, and spreads remaining props onto the rendered element.
  *
  * @param className - Additional CSS class names to merge with the component's default classes
- * @returns A React `kbd` element with predefined styling and any provided props applied
+ * @returns The rendered `kbd` element with predefined styling and any provided props applied
  */
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (

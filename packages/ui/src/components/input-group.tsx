@@ -9,13 +9,11 @@ import { Input } from "@workspace/ui/components/input"
 import { Textarea } from "@workspace/ui/components/textarea"
 
 /**
- * Renders a container div that composes an input group layout.
+ * Render the input group container that lays out addons, buttons, and controls with unified styling and state hooks.
  *
- * The element has data-slot="input-group" and role="group", merges the provided
- * `className` with internal layout, alignment, focus, and error state classes,
- * and forwards all other props onto the div.
+ * Forwards remaining props to the underlying div and merges the provided `className` with internal layout, alignment, focus, and error state classes.
  *
- * @returns A div element that serves as the input group container with data-slot="input-group" and role="group".
+ * @returns The `div` element with data-slot="input-group" and role="group".
  */
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -116,12 +114,9 @@ const inputGroupButtonVariants = cva(
 )
 
 /**
- * Renders a Button configured as an input-group addon button.
+ * Render a Button preconfigured for use as an input-group addon.
  *
- * @param type - Button HTML type attribute (e.g., "button", "submit", "reset").
- * @param variant - Visual variant applied to the button within the input group.
- * @param size - Size variant that controls spacing and internal SVG sizing for the button.
- * @returns A Button element styled and configured for placement inside an InputGroup.
+ * @returns The Button element with input-group addon styling, size metadata, and passed-through props.
  */
 function InputGroupButton({
   className,
@@ -182,11 +177,12 @@ function InputGroupInput({
 }
 
 /**
- * Textarea element styled and wired for use inside an input group.
+ * Renders a textarea configured for use inside an input group.
  *
- * Renders a Textarea with layout and focus styling suitable for composing with other InputGroup parts and sets `data-slot="input-group-control"`.
+ * The textarea is styled to blend with adjacent group controls and includes
+ * the attribute `data-slot="input-group-control"`.
  *
- * @returns The rendered textarea element for inclusion in an input group
+ * @returns A textarea element configured for inclusion in an input group
  */
 function InputGroupTextarea({
   className,

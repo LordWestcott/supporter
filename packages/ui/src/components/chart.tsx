@@ -120,19 +120,13 @@ ${colorConfig
 const ChartTooltip = RechartsPrimitive.Tooltip
 
 /**
- * Render custom tooltip content for Recharts using the chart's ChartConfig to supply per-item labels, icons, and colors.
+ * Render tooltip content that uses the chart's configuration to display per-series labels, icons, and colored indicators.
  *
- * @param indicator - Visual indicator style for each item (`"line" | "dot" | "dashed"`).
- * @param hideLabel - When true, omit the tooltip header label.
- * @param hideIndicator - When true, omit the colored indicator/shape for each payload item.
- * @param label - Explicit label to display for the tooltip header; when omitted the component will derive a label from payload and config.
- * @param labelFormatter - Optional formatter for the tooltip header; receives the derived label and the full payload.
- * @param labelClassName - Additional className applied to the tooltip header element.
- * @param formatter - Optional custom renderer for an individual payload item value; used instead of the default item layout when provided.
- * @param color - Override color used for item indicators when present.
- * @param nameKey - Key to use when resolving an item's name from the payload (falls back to payload fields).
- * @param labelKey - Key to use when resolving the tooltip header label from the payload (falls back to payload fields).
- * @returns A JSX element containing the formatted tooltip content, or `null` when the tooltip is inactive or has no payload.
+ * @param labelFormatter - Function to format the tooltip header; receives the derived label and the full payload and should return renderable content.
+ * @param formatter - Function to render an individual payload item; receives (value, name, payloadItem, index, payload) and should return renderable content.
+ * @param nameKey - Key to resolve an item's name from the payload when the payload does not provide `name` or `dataKey`.
+ * @param labelKey - Key to resolve the tooltip header label from the payload when the payload does not provide `name` or `dataKey`.
+ * @returns `JSX.Element` containing the formatted tooltip content, or `null` when the tooltip is inactive or has no payload.
  */
 function ChartTooltipContent({
   active,

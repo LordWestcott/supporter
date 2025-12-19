@@ -6,12 +6,12 @@ import { ChevronDownIcon } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Render the navigation menu root using Radix UI primitives and optional viewport.
+ * Renders the navigation menu root and, optionally, its viewport.
  *
- * Renders a styled NavigationMenu root, passes all received props through to the Radix Root, and conditionally renders the NavigationMenuViewport when `viewport` is `true`.
+ * Forwards children and remaining props to the Radix NavigationMenu Root and conditionally includes the NavigationMenuViewport when `viewport` is `true`.
  *
  * @param viewport - Whether to render the viewport element below the menu (default: `true`).
- * @returns The rendered NavigationMenu root element.
+ * @returns The NavigationMenu root element.
  */
 function NavigationMenu({
   className,
@@ -38,9 +38,9 @@ function NavigationMenu({
 }
 
 /**
- * Renders a navigation menu list element with default layout styling and forwards all props to the underlying list.
+ * Renders a navigation menu list with default layout classes.
  *
- * @returns A navigation menu list element with applied layout classes and any provided props forwarded.
+ * @returns A navigation menu List element with the default layout classes applied and any provided props forwarded.
  */
 function NavigationMenuList({
   className,
@@ -59,11 +59,10 @@ function NavigationMenuList({
 }
 
 /**
- * Render a navigation menu item element with a relative layout wrapper.
+ * Renders a navigation menu item wrapped in a relative-positioned container.
  *
  * @param className - Additional CSS classes to apply to the item container
- * @param props - Additional props forwarded to the underlying navigation item element
- * @returns The rendered navigation menu item element
+ * @returns The navigation menu item element
  */
 function NavigationMenuItem({
   className,
@@ -83,11 +82,9 @@ const navigationMenuTriggerStyle = cva(
 )
 
 /**
- * Render a styled navigation menu trigger that shows a chevron which rotates when the menu is open.
+ * Renders a navigation menu trigger with built-in styling and a chevron that rotates when the menu is open.
  *
- * Applies the trigger styling, merges an optional `className`, and forwards remaining props to the underlying trigger element.
- *
- * @returns The trigger element for the navigation menu with an integrated chevron indicator.
+ * @returns A trigger element for the navigation menu.
  */
 function NavigationMenuTrigger({
   className,
@@ -110,10 +107,10 @@ function NavigationMenuTrigger({
 }
 
 /**
- * Renders the navigation menu content panel with responsive positioning, motion animations, and viewport-aware styling.
+ * Render the navigation menu content panel with responsive positioning, motion animations, and viewport-aware styling.
  *
- * @param props - Props forwarded to the underlying Radix `Content` primitive; accepts standard `NavigationMenuPrimitive.Content` props such as `children`, `style`, and event handlers.
- * @returns The configured navigation menu content element with layout, animation, and viewport-aware styles applied.
+ * @param props - Props forwarded to the underlying Radix NavigationMenuPrimitive.Content (e.g., `children`, `style`, event handlers).
+ * @returns The rendered NavigationMenuPrimitive.Content element with layout, animation, and viewport-aware styles applied.
  */
 function NavigationMenuContent({
   className,
@@ -161,9 +158,7 @@ function NavigationMenuViewport({
 }
 
 /**
- * Render a navigation menu link that applies the project's menu link styling and attributes.
- *
- * Renders a Radix `Link` primitive with a `data-slot="navigation-menu-link"` attribute and merged class names for active, hover, focus, and layout styles.
+ * Renders a navigation menu link styled for the project's navigation menu.
  *
  * @param className - Additional class names to merge with the component's default styles
  * @returns The rendered navigation menu link element

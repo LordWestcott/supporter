@@ -31,10 +31,9 @@ function DropdownMenuPortal({
 }
 
 /**
- * Render a trigger element for the dropdown menu.
+ * Renders the dropdown menu trigger element with a standardized data-slot attribute.
  *
- * @param props - Props forwarded to the underlying Trigger primitive
- * @returns A React element for the dropdown trigger with `data-slot="dropdown-menu-trigger"`
+ * @returns A React element for the dropdown trigger with forwarded props
  */
 function DropdownMenuTrigger({
   ...props
@@ -75,9 +74,9 @@ function DropdownMenuContent({
 }
 
 /**
- * Wraps Radix's DropdownMenu.Group, attaching a `data-slot="dropdown-menu-group"` and forwarding all props.
+ * Renders a dropdown menu grouping element and sets `data-slot="dropdown-menu-group"`.
  *
- * @returns A React element representing a dropdown menu group with `data-slot="dropdown-menu-group"`.
+ * @returns A React element for a dropdown menu group with `data-slot="dropdown-menu-group"`.
  */
 function DropdownMenuGroup({
   ...props
@@ -118,13 +117,13 @@ function DropdownMenuItem({
 }
 
 /**
- * Render a styled checkbox item for a dropdown menu.
+ * Renders a styled checkbox item for a dropdown menu.
  *
- * Renders a Radix CheckboxItem with standardized styling, a left-aligned check indicator, and a data-slot of "dropdown-menu-checkbox-item". Forwards all other props to the underlying primitive.
+ * Displays a checkbox-style menu item with a left-aligned check indicator, standardized styling, and a data-slot of "dropdown-menu-checkbox-item". Forwards remaining props to the underlying component.
  *
- * @param className - Optional additional class names to merge with the component's default styles.
- * @param children - Content displayed as the item's label.
- * @param checked - Whether the checkbox item is currently checked.
+ * @param className - Optional additional class names to merge with component styles.
+ * @param children - Content used as the item's label.
+ * @param checked - Whether the checkbox item is checked.
  * @returns The rendered dropdown menu checkbox item element.
  */
 function DropdownMenuCheckboxItem({
@@ -154,9 +153,9 @@ function DropdownMenuCheckboxItem({
 }
 
 /**
- * Render a radio group for use inside the dropdown menu that forwards all props to the underlying Radix primitive and sets a slot attribute for targeting.
+ * Render a radio group for use inside the dropdown menu.
  *
- * @returns The rendered RadioGroup element with forwarded props and `data-slot="dropdown-menu-radio-group"`.
+ * @returns The `RadioGroup` element with `data-slot="dropdown-menu-radio-group"` and all provided props forwarded.
  */
 function DropdownMenuRadioGroup({
   ...props
@@ -246,9 +245,9 @@ function DropdownMenuSeparator({
 }
 
 /**
- * Renders a right-aligned shortcut label for dropdown menu items.
+ * Right-aligned shortcut label for dropdown menu items.
  *
- * @returns A `span` element styled as a muted, small, right-aligned keyboard shortcut
+ * @returns The rendered `span` element with muted, small text and right-aligned styling
  */
 function DropdownMenuShortcut({
   className,
@@ -278,12 +277,10 @@ function DropdownMenuSub({
 }
 
 /**
- * Renders a styled submenu trigger for a dropdown menu with a right chevron indicator.
+ * Styled trigger for a submenu that displays a right chevron indicator.
  *
- * Renders a Radix SubTrigger with data-slot="dropdown-menu-sub-trigger", forwards remaining props, and applies inset spacing when `inset` is true.
- *
- * @param inset - When true, applies inset padding to align the trigger with indented menu items.
- * @returns The rendered submenu trigger element.
+ * @param inset - When true, applies additional left padding to align the trigger with inset menu items.
+ * @returns The submenu trigger element with a right chevron indicator.
  */
 function DropdownMenuSubTrigger({
   className,

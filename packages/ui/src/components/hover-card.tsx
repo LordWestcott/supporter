@@ -17,9 +17,9 @@ function HoverCard({
 }
 
 /**
- * Renders the trigger element for the HoverCard and forwards all props to the underlying Radix primitive.
+ * Render the element that triggers the HoverCard.
  *
- * @returns A React element that serves as the HoverCard trigger with the provided props and a `data-slot="hover-card-trigger"` attribute.
+ * @returns The trigger element with provided props and a `data-slot="hover-card-trigger"` attribute.
  */
 function HoverCardTrigger({
   ...props

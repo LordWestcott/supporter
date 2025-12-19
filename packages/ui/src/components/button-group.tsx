@@ -22,11 +22,11 @@ const buttonGroupVariants = cva(
 )
 
 /**
- * Group container that arranges and styles a set of buttons according to the specified orientation.
+ * Container that groups buttons and applies orientation-specific layout and styling.
  *
  * @param className - Additional CSS class names to merge with the component's computed classes
- * @param orientation - Layout orientation for the group; `"horizontal"` or `"vertical"`
- * @returns A `div` element with `role="group"`, `data-slot="button-group"`, and variant classes applied for the given orientation
+ * @param orientation - Layout orientation for the group; "horizontal" or "vertical"
+ * @returns The rendered group element with role and data attributes set and orientation-specific classes applied
  */
 function ButtonGroup({
   className,

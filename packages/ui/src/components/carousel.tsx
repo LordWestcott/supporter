@@ -49,17 +49,15 @@ function useCarousel() {
 }
 
 /**
- * Render a carousel provider and container that initializes and manages an Embla carousel instance.
+ * Provide a carousel provider and container that initializes and manages an Embla carousel instance.
  *
- * Provides context with the carousel ref, API, orientation, navigation helpers, and scrollability state.
+ * Supplies CarouselContext to descendants with the carousel ref, Embla API, resolved orientation, navigation helpers, and scrollability state.
  *
  * @param orientation - "horizontal" or "vertical" layout for slides (default: "horizontal")
- * @param opts - Options forwarded to useEmblaCarousel; `axis` is derived from `orientation` if present
- * @param setApi - Optional callback to receive the Embla API instance when available
+ * @param opts - Options forwarded to useEmblaCarousel; `axis` will be derived from `orientation` when present
+ * @param setApi - Optional callback invoked with the Embla API instance when it becomes available
  * @param plugins - Optional Embla plugins forwarded to useEmblaCarousel
- * @param className - Additional CSS class names applied to the outer container
- * @param children - Child elements rendered inside the carousel region
- * @returns The Carousel React element tree wrapped with CarouselContext
+ * @returns The carousel React element tree wrapped with CarouselContext
  */
 function Carousel({
   orientation = "horizontal",
@@ -246,10 +244,10 @@ function CarouselPrevious({
 }
 
 /**
- * Renders the "Next" navigation button for a Carousel, positioned by the carousel's orientation and disabled when forward scrolling is not available.
+ * Render the next navigation button for a Carousel, positioned according to orientation and disabled when forward scrolling is unavailable.
  *
- * @param props - Props forwarded to the underlying Button; supports `className`, `variant`, `size`, and all standard Button props.
- * @returns The carousel "Next" button element.
+ * @param props - Props forwarded to the underlying Button (supports `className`, `variant`, `size`, and other Button props). Defaults: `variant="outline"`, `size="icon"`.
+ * @returns The Carousel's next navigation Button element.
  */
 function CarouselNext({
   className,

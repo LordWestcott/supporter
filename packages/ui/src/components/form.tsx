@@ -74,13 +74,12 @@ const FormItemContext = React.createContext<FormItemContextValue>(
 )
 
 /**
- * Provides a form item container and exposes a generated unique `id` to descendants via FormItemContext.
+ * Provide a form item container that shares a generated unique id with descendants via FormItemContext.
  *
- * The component renders a div (data-slot="form-item") and forwards all received div props to that element.
+ * The component renders a div with data-slot="form-item" and merges `className` with the component's default classes.
  *
  * @param className - Additional CSS class names merged with the component's default classes
- * @param props - Other props forwarded to the underlying div element
- * @returns The rendered form item element with a provided context value `{ id }`
+ * @returns A div element rendered as the form item and a FormItemContext.Provider supplying the generated `id`
  */
 function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   const id = React.useId()
@@ -146,11 +145,11 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
 }
 
 /**
- * Render the description paragraph for the current form field.
+ * Renders the field description paragraph for the current form field.
  *
- * Renders a paragraph element linked to the field's description id and marked with `data-slot="form-description"`.
+ * The paragraph's `id` is the field description id and it is marked with `data-slot="form-description"`.
  *
- * @returns A paragraph element with its `id` set to the field description id and merged `className`/props.
+ * @returns A paragraph element whose `id` is the field description id and which forwards additional props and classes.
  */
 function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   const { formDescriptionId } = useFormField()

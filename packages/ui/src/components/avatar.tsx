@@ -6,10 +6,10 @@ import * as AvatarPrimitive from "@radix-ui/react-avatar"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Render a styled Avatar root that forwards props to Radix Avatar.Root.
+ * Render a styled Avatar root element that forwards props to Radix Avatar.Root.
  *
- * @param className - Additional CSS class names to merge with the component's default avatar styles
- * @returns A Radix Avatar Root element with default avatar styling, a `data-slot="avatar"` attribute, and any forwarded props
+ * @param className - Additional CSS class names merged with the component's default avatar styles
+ * @returns The Radix Avatar.Root element with default avatar styling and a `data-slot="avatar"` attribute
  */
 function Avatar({
   className,
@@ -46,10 +46,10 @@ function AvatarImage({
 }
 
 /**
- * Render an avatar fallback element shown when the avatar image is unavailable.
+ * Renders a fallback element displayed when an avatar image is unavailable.
  *
  * @param className - Additional CSS classes to merge with the component's default styles.
- * @returns A Radix Avatar.Fallback element with centered content and rounded, muted background styles.
+ * @returns The fallback element containing centered content with a rounded, muted background.
  */
 function AvatarFallback({
   className,

@@ -6,9 +6,9 @@ import { Drawer as DrawerPrimitive } from "vaul"
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * Renders the Drawer root element with a `data-slot="drawer"` attribute for composition and forwards all props.
+ * Renders the Drawer root element that marks the drawer slot for composition and forwards received props.
  *
- * @returns The Drawer root element with `data-slot="drawer"` and any provided props applied.
+ * @returns A React element representing `DrawerPrimitive.Root` with `data-slot="drawer"`.
  */
 function Drawer({
   ...props
@@ -73,16 +73,15 @@ function DrawerOverlay({
 }
 
 /**
- * Renders the drawer's content inside a portal with an overlay and direction-aware styling.
+ * Render the drawer's content inside a portal with an overlay and direction-aware styling.
  *
- * The component wraps Vaul's Drawer Content inside a DrawerPortal and inserts a DrawerOverlay.
- * It applies a composed `className` that provides base layout, state/direction-dependent sizing
- * and borders, and includes a small draggable handle. The rendered elements include
- * `data-slot="drawer-portal"` on the portal and `data-slot="drawer-content"` on the content.
+ * Applies a consolidated className that controls layout, direction-based sizing/positioning,
+ * and borders, and includes a draggable handle. The returned elements include
+ * data-slot="drawer-portal" on the portal and data-slot="drawer-content" on the content.
  *
  * @param className - Additional CSS classes appended to the content's computed class list.
- * @param children - Content to render inside the drawer.
- * @returns A React element representing the composed drawer content.
+ * @param children - Elements to render inside the drawer content.
+ * @returns The composed drawer content element ready for rendering.
  */
 function DrawerContent({
   className,
@@ -132,10 +131,10 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Footer container for the Drawer that anchors content to the bottom and provides vertical spacing.
+ * Render the drawer footer that anchors content to the bottom and provides vertical spacing.
  *
- * @param className - Additional CSS class names to apply to the footer container
- * @returns A div element rendered as the drawer footer container with spacing and layout classes applied
+ * @param className - Additional CSS classes appended to the footer's default layout classes
+ * @returns A div element used as the drawer footer with default spacing and layout classes
  */
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -148,11 +147,12 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders a Drawer title element with a standardized data-slot and base typography.
+ * Renders the drawer title with a standardized data-slot and base typography.
  *
- * @param className - Additional CSS classes to append to the component's default styles
- * @param props - All other props are forwarded to the underlying Vaul Drawer Title primitive
- * @returns The Drawer title element with merged className and default foreground font styling
+ * Additional props are forwarded to the underlying Drawer primitive.
+ *
+ * @param className - Additional CSS classes to merge with the default `text-foreground font-semibold`
+ * @returns The rendered Drawer title element with merged className and default foreground font styling
  */
 function DrawerTitle({
   className,
@@ -168,11 +168,11 @@ function DrawerTitle({
 }
 
 /**
- * Renders the drawer's descriptive text element with muted, small styling and a `data-slot="drawer-description"` attribute.
+ * Render the drawer description element with muted small-text styling and a `data-slot="drawer-description"` attribute.
  *
- * @param className - Additional CSS classes to merge with the default muted small-text styles
- * @param props - Additional props forwarded to the underlying vaul Drawer Description primitive
- * @returns The rendered Drawer description element
+ * @param className - Additional CSS classes merged with the default muted small-text styles
+ * @param props - Props forwarded to the underlying Vaul Drawer Description primitive
+ * @returns The rendered drawer description element
  */
 function DrawerDescription({
   className,

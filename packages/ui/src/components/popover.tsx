@@ -30,12 +30,12 @@ function PopoverTrigger({
 }
 
 /**
- * Render styled popover content inside a portal.
+ * Renders styled popover content inside a Radix Portal.
  *
  * @param className - Additional CSS classes appended to the component's default styles.
  * @param align - Positioning alignment of the content relative to the trigger (defaults to "center").
  * @param sideOffset - Distance in pixels between the trigger and the content (defaults to 4).
- * @returns The popover content element.
+ * @returns The rendered popover content element.
  */
 function PopoverContent({
   className,

@@ -15,9 +15,8 @@ function Collapsible({
 }
 
 /**
- * Renders a Radix CollapsibleTrigger element and forwards all received props to it.
+ * Renders a CollapsibleTrigger wrapper that adds `data-slot="collapsible-trigger"`.
  *
- * @param props - Props to pass through to the underlying Radix CollapsibleTrigger
  * @returns A CollapsibleTrigger element with `data-slot="collapsible-trigger"` and the provided props applied
  */
 function CollapsibleTrigger({
@@ -32,10 +31,10 @@ function CollapsibleTrigger({
 }
 
 /**
- * Render a Radix CollapsibleContent element with a `data-slot="collapsible-content"` attribute while forwarding all received props.
+ * Renders a CollapsibleContent element with `data-slot="collapsible-content"` and forwards all props to the underlying Radix primitive.
  *
- * @param props - Props to pass through to the underlying CollapsibleContent primitive
- * @returns The rendered CollapsibleContent React element
+ * @param props - Props forwarded to the underlying CollapsiblePrimitive.CollapsibleContent
+ * @returns The rendered CollapsibleContent element
  */
 function CollapsibleContent({
   ...props

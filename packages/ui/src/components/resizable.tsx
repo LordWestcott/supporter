@@ -31,9 +31,9 @@ function ResizablePanelGroup({
 /**
  * Renders a resizable layout panel with a consistent `data-slot` attribute.
  *
- * Forwards all received props to the rendered panel element.
+ * Forwards all received props to the underlying panel element.
  *
- * @returns A JSX element for a resizable panel with `data-slot="resizable-panel"`.
+ * @returns A resizable panel element with `data-slot="resizable-panel"`.
  */
 function ResizablePanel({
   ...props
