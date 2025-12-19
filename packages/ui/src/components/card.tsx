@@ -24,11 +24,9 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the header section of a Card with predefined layout and responsive classes.
+ * Renders the header section of a card.
  *
- * Merges `className` with the component's base header classes and spreads remaining props onto the wrapper div. The element is annotated with `data-slot="card-header"` to enable slot-based styling.
- *
- * @returns The header `div` element with merged classes and `data-slot="card-header"`.
+ * @returns The header `div` element annotated with `data-slot="card-header"` and styled with the component's base header classes combined with any provided `className`.
  */
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -75,12 +73,11 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders a container for action controls positioned within a Card layout.
+ * Container element for action controls positioned within a Card layout.
  *
- * The element is marked with `data-slot="card-action"` and applies grid placement and alignment classes;
- * additional classes can be provided via `className`.
+ * The element is annotated with `data-slot="card-action"` and accepts additional CSS classes via `className`.
  *
- * @returns The rendered `div` element used to host card action content.
+ * @returns The `div` element used to host card action content
  */
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -96,9 +93,9 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the card's content container with horizontal padding and slot metadata.
+ * Renders the card's content area with horizontal padding and a data-slot attribute.
  *
- * @returns A `div` element used as the card content area with `px-6` padding and any additional classes merged via `className`
+ * @returns The `div` element used as the card content area.
  */
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -111,11 +108,11 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders the footer region of a Card with consistent layout and spacing.
+ * Renders the card footer section with centered content and top padding.
  *
- * @param className - Additional CSS classes to merge with the footer's default classes
- * @param props - Additional HTML attributes forwarded to the underlying `div`
- * @returns A `div` element styled and structured as the card footer
+ * @param className - Additional CSS classes to merge with the footer's base classes
+ * @param props - Additional div attributes forwarded to the element
+ * @returns The rendered footer `div` element
  */
 function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (

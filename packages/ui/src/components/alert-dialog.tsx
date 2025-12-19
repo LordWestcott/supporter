@@ -67,12 +67,12 @@ function AlertDialogOverlay({
 }
 
 /**
- * Renders alert dialog content inside a portal with an overlay and project-specific styling.
+ * Render the alert dialog content inside a portal with an overlay and project-specific styling.
  *
- * The content is centered, animated for open/close states, constrained responsively, and receives any
- * additional props passed through to Radix `AlertDialogPrimitive.Content`.
+ * The content is centered, responsive, and includes open/close animations and standardized layout classes.
+ * All additional props are forwarded to the underlying Radix AlertDialog.Content element.
  *
- * @returns The rendered alert dialog content element
+ * @returns The rendered AlertDialog content React element
  */
 function AlertDialogContent({
   className,
@@ -94,9 +94,9 @@ function AlertDialogContent({
 }
 
 /**
- * Renders the header section for an AlertDialog with project-specific layout and a `data-slot` attribute.
+ * Renders the AlertDialog header container with a project-specific layout and a `data-slot` attribute.
  *
- * @returns A `div` element used as the dialog header, with column flex layout, vertical gap, and responsive text alignment (center on small screens, left-aligned on larger screens).
+ * @returns A `div` element used as the dialog header with column flex layout, a vertical gap, and responsive text alignment (center on small screens, left on larger screens).
  */
 function AlertDialogHeader({
   className,
@@ -112,12 +112,11 @@ function AlertDialogHeader({
 }
 
 /**
- * Render the footer container for an AlertDialog with a responsive arrangement of its children.
+ * Renders the AlertDialog footer container with responsive layout and a `data-slot` attribute.
  *
- * The footer uses a `data-slot="alert-dialog-footer"` attribute and applies layout classes that
- * stack children in reverse column order on small screens and arrange them in a row aligned to the end on larger screens.
+ * The element stacks children in reverse column order on small screens and arranges them in a row aligned to the end on larger screens.
  *
- * @returns A `div` element serving as the dialog footer with responsive layout classes and the `data-slot="alert-dialog-footer"` attribute.
+ * @returns A `div` element with responsive footer layout and `data-slot="alert-dialog-footer"`.
  */
 function AlertDialogFooter({
   className,

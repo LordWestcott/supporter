@@ -44,9 +44,9 @@ function DialogPortal({
 }
 
 /**
- * Renders a dialog close control with a data-slot attribute for styling and composition.
+ * Renders a dialog close control with data-slot="dialog-close" for styling and composition.
  *
- * @returns A JSX element that renders the dialog close trigger.
+ * @returns The dialog close trigger element.
  */
 function DialogClose({
   ...props
@@ -77,13 +77,10 @@ function DialogOverlay({
 }
 
 /**
- * Renders the dialog's content area inside a portal with an overlay and optional close control.
+ * Renders dialog content inside a portal with an overlay and an optional built-in close button.
  *
- * Renders children inside a positioned, styled content container and includes an accessible close
- * control when `showCloseButton` is `true`.
- *
- * @param showCloseButton - Whether to render the built-in close button in the content (default: `true`).
- * @returns The rendered dialog content element.
+ * @param showCloseButton - Whether to include the top-right built-in close button (default: `true`).
+ * @returns The dialog content element
  */
 function DialogContent({
   className,

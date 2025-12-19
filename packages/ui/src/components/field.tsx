@@ -8,13 +8,11 @@ import { Label } from "@workspace/ui/components/label"
 import { Separator } from "@workspace/ui/components/separator"
 
 /**
- * Renders a fieldset wrapper for grouping related form fields.
+ * Renders a grouping container for related form fields.
  *
- * Applies a vertical column layout with configurable spacing and reduces gap when direct
- * checkbox or radio group children are present. Forwards all received props to the
- * underlying `<fieldset>`.
+ * Renders a `<fieldset>` with `data-slot="field-set"`, forwards all received props and className, and applies a vertical column layout with spacing; the gap is reduced when a direct checkbox or radio group child is present.
  *
- * @returns A `<fieldset>` element with `data-slot="field-set"`, layout classes for column flow and gaps, and any forwarded props
+ * @returns The rendered `<fieldset>` element with layout classes and any forwarded props
  */
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
@@ -31,10 +29,10 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
 }
 
 /**
- * Render a legend for a field group with a selectable visual variant.
+ * Renders a legend for a field group and applies a visual variant.
  *
- * @param variant - Visual variant to apply: `"legend"` (default, larger text) or `"label"` (smaller text)
- * @returns A legend element styled for use within a Field composition
+ * @param variant - Visual variant to apply: `legend` (default, larger text) or `label` (smaller text)
+ * @returns The legend element with variant-specific styling for use within a Field composition
  */
 function FieldLegend({
   className,
@@ -102,10 +100,10 @@ const fieldVariants = cva(
 )
 
 /**
- * Group related form controls and apply orientation-based styling.
+ * Render a grouped field container with orientation-aware layout classes.
  *
- * @param orientation - Layout orientation: "vertical", "horizontal", or "responsive"
- * @returns A div element with role="group" and classes/data attributes reflecting the chosen orientation
+ * @param orientation - Layout orientation: `"vertical"`, `"horizontal"`, or `"responsive"`. Controls `data-orientation` and the applied layout classes.
+ * @returns A `div` element with `role="group"`, `data-slot="field"`, `data-orientation` set to the provided orientation, and classes reflecting the chosen layout
  */
 function Field({
   className,
@@ -167,10 +165,10 @@ function FieldLabel({
 }
 
 /**
- * Renders an inline field title area styled for small, medium-weight text and with disabled-state opacity.
+ * Render an inline field title used for compact, medium-weight text with reduced opacity when disabled.
  *
  * @param className - Additional CSS classes merged with the component's base styles.
- * @returns The rendered div element serving as the field title slot.
+ * @returns The div element used as the field title slot.
  */
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -186,9 +184,11 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * Renders a paragraph used as a field description with styling that responds to orientation and link states.
+ * Render a paragraph used as a field description with orientation- and link-aware styling.
  *
- * @returns A paragraph element rendered as the field description (contains `data-slot="field-description"`).
+ * Forwards all <p> props to the underlying element and exposes the composition slot `data-slot="field-description"`.
+ *
+ * @returns A paragraph element with `data-slot="field-description"`.
  */
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (

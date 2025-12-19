@@ -57,10 +57,10 @@ const emptyMediaVariants = cva(
 )
 
 /**
- * Renders a styled container for empty-state media or icons with variant-driven styling.
+ * Renders the empty-state media/icon container with styling determined by the chosen variant.
  *
- * @param variant - Visual variant to apply: `"default"` (transparent layout) or `"icon"` (centered icon with muted background and rounded container).
- * @returns The div element used as the empty-state media/icon slot with appropriate classes and data attributes.
+ * @param variant - "default" for a transparent layout or "icon" for a centered icon with muted background and rounded container
+ * @returns The configured div element for the empty-state media slot, including applied classes and data attributes
  */
 function EmptyMedia({
   className,
@@ -78,11 +78,11 @@ function EmptyMedia({
 }
 
 /**
- * Renders the title area for an empty-state component.
+ * Renders the title region for an empty-state layout.
  *
- * Renders a div with data-slot="empty-title" and default title typography classes; accepts and applies additional props and className.
+ * Applies base title typography and merges any provided `className`; forwards remaining props to the element.
  *
- * @returns A div element used as the empty-state title with base title styling and any provided classes/props
+ * @returns The `div` element used as the empty-state title.
  */
 function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -97,11 +97,8 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
 /**
  * Renders the description area for an empty state.
  *
- * Applies muted text styling and link-specific styles (underline, hover color, underline offset),
- * and forwards any additional props to the underlying element.
- *
- * @param className - Additional CSS classes to merge with the component's default classes
- * @returns A div with data-slot="empty-description" containing the provided children and styling
+ * @param className - Additional CSS classes to merge with the component's default muted and link styles
+ * @returns A description element with `data-slot="empty-description"`, merged classes, and any forwarded props
  */
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
@@ -117,9 +114,9 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
 }
 
 /**
- * Renders a centered container for empty-state content.
+ * Centered container for empty-state content.
  *
- * @returns A div element serving as the empty-state content container with layout and typography classes applied.
+ * @returns The div used as the empty-state content container with layout and typography classes applied.
  */
 function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (

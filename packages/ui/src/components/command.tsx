@@ -35,18 +35,18 @@ function Command({
 }
 
 /**
- * Render a Dialog containing a styled command palette with accessible metadata.
+ * Renders a Dialog containing a styled command palette with accessible metadata.
  *
- * Renders a Dialog whose content is a Command wrapper; includes a screen-reader-only
- * header with the provided title and description and forwards remaining Dialog props.
+ * The dialog includes a screen-reader-only header for the provided title and description
+ * and renders the supplied command subtree inside a styled Command container.
  *
- * @param title - Dialog title used for accessibility (default: "Command Palette")
- * @param description - Dialog description used for accessibility (default: "Search for a command to run...")
+ * @param title - Accessible dialog title (default: "Command Palette")
+ * @param description - Accessible dialog description (default: "Search for a command to run...")
  * @param children - Command subtree to render inside the palette
  * @param className - Additional classes applied to the DialogContent container
  * @param showCloseButton - Whether to show the DialogContent close button (default: true)
- * @param props - Additional Dialog props that are forwarded to the Dialog component
- * @returns The Dialog React element containing the command palette
+ * @param props - Additional Dialog props forwarded to the Dialog component
+ * @returns The Dialog element containing the command palette
  */
 function CommandDialog({
   title = "Command Palette",
@@ -80,11 +80,13 @@ function CommandDialog({
 }
 
 /**
- * Render a styled command-palette input with a leading search icon and transparent background.
+ * Render a command palette input with a leading search icon.
  *
- * Renders a wrapper containing a search icon and a CommandPrimitive.Input, and forwards all received props to the underlying input component.
+ * The component renders a wrapper containing a search icon and a focusable input suitable for use
+ * inside the command palette. Accepts any props supported by the underlying `CommandPrimitive.Input`
+ * (including `className`) which will be forwarded to the input element.
  *
- * @returns The rendered command input element
+ * @returns A React element containing the command input and its decorative search icon
  */
 function CommandInput({
   className,
@@ -109,10 +111,11 @@ function CommandInput({
 }
 
 /**
- * Styled wrapper around `CommandPrimitive.List` that provides a scrollable list area
- * constrained for use inside the command palette.
+ * Renders a styled, scroll-constrained CommandPrimitive.List for the command palette.
  *
- * @returns The rendered `CommandPrimitive.List` element with max-height, vertical scrolling, and `data-slot="command-list"`.
+ * Adds `data-slot="command-list"` and applies vertical scrolling with a 300px max height.
+ *
+ * @returns The CommandPrimitive.List element configured as a vertically scrollable list with a 300px max height.
  */
 function CommandList({
   className,
@@ -149,10 +152,9 @@ function CommandEmpty({
 }
 
 /**
- * Renders a styled wrapper around cmdk's CommandPrimitive.Group.
+ * Wraps cmdk's CommandPrimitive.Group with default styling and a data-slot attribute.
  *
- * @param className - Additional CSS class names to merge with the component's default styles.
- * @returns The rendered CommandPrimitive.Group element with preset styling and merged `className`.
+ * @returns The rendered CommandPrimitive.Group element with default styling and the provided `className` merged.
  */
 function CommandGroup({
   className,
@@ -171,9 +173,9 @@ function CommandGroup({
 }
 
 /**
- * Renders a styled divider used between command palette groups or items.
+ * Renders a styled divider between command palette groups or items.
  *
- * @returns A <CommandPrimitive.Separator> element with `data-slot="command-separator"` and default separator styling; additional props are forwarded to the underlying element.
+ * @returns A CommandPrimitive.Separator element with `data-slot="command-separator"` and merged separator styling.
  */
 function CommandSeparator({
   className,
