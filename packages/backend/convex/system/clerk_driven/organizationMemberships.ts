@@ -75,3 +75,18 @@ export const getMembershipByExternalId = internalQuery({
       .unique();
   },
 });
+
+export const getMembershipByExternalOrganizationIdAndExternalUserId =
+  internalQuery({
+    args: { externalOrganizationId: v.string(), externalUserId: v.string() },
+    handler: async (ctx, { externalOrganizationId, externalUserId }) => {
+      return await ctx.db
+        .query("organizationMemberships")
+        .withIndex("byExternalOrganizationIdAndExternalUserId", (q: any) =>
+          q
+            .eq("organizationExternalId", externalOrganizationId)
+            .eq("externalUserId", externalUserId)
+        )
+        .unique();
+    },
+  });
