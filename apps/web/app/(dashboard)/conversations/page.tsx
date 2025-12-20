@@ -1,10 +1,5 @@
-/**
- * Page component that renders the Conversations view.
- *
- * Renders a div containing the text "Conversations".
- *
- * @returns A JSX element containing a div with the text "Conversations".
- */
+import { ConversationsViewWithNoConversationSelected } from "@/modules/dashboard/ui/views/conversations-view-with-no-conversation-selected";
+
 export default function Page() {
-  return <div>Conversations</div>;
+  return <ConversationsViewWithNoConversationSelected />;
 }

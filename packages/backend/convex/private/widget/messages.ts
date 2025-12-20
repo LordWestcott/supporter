@@ -1,0 +1,105 @@
+import { components, internal } from "@workspace/backend/_generated/api.js";
+import { mutation, query } from "@workspace/backend/_generated/server.js";
+import { supportAgent } from "@workspace/backend/system/ai/agents/supportAgent.js";
+import { paginationOptsValidator } from "convex/server";
+import { ConvexError, v } from "convex/values";
+import { userExistsInOrganization } from "../users.js";
+import { saveMessage } from "@convex-dev/agent";
+
+//This is a mutation not an action because we do not need to use the support agent. No effects are being used.
+export const create = mutation({
+  args: {
+    messageText: v.string(),
+    conversationId: v.id("widgetConversations"),
+    externalOrganizationId: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (identity === null) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED",
+        message: "User not authenticated",
+      });
+    }
+
+    const { user, organization, membership } = await userExistsInOrganization(
+      ctx,
+      args.externalOrganizationId
+    );
+    if (!user || !organization || !membership) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED",
+        message: "User does not exist in organization",
+      });
+    }
+
+    const conversation = await ctx.db.get(args.conversationId);
+    if (!conversation) {
+      throw new ConvexError({
+        code: "NOT_FOUND", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        message: "Conversation not found",
+      });
+    }
+
+    if (conversation.organizationId !== organization._id) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED",
+        message: "Conversation does not belong to this organization",
+      });
+    }
+
+    if (conversation.status === "resolved") {
+      throw new ConvexError({
+        code: "BAD_REQUEST", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        message: "Conversation resolved",
+      });
+    }
+
+    await saveMessage(ctx, components.agent, {
+      threadId: conversation.threadId,
+      agentName: user.name ?? identity.familyName,
+      message: {
+        role: "assistant",
+        content: args.messageText,
+      },
+    });
+  },
+});
+
+export const getMany = query({
+  args: {
+    threadId: v.string(),
+    externalOrganizationId: v.string(),
+    paginationOpts: paginationOptsValidator, //This handles pagination for us.
+  },
+  handler: async (ctx, args) => {
+    const { user, organization, membership } = await userExistsInOrganization(
+      ctx,
+      args.externalOrganizationId
+    );
+    if (!user || !organization || !membership) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED",
+        message: "User does not exist in organization",
+      });
+    }
+
+    const conversation = await ctx.runQuery(
+      internal.system.widget.widgetConversations.getByThreadId,
+      { threadId: args.threadId }
+    );
+    if (!conversation || conversation.organizationId !== organization._id) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED",
+        message: "Conversation does not belong to this organization",
+      });
+    }
+
+    const paginatedItems = await supportAgent.listMessages(ctx, {
+      threadId: args.threadId,
+      paginationOpts: args.paginationOpts,
+    });
+
+    return paginatedItems;
+  },
+});

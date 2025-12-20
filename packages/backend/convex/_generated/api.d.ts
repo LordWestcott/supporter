@@ -10,6 +10,7 @@
 
 import type * as http from "../http.js";
 import type * as private_users from "../private/users.js";
+import type * as private_widget_messages from "../private/widget/messages.js";
 import type * as private_widget_widgetConversations from "../private/widget/widgetConversations.js";
 import type * as public_organizations from "../public/organizations.js";
 import type * as public_widget_messages from "../public/widget/messages.js";
@@ -42,6 +43,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   http: typeof http;
   "private/users": typeof private_users;
+  "private/widget/messages": typeof private_widget_messages;
   "private/widget/widgetConversations": typeof private_widget_widgetConversations;
   "public/organizations": typeof public_organizations;
   "public/widget/messages": typeof public_widget_messages;
