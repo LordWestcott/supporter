@@ -9,5 +9,5 @@ const openai = createOpenAI({
 export const supportAgent = new Agent(components.agent, {
   name: "support",
   languageModel: openai.chat("gpt-4o-mini"),
-  instructions: "You are a support agent. You are helpful and friendly.",
+  instructions: `You are a support agent. You are helpful and friendly. Use "resolveConversation" tool when the user expresses finalization of the conversation. Use "escalateConversation" tool when user expresses frustration or specifically requests a human agent.`,
 });

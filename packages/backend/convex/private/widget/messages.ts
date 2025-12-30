@@ -1,10 +1,58 @@
 import { components, internal } from "@workspace/backend/_generated/api.js";
-import { mutation, query } from "@workspace/backend/_generated/server.js";
+import {
+  action,
+  mutation,
+  query,
+} from "@workspace/backend/_generated/server.js";
 import { supportAgent } from "@workspace/backend/system/ai/agents/supportAgent.js";
 import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
 import { userExistsInOrganization } from "../users.js";
 import { saveMessage } from "@convex-dev/agent";
+import { generateText } from "ai";
+import { openai } from "@ai-sdk/openai";
+
+export const enhanceResponse = action({
+  args: {
+    prompt: v.string(),
+    threadId: v.string(),
+    externalOrganizationId: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const { user, organization, membership } = await userExistsInOrganization(
+      ctx,
+      args.externalOrganizationId
+    );
+    if (!user || !organization || !membership) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED",
+        message: "User does not exist in organization",
+      });
+    }
+
+    //TODO: Double check subscription. Ensure that the user is able to enhance the response.
+
+    //TODO: Idea - Add context of previous messages to the prompt.
+
+    const response = await generateText({
+      model: openai("gpt-4o-mini"),
+      messages: [
+        {
+          role: "system",
+          content:
+            "Enhance the operator's message to be more professional, helpful, clear and friendly, while maintaining their intent and key information.",
+        },
+
+        {
+          role: "user",
+          content: args.prompt,
+        },
+      ],
+    });
+
+    return response.text;
+  },
+});
 
 //This is a mutation not an action because we do not need to use the support agent. No effects are being used.
 export const create = mutation({
@@ -52,6 +100,12 @@ export const create = mutation({
       throw new ConvexError({
         code: "BAD_REQUEST", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
         message: "Conversation resolved",
+      });
+    }
+
+    if (conversation.status === "unresolved") {
+      await ctx.db.patch(args.conversationId, {
+        status: "escalated",
       });
     }
 

@@ -1,6 +1,9 @@
-import { internal } from "@workspace/backend/_generated/api.js";
+import { saveMessage } from "@convex-dev/agent";
+import { components, internal } from "@workspace/backend/_generated/api.js";
 import { action, query } from "@workspace/backend/_generated/server.js";
 import { supportAgent } from "@workspace/backend/system/ai/agents/supportAgent.js";
+import { escalateConversation } from "@workspace/backend/system/ai/tools/escalateConversation.js";
+import { resolveConversation } from "@workspace/backend/system/ai/tools/resolveConversation.js";
 import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
 
@@ -56,13 +59,29 @@ export const create = action({
 
     //TODO: Implement subscription check.
 
-    await supportAgent.generateText(
-      ctx,
-      { threadId: args.threadId },
-      {
-        prompt: args.prompt,
-      }
-    );
+    const shouldTriggerAgent = conversation.status === "unresolved";
+
+    if (shouldTriggerAgent) {
+      await supportAgent.generateText(
+        ctx,
+        { threadId: args.threadId },
+        {
+          prompt: args.prompt,
+          tools: {
+            resolveConversation,
+            escalateConversation,
+          },
+        }
+      );
+    } else {
+      await saveMessage(ctx, components.agent, {
+        threadId: args.threadId,
+        message: {
+          role: "user",
+          content: args.prompt,
+        },
+      });
+    }
   },
 });
 

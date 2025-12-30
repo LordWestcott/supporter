@@ -2,9 +2,9 @@
 
 import { useOrganization } from "@clerk/nextjs";
 import { api } from "@workspace/backend/_generated/api";
-import { Id } from "@workspace/backend/_generated/dataModel";
+import { Doc, Id } from "@workspace/backend/_generated/dataModel";
 import { Button } from "@workspace/ui/components/button";
-import { useMutation, useQuery } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
 import { MoreHorizontalIcon, Wand2Icon } from "lucide-react";
 import { useThreadMessages, toUIMessages } from "@convex-dev/agent/react";
 import {
@@ -35,6 +35,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { InfiniteScrollTrigger } from "@workspace/ui/components/infinite-scroll-trigger";
 import { DicebearAvatar } from "@workspace/ui/components/dicebear-avatar";
+import { ConversationStatusButton } from "../components/conversation-status-button";
+import { useState } from "react";
+import { useInfiniteScroll } from "@workspace/ui/hooks/use-infinite-scroll";
+import { Skeleton } from "@workspace/ui/components/skeleton";
+import { cn } from "@workspace/ui/lib/utils";
 
 const formSchema = z.object({
   message: z.string().min(1, { message: "Message is required" }),
@@ -55,6 +60,32 @@ export const ConversationIdView = ({
     },
   });
 
+  const enhanceResponse = useAction(
+    api.private.widget.messages.enhanceResponse
+  );
+  const [isEnhancingResponse, setIsEnhancingResponse] = useState(false);
+  const handleEnhanceResponse = async () => {
+    setIsEnhancingResponse(true);
+    const currentValue = form.getValues("message");
+    if (!currentValue) {
+      return;
+    }
+
+    try {
+      const response = await enhanceResponse({
+        prompt: currentValue,
+        threadId: conversation?.threadId ?? "",
+        externalOrganizationId: clerkOrgId,
+      });
+
+      form.setValue("message", response);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsEnhancingResponse(false);
+    }
+  };
+
   const createMessage = useMutation(api.private.widget.messages.create);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
@@ -69,6 +100,8 @@ export const ConversationIdView = ({
       });
     } catch (error) {
       console.error(error);
+    } finally {
+      form.reset();
     }
   };
 
@@ -93,6 +126,53 @@ export const ConversationIdView = ({
     { initialNumItems: 10 }
   );
 
+  const { topElementRef, handleLoadMore, canLoadMore, isLoadingMore } =
+    useInfiniteScroll({
+      status: messages.status,
+      loadMore: messages.loadMore,
+      loadSize: 10,
+    });
+
+  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+  const updateWidgetConversationStatus = useMutation(
+    api.private.widget.widgetConversations.updateStatus
+  );
+  const handleToggleStatus = async () => {
+    if (!conversation) {
+      return;
+    }
+
+    setIsUpdatingStatus(true);
+    const existingStatus = conversation.status;
+    let newStatus: Doc<"widgetConversations">["status"];
+
+    //Cycle through states: unresolved -> escalated -> resolved -> unresolved
+    if (existingStatus === "unresolved") {
+      newStatus = "escalated";
+    } else if (existingStatus === "escalated") {
+      newStatus = "resolved";
+    } else {
+      newStatus = "unresolved";
+    }
+
+    try {
+      await updateWidgetConversationStatus({
+        conversationId: conversation._id,
+        status: newStatus,
+        externalOrganizationId: clerkOrgId,
+      });
+    } catch (error) {
+      //TODO: Add error handling. (toast etc.)
+      console.error(error);
+    } finally {
+      setIsUpdatingStatus(false);
+    }
+  };
+
+  if (!conversation || messages.status === "LoadingFirstPage") {
+    return <ConversationIdViewLoading />;
+  }
+
   return (
     <div className="flex h-full flex-col bg-muted">
       <header className="flex items-center justify-between border-b bg-background p-2.5">
@@ -100,9 +180,24 @@ export const ConversationIdView = ({
           {/*TODO: Make this do something :) */}
           <MoreHorizontalIcon />
         </Button>
+        {!!conversation?.status && (
+          <ConversationStatusButton
+            status={
+              conversation?.status as Doc<"widgetConversations">["status"]
+            }
+            onClick={handleToggleStatus}
+            disabled={isUpdatingStatus}
+          />
+        )}
       </header>
       <AIConversation className="max-h-[calc(100vh-180px)]">
         <AIConversationContent>
+          <InfiniteScrollTrigger
+            canLoadMore={canLoadMore}
+            isLoadingMore={isLoadingMore}
+            onLoadMore={handleLoadMore}
+            ref={topElementRef}
+          />
           {toUIMessages(messages.results ?? [])?.map((message) => {
             return (
               <AIMessage
@@ -137,8 +232,8 @@ export const ConversationIdView = ({
                   onChange={field.onChange}
                   disabled={
                     conversation?.status === "resolved" ||
-                    form.formState.isSubmitting
-                    // TODO: Or if enhancing prompt.
+                    form.formState.isSubmitting ||
+                    isEnhancingResponse
                   }
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) {
@@ -157,18 +252,25 @@ export const ConversationIdView = ({
             />
             <AIInputToolbar>
               <AIInputTools>
-                <AIInputButton>
+                <AIInputButton
+                  disabled={
+                    conversation?.status === "resolved" ||
+                    isEnhancingResponse ||
+                    !form.formState.isValid ||
+                    form.formState.isSubmitting
+                  }
+                  onClick={handleEnhanceResponse}
+                >
                   <Wand2Icon />
-                  {/* TODO: Add enhancement logic */}
-                  Enhance
+                  {isEnhancingResponse ? "Enhancing..." : "Enhance"}
                 </AIInputButton>
               </AIInputTools>
               <AIInputSubmit
                 disabled={
                   conversation?.status === "resolved" ||
                   !form.formState.isValid ||
-                  form.formState.isSubmitting
-                  // TODO: Or if enhancing prompt.
+                  form.formState.isSubmitting ||
+                  isEnhancingResponse
                 }
                 status="ready"
                 type="submit"
@@ -176,6 +278,53 @@ export const ConversationIdView = ({
             </AIInputToolbar>
           </AIInput>
         </Form>
+      </div>
+    </div>
+  );
+};
+
+export const ConversationIdViewLoading = () => {
+  return (
+    <div className="flex h-full flex-col bg-muted">
+      <header className="flex items-center justify-between border-b bg-background p-2.5">
+        <Button size="sm" variant="ghost">
+          <MoreHorizontalIcon />
+        </Button>
+      </header>
+      <AIConversation className="max-h-[calc(100vh-180px)]">
+        <AIConversationContent>
+          {Array.from({ length: 8 }, (_, index) => {
+            const isUser = index % 2 === 0;
+            const widths = ["w-48", "w-60", "w-72"];
+            const width = widths[index % widths.length];
+            return (
+              <div
+                className={cn(
+                  "group flex w-ful items-end justify-end gap-2 py-2 [&>div]:max-w-[80%]",
+                  isUser ? "is-user" : "is-assistant flex-row-reverse"
+                )}
+                key={index}
+              >
+                <Skeleton
+                  className={`h-9 ${width} rounded-lg bg-neutral-200`}
+                />
+                <Skeleton className="size-8 rounded-full bg-neutral-200" />
+              </div>
+            );
+          })}
+        </AIConversationContent>
+      </AIConversation>
+      <div className="p-2">
+        <AIInput>
+          <AIInputTextarea
+            disabled
+            placeholder="Type your response as an operator..."
+          />
+          <AIInputToolbar>
+            <AIInputTools />
+            <AIInputSubmit disabled status="ready" />
+          </AIInputToolbar>
+        </AIInput>
       </div>
     </div>
   );

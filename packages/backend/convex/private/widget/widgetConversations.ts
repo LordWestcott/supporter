@@ -1,10 +1,48 @@
 import { ConvexError, v } from "convex/values";
-import { query } from "../../_generated/server.js";
+import { mutation, query } from "../../_generated/server.js";
 import { supportAgent } from "../../system/ai/agents/supportAgent.js";
 import { paginationOptsValidator, PaginationResult } from "convex/server";
 import { Doc } from "@workspace/backend/_generated/dataModel.js";
 import { MessageDoc } from "@convex-dev/agent";
 import { userExistsInOrganization } from "../users.js";
+
+export const updateStatus = mutation({
+  args: {
+    conversationId: v.id("widgetConversations"),
+    status: v.union(
+      v.literal("unresolved"),
+      v.literal("escalated"),
+      v.literal("resolved")
+    ),
+    externalOrganizationId: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const { user, organization, membership } = await userExistsInOrganization(
+      ctx,
+      args.externalOrganizationId
+    );
+    if (!user || !organization || !membership) {
+      throw new ConvexError({
+        code: "UNAUTHORIZED",
+        message: "User does not exist in organization",
+      });
+    }
+
+    const conversation = await ctx.db.get(args.conversationId);
+    if (!conversation || conversation.organizationId !== organization._id) {
+      throw new ConvexError({
+        code: "NOT_FOUND",
+        message: "Conversation not found",
+      });
+    }
+
+    await ctx.db.patch(args.conversationId, {
+      status: args.status,
+    });
+
+    return conversation;
+  },
+});
 
 export const getOne = query({
   args: {

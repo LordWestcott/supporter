@@ -208,6 +208,9 @@ importers:
       svix:
         specifier: ^1.82.0
         version: 1.82.0
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
     devDependencies:
       '@workspace/typescript-config':
         specifier: workspace:*
