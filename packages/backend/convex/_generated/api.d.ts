@@ -25,6 +25,8 @@ import type * as schemas_users from "../schemas/users.js";
 import type * as schemas_widgetContactSessions from "../schemas/widgetContactSessions.js";
 import type * as schemas_widgetConversations from "../schemas/widgetConversations.js";
 import type * as system_ai_agents_supportAgent from "../system/ai/agents/supportAgent.js";
+import type * as system_ai_tools_escalateConversation from "../system/ai/tools/escalateConversation.js";
+import type * as system_ai_tools_resolveConversation from "../system/ai/tools/resolveConversation.js";
 import type * as system_clerk_driven_organizationInvitations from "../system/clerk_driven/organizationInvitations.js";
 import type * as system_clerk_driven_organizationMemberships from "../system/clerk_driven/organizationMemberships.js";
 import type * as system_clerk_driven_organizations from "../system/clerk_driven/organizations.js";
@@ -58,6 +60,8 @@ declare const fullApi: ApiFromModules<{
   "schemas/widgetContactSessions": typeof schemas_widgetContactSessions;
   "schemas/widgetConversations": typeof schemas_widgetConversations;
   "system/ai/agents/supportAgent": typeof system_ai_agents_supportAgent;
+  "system/ai/tools/escalateConversation": typeof system_ai_tools_escalateConversation;
+  "system/ai/tools/resolveConversation": typeof system_ai_tools_resolveConversation;
   "system/clerk_driven/organizationInvitations": typeof system_clerk_driven_organizationInvitations;
   "system/clerk_driven/organizationMemberships": typeof system_clerk_driven_organizationMemberships;
   "system/clerk_driven/organizations": typeof system_clerk_driven_organizations;
