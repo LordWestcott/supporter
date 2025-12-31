@@ -7,6 +7,7 @@ import { organizationMemberships } from "./schemas/organizationMemberships.js";
 import { testTable } from "./schemas/testTable.js";
 import { widgetContactSessions } from "./schemas/widgetContactSessions.js";
 import { widgetConversations } from "./schemas/widgetConversations.js";
+import { files } from "./schemas/files.js";
 
 export default defineSchema({
   // Clerk driven tables
@@ -19,6 +20,7 @@ export default defineSchema({
   //Application driven tables
   widgetContactSessions,
   widgetConversations,
+  files,
 
   // Test tables
   testTable,
