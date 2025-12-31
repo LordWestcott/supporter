@@ -8,8 +8,8 @@ export const files = defineTable({
   uploadedByUserId: v.id("users"),
   filename: v.string(),
   mimeType: v.string(),
-  category: v.optional(v.string()), //TODO: normalize categories.
+  categoryId: v.optional(v.id("categories")),
 })
   .index("byStorageId", ["storageId"])
   .index("byEntryId", ["entryId"])
-  .index("byOrganizationIdAndCategory", ["organizationId", "category"]);
+  .index("byOrganizationIdAndCategory", ["organizationId", "categoryId"]);

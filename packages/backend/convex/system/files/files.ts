@@ -13,7 +13,7 @@ export const insertFileData = internalMutation({
     uploadedByUserId: v.id("users"),
     filename: v.string(),
     mimeType: v.string(),
-    category: v.optional(v.string()),
+    categoryId: v.optional(v.id("categories")),
   },
   handler: async (ctx, args) => {
     const {
@@ -23,7 +23,7 @@ export const insertFileData = internalMutation({
       uploadedByUserId,
       filename,
       mimeType,
-      category,
+      categoryId,
     } = args;
 
     const file = await ctx.db
@@ -44,7 +44,7 @@ export const insertFileData = internalMutation({
       uploadedByUserId,
       filename,
       mimeType,
-      category,
+      categoryId,
     });
 
     return {
@@ -55,7 +55,7 @@ export const insertFileData = internalMutation({
       uploadedByUserId,
       filename,
       mimeType,
-      category,
+      categoryId,
     };
   },
 });
@@ -87,7 +87,7 @@ export const getFileByStorageId = internalQuery({
 export const listFilesForOrganizationInternal = internalQuery({
   args: {
     organizationId: v.id("organizations"),
-    category: v.optional(v.string()),
+    categoryId: v.optional(v.id("categories")),
     paginationOpts: paginationOptsValidator,
   },
   handler: async (ctx, args) => {
@@ -96,7 +96,7 @@ export const listFilesForOrganizationInternal = internalQuery({
       .withIndex("byOrganizationIdAndCategory", (q) =>
         q
           .eq("organizationId", args.organizationId)
-          .eq("category", args.category ?? undefined)
+          .eq("categoryId", args.categoryId ?? undefined)
       );
 
     const results = await query.order("desc").paginate(args.paginationOpts);
@@ -121,5 +121,24 @@ export const deleteFileData = internalMutation({
       });
     }
     await ctx.db.delete(file._id);
+  },
+});
+
+export const listFilesByCategory = internalQuery({
+  args: {
+    organizationId: v.id("organizations"),
+    categoryId: v.id("categories"),
+  },
+  handler: async (ctx, args) => {
+    const files = await ctx.db
+      .query("files")
+      .withIndex("byOrganizationIdAndCategory", (q) =>
+        q
+          .eq("organizationId", args.organizationId)
+          .eq("categoryId", args.categoryId)
+      )
+      .collect();
+
+    return files;
   },
 });

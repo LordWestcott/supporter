@@ -16,10 +16,10 @@ export const storeFile = action({
     filename: v.string(),
     mimeType: v.string(),
     externalOrganizationId: v.string(),
-    category: v.optional(v.string()),
+    categoryId: v.optional(v.id("categories")),
   },
   handler: async (ctx, args) => {
-    const { bytes, filename, mimeType, externalOrganizationId, category } =
+    const { bytes, filename, mimeType, externalOrganizationId, categoryId } =
       args;
     const { user, organization, membership } = await userExistsInOrganization(
       ctx,
@@ -40,7 +40,7 @@ export const storeFile = action({
       uploadedByUserId: user._id,
       filename,
       mimeType,
-      category,
+      categoryId,
     });
   },
 });
@@ -99,7 +99,7 @@ async function convertFileToPublicFile(
     storageId: Id<"_storage">;
     filename: string;
     mimeType: string;
-    category?: string;
+    categoryId?: Id<"categories">;
   }
 ): Promise<PublicFile> {
   let fileSize = "unknown";
@@ -118,6 +118,19 @@ async function convertFileToPublicFile(
 
   const url = await ctx.storage.getUrl(file.storageId);
 
+  // Get category name if categoryId exists
+  let categoryName: string | undefined = undefined;
+  if (file.categoryId) {
+    try {
+      const category = await ctx.db.get(file.categoryId);
+      if (category) {
+        categoryName = category.name;
+      }
+    } catch (error) {
+      console.error("Failed to get category: ", error);
+    }
+  }
+
   return {
     id: file._id,
     name: fileName,
@@ -125,14 +138,14 @@ async function convertFileToPublicFile(
     size: fileSize,
     status: "ready",
     url,
-    category: file.category || undefined,
+    category: categoryName,
   };
 }
 
 export const listFilesForOrganization = query({
   args: {
     externalOrganizationId: v.string(),
-    category: v.optional(v.string()),
+    categoryId: v.optional(v.id("categories")),
     paginationOpts: paginationOptsValidator,
   },
   handler: async (
@@ -159,7 +172,7 @@ export const listFilesForOrganization = query({
       .withIndex("byOrganizationIdAndCategory", (q) =>
         q
           .eq("organizationId", organization._id)
-          .eq("category", args.category ?? undefined)
+          .eq("categoryId", args.categoryId ?? undefined)
       );
 
     const results = await query.order("desc").paginate(args.paginationOpts);

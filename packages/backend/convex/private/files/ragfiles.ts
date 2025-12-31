@@ -33,7 +33,7 @@ export const addRAGFile = action({
     filename: v.string(),
     mimeType: v.string(),
     externalOrganizationId: v.string(),
-    category: v.optional(v.string()),
+    categoryId: v.optional(v.id("categories")),
   },
   handler: async (ctx, args) => {
     const { user, organization, membership } = await userExistsInOrganization(
@@ -47,7 +47,21 @@ export const addRAGFile = action({
       });
     }
 
-    const { bytes, filename, category } = args;
+    const { bytes, filename, categoryId } = args;
+
+    // Get category name if categoryId is provided (for RAG metadata)
+    let categoryName: string | null = null;
+    if (categoryId) {
+      const category = await ctx.runQuery(
+        internal.system.files.categories.getCategoryById,
+        {
+          categoryId,
+        }
+      );
+      if (category && category.organizationId === organization._id) {
+        categoryName = category.name;
+      }
+    }
 
     const mimeType = args.mimeType || guessMimeType(filename, bytes);
     const blob = new Blob([bytes], { type: mimeType });
@@ -71,7 +85,7 @@ export const addRAGFile = action({
         uploadedByUserId: user._id,
         uploadedByOrganizationId: organization._id, //Important for deletion.
         filename,
-        category: category ?? null,
+        category: categoryName ?? null,
       } as EntryMetadata,
       contentHash: await contentHashFromArrayBuffer(bytes), //To ensure we don't add the same file with unchanged content again.
     });
@@ -88,7 +102,7 @@ export const addRAGFile = action({
       uploadedByUserId: user._id,
       filename,
       mimeType,
-      category,
+      categoryId,
     });
 
     return {
@@ -154,11 +168,22 @@ export const deleteRAGFile = action({
       });
     }
 
-    await ctx.runMutation(internal.system.files.files.deleteFileData, {
-      storageId: file.storageId,
-    });
+    // Delete from storage first
+    try {
+      await ctx.storage.delete(file.storageId);
+    } catch (error) {
+      console.error(`Failed to delete storage for file ${file._id}:`, error);
+      // Continue with deletion even if storage deletion fails
+    }
+
+    // Delete from RAG
     await rag.deleteAsync(ctx, {
       entryId: args.entryId as EntryId,
+    });
+
+    // Finally, delete the file record from Convex database
+    await ctx.runMutation(internal.system.files.files.deleteFileData, {
+      storageId: file.storageId,
     });
   },
 });
@@ -166,10 +191,17 @@ export const deleteRAGFile = action({
 export const listRagFilesForOrganization = query({
   args: {
     externalOrganizationId: v.string(),
-    category: v.optional(v.string()),
+    categoryId: v.optional(v.id("categories")),
     paginationOpts: paginationOptsValidator,
   },
-  handler: async (ctx, args) => {
+  handler: async (
+    ctx,
+    args
+  ): Promise<{
+    page: PublicRagFile[];
+    isDone: boolean;
+    continueCursor: string;
+  }> => {
     const { user, organization, membership } = await userExistsInOrganization(
       ctx,
       args.externalOrganizationId
@@ -179,6 +211,24 @@ export const listRagFilesForOrganization = query({
         code: "UNAUTHORIZED",
         message: "User does not exist in organization",
       });
+    }
+
+    // Get category name if filtering by categoryId
+    let categoryName: string | undefined = undefined;
+    if (args.categoryId) {
+      const category: {
+        _id: Id<"categories">;
+        organizationId: Id<"organizations">;
+        name: string;
+      } | null = await ctx.runQuery(
+        internal.system.files.categories.getCategoryById,
+        {
+          categoryId: args.categoryId,
+        }
+      );
+      if (category && category.organizationId === organization._id) {
+        categoryName = category.name;
+      }
     }
 
     const namespace = await rag.getNamespace(ctx, {
@@ -193,12 +243,12 @@ export const listRagFilesForOrganization = query({
       paginationOpts: args.paginationOpts,
     });
 
-    const files = await Promise.all(
+    const files: PublicRagFile[] = await Promise.all(
       results.page.map((entry) => convertRAGEntryToPublicFile(ctx, entry))
     );
 
-    const filteredFiles = args.category
-      ? files.filter((file) => file.category === args.category)
+    const filteredFiles: PublicRagFile[] = categoryName
+      ? files.filter((file) => file.category === categoryName)
       : files;
 
     return {
@@ -249,7 +299,13 @@ async function convertRAGEntryToPublicFile(
   }
 
   const fileName = entry.key || "Unknown";
-  const extension = fileName.split(".").pop()?.toLowerCase() || "txt";
+  // Extract file extension, defaulting to "txt" if no extension found
+
+  const lastDotIndex = fileName.lastIndexOf(".");
+  const extension =
+    lastDotIndex > 0 && lastDotIndex < fileName.length - 1
+      ? fileName.substring(lastDotIndex + 1).toLowerCase()
+      : "txt";
   let status: "ready" | "processing" | "error" = "error";
   if (entry.status === "ready") {
     status = "ready";

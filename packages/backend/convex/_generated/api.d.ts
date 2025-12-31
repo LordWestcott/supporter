@@ -11,6 +11,7 @@
 import type * as http from "../http.js";
 import type * as lib_extractTextContent from "../lib/extractTextContent.js";
 import type * as lib_fileUtils from "../lib/fileUtils.js";
+import type * as private_files_categories from "../private/files/categories.js";
 import type * as private_files_files from "../private/files/files.js";
 import type * as private_files_ragfiles from "../private/files/ragfiles.js";
 import type * as private_users from "../private/users.js";
@@ -20,6 +21,7 @@ import type * as public_organizations from "../public/organizations.js";
 import type * as public_widget_messages from "../public/widget/messages.js";
 import type * as public_widget_widgetContactSessions from "../public/widget/widgetContactSessions.js";
 import type * as public_widget_widgetConversations from "../public/widget/widgetConversations.js";
+import type * as schemas_categories from "../schemas/categories.js";
 import type * as schemas_files from "../schemas/files.js";
 import type * as schemas_organizationInvitations from "../schemas/organizationInvitations.js";
 import type * as schemas_organizationMemberships from "../schemas/organizationMemberships.js";
@@ -38,6 +40,7 @@ import type * as system_clerk_driven_organizationMemberships from "../system/cle
 import type * as system_clerk_driven_organizations from "../system/clerk_driven/organizations.js";
 import type * as system_clerk_driven_paymentAttempts from "../system/clerk_driven/paymentAttempts.js";
 import type * as system_clerk_driven_users from "../system/clerk_driven/users.js";
+import type * as system_files_categories from "../system/files/categories.js";
 import type * as system_files_files from "../system/files/files.js";
 import type * as system_widget_widgetContactSessions from "../system/widget/widgetContactSessions.js";
 import type * as system_widget_widgetConversations from "../system/widget/widgetConversations.js";
@@ -53,6 +56,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   "lib/extractTextContent": typeof lib_extractTextContent;
   "lib/fileUtils": typeof lib_fileUtils;
+  "private/files/categories": typeof private_files_categories;
   "private/files/files": typeof private_files_files;
   "private/files/ragfiles": typeof private_files_ragfiles;
   "private/users": typeof private_users;
@@ -62,6 +66,7 @@ declare const fullApi: ApiFromModules<{
   "public/widget/messages": typeof public_widget_messages;
   "public/widget/widgetContactSessions": typeof public_widget_widgetContactSessions;
   "public/widget/widgetConversations": typeof public_widget_widgetConversations;
+  "schemas/categories": typeof schemas_categories;
   "schemas/files": typeof schemas_files;
   "schemas/organizationInvitations": typeof schemas_organizationInvitations;
   "schemas/organizationMemberships": typeof schemas_organizationMemberships;
@@ -80,6 +85,7 @@ declare const fullApi: ApiFromModules<{
   "system/clerk_driven/organizations": typeof system_clerk_driven_organizations;
   "system/clerk_driven/paymentAttempts": typeof system_clerk_driven_paymentAttempts;
   "system/clerk_driven/users": typeof system_clerk_driven_users;
+  "system/files/categories": typeof system_files_categories;
   "system/files/files": typeof system_files_files;
   "system/widget/widgetContactSessions": typeof system_widget_widgetContactSessions;
   "system/widget/widgetConversations": typeof system_widget_widgetConversations;
