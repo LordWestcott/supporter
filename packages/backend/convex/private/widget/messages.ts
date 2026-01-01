@@ -11,6 +11,7 @@ import { userExistsInOrganization } from "../users.js";
 import { saveMessage } from "@convex-dev/agent";
 import { generateText } from "ai";
 import { openai } from "@ai-sdk/openai";
+import { OPERATOR_MESSAGE_ENHANCEMENT_PROMPT } from "@workspace/backend/system/ai/constants.js";
 
 export const enhanceResponse = action({
   args: {
@@ -39,8 +40,7 @@ export const enhanceResponse = action({
       messages: [
         {
           role: "system",
-          content:
-            "Enhance the operator's message to be more professional, helpful, clear and friendly, while maintaining their intent and key information.",
+          content: OPERATOR_MESSAGE_ENHANCEMENT_PROMPT,
         },
 
         {
