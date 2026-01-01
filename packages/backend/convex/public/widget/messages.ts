@@ -4,6 +4,7 @@ import { action, query } from "@workspace/backend/_generated/server.js";
 import { supportAgent } from "@workspace/backend/system/ai/agents/supportAgent.js";
 import { escalateConversation } from "@workspace/backend/system/ai/tools/escalateConversation.js";
 import { resolveConversation } from "@workspace/backend/system/ai/tools/resolveConversation.js";
+import { search } from "@workspace/backend/system/ai/tools/search.js";
 import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
 
@@ -70,6 +71,7 @@ export const create = action({
           tools: {
             resolveConversation,
             escalateConversation,
+            search,
           },
         }
       );

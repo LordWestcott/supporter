@@ -1,5 +1,10 @@
 import { ConvexError, v } from "convex/values";
-import { internalMutation, internalQuery } from "../../_generated/server.js";
+import {
+  internalAction,
+  internalMutation,
+  internalQuery,
+} from "../../_generated/server.js";
+import { supportAgent } from "../ai/agents/supportAgent.js";
 
 export const escalate = internalMutation({
   args: {
@@ -63,5 +68,21 @@ export const getByThreadId = internalQuery({
     }
 
     return conversation;
+  },
+});
+
+export const saveSearchMessage = internalAction({
+  args: {
+    threadId: v.string(),
+    content: v.string(),
+  },
+  handler: async (ctx, args) => {
+    await supportAgent.saveMessage(ctx, {
+      threadId: args.threadId,
+      message: {
+        role: "assistant",
+        content: args.content,
+      },
+    });
   },
 });
