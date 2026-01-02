@@ -1,6 +1,6 @@
 import { atom } from "jotai";
 import { WidgetScreen } from "@/modules/widget/types";
-import { Id } from "@workspace/backend/_generated/dataModel";
+import { Id, Doc } from "@workspace/backend/_generated/dataModel";
 import { atomWithStorage } from "jotai/utils";
 import { CONTACT_SESSION_KEY } from "../constants";
 
@@ -21,3 +21,5 @@ export const contactSessionIdAtomFamily = (
 export const errorMessageAtom = atom<string | null>(null);
 export const loadingMessageAtom = atom<string | null>(null);
 export const conversationIdAtom = atom<Id<"widgetConversations"> | null>(null);
+
+export const widgetSettingsAtom = atom<Doc<"widgetSettings"> | null>(null);

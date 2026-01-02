@@ -23,6 +23,7 @@ import type * as public_organizations from "../public/organizations.js";
 import type * as public_widget_messages from "../public/widget/messages.js";
 import type * as public_widget_widgetContactSessions from "../public/widget/widgetContactSessions.js";
 import type * as public_widget_widgetConversations from "../public/widget/widgetConversations.js";
+import type * as public_widget_widgetSettings from "../public/widget/widgetSettings.js";
 import type * as schemas_categories from "../schemas/categories.js";
 import type * as schemas_files from "../schemas/files.js";
 import type * as schemas_organizationInvitations from "../schemas/organizationInvitations.js";
@@ -73,6 +74,7 @@ declare const fullApi: ApiFromModules<{
   "public/widget/messages": typeof public_widget_messages;
   "public/widget/widgetContactSessions": typeof public_widget_widgetContactSessions;
   "public/widget/widgetConversations": typeof public_widget_widgetConversations;
+  "public/widget/widgetSettings": typeof public_widget_widgetSettings;
   "schemas/categories": typeof schemas_categories;
   "schemas/files": typeof schemas_files;
   "schemas/organizationInvitations": typeof schemas_organizationInvitations;

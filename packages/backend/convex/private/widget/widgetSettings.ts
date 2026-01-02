@@ -59,12 +59,28 @@ export const upsert = mutation({
 
     if (existingWidgetSettings) {
       await ctx.db.patch(existingWidgetSettings._id, args.updateData);
+      const updated = await ctx.db.get(existingWidgetSettings._id);
+      if (!updated) {
+        throw new ConvexError({
+          code: "NOT_FOUND",
+          message: "Widget settings not found after update",
+        });
+      }
+      return updated;
     } else {
-      await ctx.db.insert("widgetSettings", {
+      const insertedId = await ctx.db.insert("widgetSettings", {
         organizationId: organization._id,
         greetMessage: args.updateData.greetMessage ?? "",
         defaultSuggestions: args.updateData.defaultSuggestions ?? [],
       });
+      const inserted = await ctx.db.get(insertedId);
+      if (!inserted) {
+        throw new ConvexError({
+          code: "NOT_FOUND",
+          message: "Widget settings not found after insert",
+        });
+      }
+      return inserted;
     }
   },
 });

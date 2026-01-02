@@ -38,7 +38,7 @@ export const CustomizationView = () => {
           </p>
         </div>
         <div className="mt-8">
-          <CustomizationForm initialData={widgetSettings} />
+          <CustomizationForm initialData={widgetSettings || undefined} />
         </div>
       </div>
     </div>

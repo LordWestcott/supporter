@@ -111,7 +111,8 @@ export const CustomizationForm = ({ initialData }: CustomizationFormProps) => {
               : undefined,
         },
       });
-      toast.success("Settings saved successfully");
+      //TODO: implement toast.
+      //toast.success("Settings saved successfully");
     } catch (error) {
       console.error(error);
       //TODO: implement toast.
