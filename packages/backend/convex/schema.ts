@@ -9,6 +9,7 @@ import { widgetContactSessions } from "./schemas/widgetContactSessions.js";
 import { widgetConversations } from "./schemas/widgetConversations.js";
 import { files } from "./schemas/files.js";
 import { categories } from "./schemas/categories.js";
+import { widgetSettings } from "./schemas/widgetSettings.js";
 
 export default defineSchema({
   // Clerk driven tables
@@ -23,6 +24,7 @@ export default defineSchema({
   widgetConversations,
   files,
   categories,
+  widgetSettings,
 
   // Test tables
   testTable,

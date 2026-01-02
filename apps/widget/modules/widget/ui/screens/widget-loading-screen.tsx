@@ -7,12 +7,13 @@ import {
   loadingMessageAtom,
   organizationIdAtom,
   screenAtom,
+  widgetSettingsAtom,
 } from "@/modules/widget/atoms/widget-atoms";
 import { WidgetHeader } from "../components/widget-header";
 import { Loader2Icon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@workspace/backend/_generated/api";
-import { useAction, useMutation } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
 import { Id } from "@workspace/backend/_generated/dataModel";
 
 type InitStep =
@@ -34,6 +35,7 @@ export const WidgetLoadingScreen = ({
   const loadingMessage = useAtomValue(loadingMessageAtom);
   const setLoadingMessage = useSetAtom(loadingMessageAtom);
   const setOrganizationId = useSetAtom(organizationIdAtom);
+  const setWidgetSettings = useSetAtom(widgetSettingsAtom);
 
   const contactSessionIdAtom = useMemo(
     () =>
@@ -97,7 +99,7 @@ export const WidgetLoadingScreen = ({
 
     if (!widgetContactSessionId) {
       setSessionValid(false);
-      setStep("done");
+      setStep("settings");
       return;
     }
 
@@ -109,11 +111,11 @@ export const WidgetLoadingScreen = ({
     })
       .then((result) => {
         setSessionValid(result.valid);
-        setStep("done");
+        setStep("settings");
       })
       .catch(() => {
         setSessionValid(false);
-        setStep("done");
+        setStep("settings");
       });
   }, [
     step,
@@ -124,7 +126,27 @@ export const WidgetLoadingScreen = ({
     setStep,
   ]);
 
-  //3. Handle done step.
+  //Step 4. Load Widget Settings
+  const widgetSettings = useQuery(
+    api.public.widget.widgetSettings.getByOrganizationId,
+    organizationId && organizationId !== ""
+      ? { organizationId: organizationId as Id<"organizations"> }
+      : "skip"
+  );
+  useEffect(() => {
+    if (step !== "settings") {
+      return;
+    }
+
+    setLoadingMessage("Loading Widget Settings...");
+
+    if (widgetSettings !== undefined && organizationId) {
+      setWidgetSettings(widgetSettings);
+      setStep("done");
+    }
+  }, [step, widgetSettings, setWidgetSettings, setLoadingMessage]);
+
+  //4. Handle done step.
   useEffect(() => {
     if (step !== "done") return;
 
