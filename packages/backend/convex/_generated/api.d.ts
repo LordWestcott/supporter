@@ -17,6 +17,7 @@ import type * as private_files_files from "../private/files/files.js";
 import type * as private_files_ragfiles from "../private/files/ragfiles.js";
 import type * as private_users from "../private/users.js";
 import type * as private_widget_messages from "../private/widget/messages.js";
+import type * as private_widget_widgetContactSessions from "../private/widget/widgetContactSessions.js";
 import type * as private_widget_widgetConversations from "../private/widget/widgetConversations.js";
 import type * as private_widget_widgetSettings from "../private/widget/widgetSettings.js";
 import type * as public_organizations from "../public/organizations.js";
@@ -68,6 +69,7 @@ declare const fullApi: ApiFromModules<{
   "private/files/ragfiles": typeof private_files_ragfiles;
   "private/users": typeof private_users;
   "private/widget/messages": typeof private_widget_messages;
+  "private/widget/widgetContactSessions": typeof private_widget_widgetContactSessions;
   "private/widget/widgetConversations": typeof private_widget_widgetConversations;
   "private/widget/widgetSettings": typeof private_widget_widgetSettings;
   "public/organizations": typeof public_organizations;
