@@ -7,10 +7,17 @@ import { Id } from "@workspace/backend/_generated/dataModel";
 import { Button } from "@workspace/ui/components/button";
 import { DicebearAvatar } from "@workspace/ui/components/dicebear-avatar";
 import { useQuery } from "convex/react";
-import { GlobeIcon, InfoIcon, MailIcon, MonitorIcon } from "lucide-react";
+import {
+  CopyIcon,
+  ExternalLinkIcon,
+  GlobeIcon,
+  InfoIcon,
+  MailIcon,
+  MonitorIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -31,6 +38,47 @@ type InfoSection = {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   items: InfoItem[];
+};
+
+const UrlWithActions = ({ url }: { url: string }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      console.error("Failed to copy URL:", error);
+    }
+  };
+
+  return (
+    <div className="flex items-center gap-2 min-w-0">
+      <span className="text-sm truncate flex-1 min-w-0">{url}</span>
+      <div className="flex items-center gap-1 shrink-0">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="h-6 w-6"
+          onClick={handleCopy}
+          title={copied ? "Copied!" : "Copy URL"}
+        >
+          <CopyIcon className={cn("h-3.5 w-3.5", copied && "text-green-500")} />
+        </Button>
+        <Link
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-500 hover:text-blue-600"
+          title="Open in new tab"
+        >
+          <ExternalLinkIcon className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+    </div>
+  );
 };
 
 export const ContactPanel = () => {
@@ -93,14 +141,14 @@ export const ContactPanel = () => {
           {
             label: "Current URL",
             value: contactSession.metadata.currentUrl && (
-              <Link
-                href={contactSession.metadata.currentUrl}
-                target="_blank"
-                className="text-blue-500 hover:underline text-sm"
-              >
-                {contactSession.metadata.currentUrl}
-              </Link>
+              <div className="pl-2 flex items-center">
+                <UrlWithActions url={contactSession.metadata.currentUrl} />
+              </div>
             ),
+          },
+          {
+            label: "Session Started",
+            value: new Date(contactSession._creationTime).toLocaleString(),
           },
         ],
       },
@@ -254,13 +302,18 @@ export const ContactPanel = () => {
                       {section.items.map((item) => {
                         return (
                           <div
-                            className="flex justify-between"
+                            className="flex justify-between items-center"
                             key={`${section.id}-${item.label}`}
                           >
                             <span className="text-muted-foreground">
                               {item.label}:
                             </span>
-                            <span className={cn(item.className, "")}>
+                            <span
+                              className={cn(
+                                item.className,
+                                "min-w-0 flex-1 text-right"
+                              )}
+                            >
                               {item.value}
                             </span>
                           </div>
