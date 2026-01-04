@@ -1,6 +1,7 @@
 import { query } from "@workspace/backend/_generated/server.js";
 import { ConvexError, v } from "convex/values";
 import { userExistsInOrganization } from "../users.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const getOneByConversationId = query({
   args: {
@@ -14,7 +15,7 @@ export const getOneByConversationId = query({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -22,7 +23,7 @@ export const getOneByConversationId = query({
     const conversation = await ctx.db.get(args.conversationId);
     if (!conversation || conversation.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Contact session not found",
       });
     }
@@ -32,7 +33,7 @@ export const getOneByConversationId = query({
     );
     if (!contactSession || contactSession.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Contact session not found",
       });
     }

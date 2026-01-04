@@ -1,12 +1,7 @@
-import {
-  internalMutation,
-  internalQuery,
-  query,
-} from "../../_generated/server.js";
+import { internalMutation, internalQuery } from "../../_generated/server.js";
 import { UserJSON } from "@clerk/backend";
 import { v, Validator } from "convex/values";
 import { internal } from "../../_generated/api.js";
-import type { Doc } from "../../_generated/dataModel.js";
 
 export const getByExternalId = internalQuery({
   args: { externalId: v.string() },

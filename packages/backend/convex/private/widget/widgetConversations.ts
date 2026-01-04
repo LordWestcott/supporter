@@ -5,6 +5,7 @@ import { paginationOptsValidator, PaginationResult } from "convex/server";
 import { Doc } from "@workspace/backend/_generated/dataModel.js";
 import { MessageDoc } from "@convex-dev/agent";
 import { userExistsInOrganization } from "../users.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const updateStatus = mutation({
   args: {
@@ -23,7 +24,7 @@ export const updateStatus = mutation({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -31,7 +32,7 @@ export const updateStatus = mutation({
     const conversation = await ctx.db.get(args.conversationId);
     if (!conversation || conversation.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
@@ -56,7 +57,7 @@ export const getOne = query({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -64,7 +65,7 @@ export const getOne = query({
     const conversation = await ctx.db.get(args.widgetConversationId);
     if (!conversation || conversation.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
@@ -74,7 +75,7 @@ export const getOne = query({
     );
     if (!contactSession || contactSession.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Contact session not found",
       });
     }
@@ -105,7 +106,7 @@ export const getMany = query({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }

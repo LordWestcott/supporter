@@ -7,6 +7,7 @@ import { resolveConversation } from "@workspace/backend/system/ai/tools/resolveC
 import { search } from "@workspace/backend/system/ai/tools/search.js";
 import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const create = action({
   args: {
@@ -21,14 +22,14 @@ export const create = action({
     );
     if (!contactSession) {
       throw new ConvexError({
-        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Invalid contact session",
       });
     }
 
     if (contactSession.expiresAt < Date.now()) {
       throw new ConvexError({
-        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Contact session expired",
       });
     }
@@ -39,28 +40,41 @@ export const create = action({
     );
     if (!conversation) {
       throw new ConvexError({
-        code: "NOT_FOUND", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
 
     if (conversation.widgetContactSessionId !== args.widgetContactSessionId) {
       throw new ConvexError({
-        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Conversation does not belong to this contact session",
       });
     }
 
     if (conversation.status === "resolved") {
       throw new ConvexError({
-        code: "BAD_REQUEST", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.BAD_REQUEST,
         message: "Conversation resolved",
       });
     }
 
-    //TODO: Implement subscription check.
+    await ctx.runMutation(
+      internal.system.widget.widgetContactSessions.refreshSession,
+      {
+        widgetContactSessionId: args.widgetContactSessionId,
+      }
+    );
 
-    const shouldTriggerAgent = conversation.status === "unresolved";
+    const subscription = await ctx.runQuery(
+      internal.system.clerk_driven.subscriptions.getByOrganizationId,
+      {
+        organizationId: conversation.organizationId,
+      }
+    );
+
+    const shouldTriggerAgent =
+      conversation.status === "unresolved" && subscription?.status === "active";
 
     if (shouldTriggerAgent) {
       await supportAgent.generateText(
@@ -100,14 +114,14 @@ export const getMany = query({
     );
     if (!contactSession) {
       throw new ConvexError({
-        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Invalid contact session",
       });
     }
 
     if (contactSession.expiresAt < Date.now()) {
       throw new ConvexError({
-        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Contact session expired",
       });
     }
@@ -121,7 +135,7 @@ export const getMany = query({
       conversation.widgetContactSessionId !== args.widgetContactSessionId
     ) {
       throw new ConvexError({
-        code: "UNAUTHORIZED", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Conversation does not belong to this session",
       });
     }

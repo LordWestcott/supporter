@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as constants from "../constants.js";
 import type * as http from "../http.js";
 import type * as lib_extractTextContent from "../lib/extractTextContent.js";
 import type * as lib_fileUtils from "../lib/fileUtils.js";
@@ -31,6 +32,7 @@ import type * as schemas_organizationInvitations from "../schemas/organizationIn
 import type * as schemas_organizationMemberships from "../schemas/organizationMemberships.js";
 import type * as schemas_organizations from "../schemas/organizations.js";
 import type * as schemas_paymentAttempts from "../schemas/paymentAttempts.js";
+import type * as schemas_subscriptions from "../schemas/subscriptions.js";
 import type * as schemas_testTable from "../schemas/testTable.js";
 import type * as schemas_users from "../schemas/users.js";
 import type * as schemas_widgetContactSessions from "../schemas/widgetContactSessions.js";
@@ -46,6 +48,7 @@ import type * as system_clerk_driven_organizationInvitations from "../system/cle
 import type * as system_clerk_driven_organizationMemberships from "../system/clerk_driven/organizationMemberships.js";
 import type * as system_clerk_driven_organizations from "../system/clerk_driven/organizations.js";
 import type * as system_clerk_driven_paymentAttempts from "../system/clerk_driven/paymentAttempts.js";
+import type * as system_clerk_driven_subscriptions from "../system/clerk_driven/subscriptions.js";
 import type * as system_clerk_driven_users from "../system/clerk_driven/users.js";
 import type * as system_files_categories from "../system/files/categories.js";
 import type * as system_files_files from "../system/files/files.js";
@@ -60,6 +63,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  constants: typeof constants;
   http: typeof http;
   "lib/extractTextContent": typeof lib_extractTextContent;
   "lib/fileUtils": typeof lib_fileUtils;
@@ -83,6 +87,7 @@ declare const fullApi: ApiFromModules<{
   "schemas/organizationMemberships": typeof schemas_organizationMemberships;
   "schemas/organizations": typeof schemas_organizations;
   "schemas/paymentAttempts": typeof schemas_paymentAttempts;
+  "schemas/subscriptions": typeof schemas_subscriptions;
   "schemas/testTable": typeof schemas_testTable;
   "schemas/users": typeof schemas_users;
   "schemas/widgetContactSessions": typeof schemas_widgetContactSessions;
@@ -98,6 +103,7 @@ declare const fullApi: ApiFromModules<{
   "system/clerk_driven/organizationMemberships": typeof system_clerk_driven_organizationMemberships;
   "system/clerk_driven/organizations": typeof system_clerk_driven_organizations;
   "system/clerk_driven/paymentAttempts": typeof system_clerk_driven_paymentAttempts;
+  "system/clerk_driven/subscriptions": typeof system_clerk_driven_subscriptions;
   "system/clerk_driven/users": typeof system_clerk_driven_users;
   "system/files/categories": typeof system_files_categories;
   "system/files/files": typeof system_files_files;

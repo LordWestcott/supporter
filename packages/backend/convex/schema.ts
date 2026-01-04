@@ -10,6 +10,7 @@ import { widgetConversations } from "./schemas/widgetConversations.js";
 import { files } from "./schemas/files.js";
 import { categories } from "./schemas/categories.js";
 import { widgetSettings } from "./schemas/widgetSettings.js";
+import { subscriptions } from "./schemas/subscriptions.js";
 
 export default defineSchema({
   // Clerk driven tables
@@ -18,6 +19,7 @@ export default defineSchema({
   organizations,
   organizationInvitations,
   organizationMemberships,
+  subscriptions,
 
   //Application driven tables
   widgetContactSessions,

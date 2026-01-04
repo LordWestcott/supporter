@@ -9,6 +9,7 @@ import { internal } from "@workspace/backend/_generated/api.js";
 import { paginationOptsValidator } from "convex/server";
 import { formatFileSize } from "@workspace/backend/lib/fileUtils.js";
 import { Id } from "@workspace/backend/_generated/dataModel.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const storeFile = action({
   args: {
@@ -27,10 +28,24 @@ export const storeFile = action({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
+
+    const subscription = await ctx.runQuery(
+      internal.system.clerk_driven.subscriptions.getByOrganizationId,
+      {
+        organizationId: organization._id,
+      }
+    );
+    if (!subscription || subscription?.status !== "active") {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
+        message: "Organization does not have an active subscription",
+      });
+    }
+
     const blob = new Blob([bytes], { type: mimeType });
     const storageId = await ctx.storage.store(blob);
     await ctx.runMutation(internal.system.files.files.insertFileData, {
@@ -57,7 +72,7 @@ export const deleteFile = action({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -70,7 +85,7 @@ export const deleteFile = action({
     );
     if (!file || file.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "File not found",
       });
     }
@@ -162,7 +177,7 @@ export const listFilesForOrganization = query({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }

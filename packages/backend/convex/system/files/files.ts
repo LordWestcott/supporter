@@ -4,6 +4,7 @@ import {
 } from "@workspace/backend/_generated/server.js";
 import { ConvexError, v } from "convex/values";
 import { paginationOptsValidator } from "convex/server";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const insertFileData = internalMutation({
   args: {
@@ -32,7 +33,7 @@ export const insertFileData = internalMutation({
       .unique();
     if (file) {
       throw new ConvexError({
-        code: "CONFLICT",
+        code: CONVEX_ERROR_CODES.CONFLICT,
         message: "File already exists",
       });
     }
@@ -116,7 +117,7 @@ export const deleteFileData = internalMutation({
       .unique();
     if (!file) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "File not found",
       });
     }

@@ -5,6 +5,7 @@ import {
   internalQuery,
 } from "../../_generated/server.js";
 import { supportAgent } from "../ai/agents/supportAgent.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const escalate = internalMutation({
   args: {
@@ -18,7 +19,7 @@ export const escalate = internalMutation({
 
     if (!conversation) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
@@ -41,7 +42,7 @@ export const resolve = internalMutation({
 
     if (!conversation) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
@@ -62,7 +63,7 @@ export const getByThreadId = internalQuery({
 
     if (!conversation) {
       throw new ConvexError({
-        code: "NOT_FOUND", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
