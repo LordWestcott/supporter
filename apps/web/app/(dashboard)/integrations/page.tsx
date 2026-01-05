@@ -1,4 +1,4 @@
-import { IntegrationsView } from "@/modules/integrations/ui/views/integrations";
+import { IntegrationsView } from "@/modules/integration/ui/views/integrations";
 
 /**
  * Page component that renders the Integrations page.

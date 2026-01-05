@@ -11,7 +11,7 @@ export const INTEGRATIONS = [
         description: "Copy the code above.",
         type: "snippet" as const,
         snippet:
-          "<script data-organization-id='{{ORGANIZATION_ID}}' src='https://widget.chat.workspace.com/widget.js'></script>",
+          "<script data-supporter-organization-id='{{ORGANIZATION_ID}}' src='https://widget.chat.workspace.com/widget.js'></script>",
       },
       {
         title: "2. Add the following code to your HTML file.",
