@@ -1,8 +1,10 @@
+import { IntegrationsView } from "@/modules/integrations/ui/views/integrations";
+
 /**
  * Page component that renders the Integrations page.
  *
- * @returns A React element: a `<div>` containing the text "Integrations".
+ * @returns A React element: the IntegrationsView component.
  */
 export default function Page() {
-  return <div>Integrations</div>;
+  return <IntegrationsView />;
 }
