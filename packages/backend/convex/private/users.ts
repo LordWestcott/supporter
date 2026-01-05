@@ -7,6 +7,7 @@ import {
 } from "../_generated/server.js";
 import { Doc } from "../_generated/dataModel.js";
 import { ConvexError } from "convex/values";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const getCurrent = internalQuery({
   args: {},
@@ -37,7 +38,7 @@ export const userExistsInOrganization = async (
   const user = await ctx.runQuery(internal.private.users.getCurrent);
   if (!user) {
     throw new ConvexError({
-      code: "UNAUTHORIZED",
+      code: CONVEX_ERROR_CODES.UNAUTHORIZED,
       message: "Invalid session",
     });
   }
@@ -49,7 +50,7 @@ export const userExistsInOrganization = async (
   );
   if (!organization) {
     throw new ConvexError({
-      code: "UNAUTHORIZED",
+      code: CONVEX_ERROR_CODES.UNAUTHORIZED,
       message: "Invalid session",
     });
   }
@@ -65,7 +66,7 @@ export const userExistsInOrganization = async (
   );
   if (!membership) {
     throw new ConvexError({
-      code: "UNAUTHORIZED",
+      code: CONVEX_ERROR_CODES.UNAUTHORIZED,
       message: "Invalid session",
     });
   }

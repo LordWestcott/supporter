@@ -17,6 +17,7 @@ import rag from "@workspace/backend/system/ai/rag/rag.js";
 import { internal } from "@workspace/backend/_generated/api.js";
 import { paginationOptsValidator } from "convex/server";
 import { Id } from "@workspace/backend/_generated/dataModel.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 import { formatFileSize } from "@workspace/backend/lib/fileUtils.js";
 
 function guessMimeType(filename: string, bytes: ArrayBuffer): string {
@@ -42,8 +43,21 @@ export const addRAGFile = action({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
+      });
+    }
+
+    const subscription = await ctx.runQuery(
+      internal.system.clerk_driven.subscriptions.getByOrganizationId,
+      {
+        organizationId: organization._id,
+      }
+    );
+    if (!subscription || subscription?.status !== "active") {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
+        message: "Organization does not have an active subscription",
       });
     }
 
@@ -124,7 +138,7 @@ export const deleteRAGFile = action({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -137,7 +151,7 @@ export const deleteRAGFile = action({
     );
     if (!file || file.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "File not found",
       });
     }
@@ -146,7 +160,7 @@ export const deleteRAGFile = action({
     });
     if (!namespace) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Invalid namespace",
       });
     }
@@ -156,14 +170,14 @@ export const deleteRAGFile = action({
     });
     if (!entry) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Entry not found",
       });
     }
 
     if (entry.metadata?.uploadedByOrganizationId !== organization._id) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Not Authorized",
       });
     }
@@ -208,7 +222,7 @@ export const listRagFilesForOrganization = query({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }

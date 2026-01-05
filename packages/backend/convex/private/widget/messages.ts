@@ -12,6 +12,7 @@ import { saveMessage } from "@convex-dev/agent";
 import { generateText } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { OPERATOR_MESSAGE_ENHANCEMENT_PROMPT } from "@workspace/backend/system/ai/constants.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const enhanceResponse = action({
   args: {
@@ -26,12 +27,23 @@ export const enhanceResponse = action({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
 
-    //TODO: Double check subscription. Ensure that the user is able to enhance the response.
+    const subscription = await ctx.runQuery(
+      internal.system.clerk_driven.subscriptions.getByOrganizationId,
+      {
+        organizationId: organization._id,
+      }
+    );
+    if (subscription?.status !== "active") {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
+        message: "Organization does not have an active subscription",
+      });
+    }
 
     //TODO: Idea - Add context of previous messages to the prompt.
 
@@ -65,7 +77,7 @@ export const create = mutation({
     const identity = await ctx.auth.getUserIdentity();
     if (identity === null) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User not authenticated",
       });
     }
@@ -76,7 +88,7 @@ export const create = mutation({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -84,21 +96,21 @@ export const create = mutation({
     const conversation = await ctx.db.get(args.conversationId);
     if (!conversation) {
       throw new ConvexError({
-        code: "NOT_FOUND", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
 
     if (conversation.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Conversation does not belong to this organization",
       });
     }
 
     if (conversation.status === "resolved") {
       throw new ConvexError({
-        code: "BAD_REQUEST", //TODO: This should be defined as constants - along with all other ConvexError.Code usages...
+        code: CONVEX_ERROR_CODES.BAD_REQUEST,
         message: "Conversation resolved",
       });
     }
@@ -133,7 +145,7 @@ export const getMany = query({
     );
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -144,7 +156,7 @@ export const getMany = query({
     );
     if (!conversation || conversation.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Conversation does not belong to this organization",
       });
     }

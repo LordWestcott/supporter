@@ -2,6 +2,7 @@ import {
   internalMutation,
   internalQuery,
 } from "@workspace/backend/_generated/server.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 import { ConvexError, v } from "convex/values";
 
 export const insertCategory = internalMutation({
@@ -51,11 +52,10 @@ export const deleteCategory = internalMutation({
     const category = await ctx.db.get(args.categoryId);
     if (!category) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Category not found",
       });
     }
     await ctx.db.delete(args.categoryId);
   },
 });
-

@@ -41,6 +41,9 @@ import { useInfiniteScroll } from "@workspace/ui/hooks/use-infinite-scroll";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { cn } from "@workspace/ui/lib/utils";
 
+//TODO: Ensure graceful handling of when user is not subscribed. - Disable Enhance, etc.
+//TODO: This should also be present when trying to access files, etc.
+
 const formSchema = z.object({
   message: z.string().min(1, { message: "Message is required" }),
 });
@@ -81,6 +84,7 @@ export const ConversationIdView = ({
       form.setValue("message", response);
     } catch (error) {
       console.error(error);
+      //TODO: toast.error("Something went wrong while enhancing your response.");
     } finally {
       setIsEnhancingResponse(false);
     }

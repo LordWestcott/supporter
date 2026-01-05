@@ -2,8 +2,9 @@ import { ConvexError, v } from "convex/values";
 import { mutation, query } from "../../_generated/server.js";
 import { supportAgent } from "../../system/ai/agents/supportAgent.js";
 import { MessageDoc, saveMessage } from "@convex-dev/agent";
-import { components } from "@workspace/backend/_generated/api.js";
+import { components, internal } from "@workspace/backend/_generated/api.js";
 import { paginationOptsValidator } from "convex/server";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const getMany = query({
   args: {
@@ -19,7 +20,7 @@ export const getMany = query({
       contactSession.organizationId !== args.organizationId
     ) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Invalid session",
       });
     }
@@ -77,7 +78,7 @@ export const getOne = query({
       contactSession.organizationId !== args.organizationId
     ) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Invalid session",
       });
     }
@@ -89,7 +90,7 @@ export const getOne = query({
       conversation.widgetContactSessionId !== args.widgetContactSessionId
     ) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",
       });
     }
@@ -116,7 +117,7 @@ export const create = mutation({
       session.organizationId !== args.organizationId
     ) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "Invalid session",
       });
     }
@@ -134,6 +135,13 @@ export const create = mutation({
     const { threadId } = await supportAgent.createThread(ctx, {
       userId: args.organizationId,
     });
+
+    await ctx.runMutation(
+      internal.system.widget.widgetContactSessions.refreshSession,
+      {
+        widgetContactSessionId: args.widgetContactSessionId,
+      }
+    );
 
     await saveMessage(ctx, components.agent, {
       threadId,

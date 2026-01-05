@@ -5,6 +5,7 @@ import { internal } from "@workspace/backend/_generated/api.js";
 import rag from "@workspace/backend/system/ai/rag/rag.js";
 import { EntryId } from "@convex-dev/rag";
 import { Id, Doc } from "@workspace/backend/_generated/dataModel.js";
+import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
 
 export const listCategories = query({
   args: {
@@ -25,7 +26,7 @@ export const listCategories = query({
     } = await userExistsInOrganization(ctx, args.externalOrganizationId);
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -61,7 +62,7 @@ export const addCategory = action({
     } = await userExistsInOrganization(ctx, args.externalOrganizationId);
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -79,7 +80,7 @@ export const addCategory = action({
 
     if (existingCategory) {
       throw new ConvexError({
-        code: "CONFLICT",
+        code: CONVEX_ERROR_CODES.CONFLICT,
         message: "Category already exists",
       });
     }
@@ -113,7 +114,7 @@ export const removeCategory = action({
     } = await userExistsInOrganization(ctx, args.externalOrganizationId);
     if (!user || !organization || !membership) {
       throw new ConvexError({
-        code: "UNAUTHORIZED",
+        code: CONVEX_ERROR_CODES.UNAUTHORIZED,
         message: "User does not exist in organization",
       });
     }
@@ -128,7 +129,7 @@ export const removeCategory = action({
 
     if (!category || category.organizationId !== organization._id) {
       throw new ConvexError({
-        code: "NOT_FOUND",
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Category not found",
       });
     }

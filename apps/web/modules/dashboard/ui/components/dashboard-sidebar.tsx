@@ -26,6 +26,8 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+//TODO: When user is not subscribed, add PRO badges to sidebar items that are not available in free tier.
+
 const customerSupportItems: SidebarMenuObject[] = [
   {
     title: "Conversations",

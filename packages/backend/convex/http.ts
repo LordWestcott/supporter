@@ -1,10 +1,21 @@
+// http.ts is a reserved file in convex.
+// It is used to define the HTTP routes for the backend.
+
 import { httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server.js";
 import { internal } from "./_generated/api.js";
-import type { WebhookEvent } from "@clerk/backend";
+import { createClerkClient, type WebhookEvent } from "@clerk/backend";
 import { Webhook } from "svix";
 
 const http = httpRouter();
+
+if (!process.env.CLERK_SECRET_KEY) {
+  throw new Error("CLERK_SECRET_KEY is not set");
+}
+
+const clerkClient = createClerkClient({
+  secretKey: process.env.CLERK_SECRET_KEY,
+});
 
 http.route({
   path: "/clerk-users-webhook",
@@ -109,8 +120,58 @@ http.route({
         break;
       }
 
-      default:
-        console.log("Ignored Clerk webhook event", event.type);
+      case "subscription.updated": {
+        const subscriptions = event.data as {
+          status:
+            | "ended"
+            | "canceled"
+            | "abandoned"
+            | "past_due"
+            | "active"
+            | "incomplete";
+          payer?: {
+            // We only allow organization subscriptions on clerk so we know this will always be present.
+            organization_id: string;
+          };
+        };
+        const organizationExternalId = subscriptions.payer?.organization_id;
+        if (!organizationExternalId) {
+          return new Response("Missing organization ID", { status: 400 });
+        }
+
+        const newMaxAllowedMemberships =
+          subscriptions.status === "active" ? 5 : 1;
+
+        await clerkClient.organizations.updateOrganization(
+          organizationExternalId,
+          {
+            maxAllowedMemberships: newMaxAllowedMemberships,
+          }
+        );
+
+        const organization = await ctx.runQuery(
+          internal.system.clerk_driven.organizations.getByExternalId,
+          { externalId: organizationExternalId }
+        );
+        if (!organization) {
+          return new Response("Organization not found", { status: 400 });
+        }
+        await ctx.runMutation(
+          internal.system.clerk_driven.subscriptions.upsert,
+          {
+            organizationId: organization._id,
+            status: subscriptions.status,
+          }
+        );
+        break;
+      }
+
+      default: {
+        console.log("Ignored unknown Clerk webhook event", event.type);
+        return new Response("Ignored unknown Clerk webhook event", {
+          status: 400,
+        });
+      }
     }
 
     return new Response(null, { status: 200 });
