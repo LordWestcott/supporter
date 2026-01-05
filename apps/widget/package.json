@@ -15,7 +15,6 @@
     "@convex-dev/agent": "^0.3.2",
     "@hookform/resolvers": "^5.2.2",
     "@workspace/backend": "workspace:*",
-    "@workspace/math": "workspace:*",
     "@workspace/ui": "workspace:*",
     "convex": "^1.30.0",
     "date-fns": "^4.1.0",
