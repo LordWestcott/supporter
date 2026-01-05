@@ -1,8 +1,8 @@
-import {withSentryConfig} from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["@workspace/ui", "@workspace/math", "@workspace/backend"],
-}
+  transpilePackages: ["@workspace/ui", "@workspace/backend"],
+};
 
 export default withSentryConfig(nextConfig, {
   // For all available options, see:
