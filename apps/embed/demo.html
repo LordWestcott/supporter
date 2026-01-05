@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Echo Widget Demo</title>
+    <title>Supporter Widget Demo</title>
     <style>
       body {
         font-family:
@@ -71,9 +71,9 @@
   </head>
   <body>
     <div class="container">
-      <h1>Echo Widget Demo</h1>
+      <h1>Supporter Widget Demo</h1>
       <p>
-        This page demonstrates how to embed the Echo support widget on your
+        This page demonstrates how to embed the Supporter widget on your
         website.
       </p>
 
@@ -133,29 +133,29 @@
           position: document.getElementById("position").value,
         };
 
-        if (window.EchoWidget) {
-          window.EchoWidget.init(config);
+        if (window.SupporterWidget) {
+          window.SupporterWidget.init(config);
           console.log("Widget reinitialized with config:", config);
         }
       };
 
       window.showWidget = function () {
-        if (window.EchoWidget) {
-          window.EchoWidget.show();
+        if (window.SupporterWidget) {
+          window.SupporterWidget.show();
         } else {
           alert("Please initialize the widget first");
         }
       };
 
       window.hideWidget = function () {
-        if (window.EchoWidget) {
-          window.EchoWidget.hide();
+        if (window.SupporterWidget) {
+          window.SupporterWidget.hide();
         }
       };
 
       window.destroyWidget = function () {
-        if (window.EchoWidget) {
-          window.EchoWidget.destroy();
+        if (window.SupporterWidget) {
+          window.SupporterWidget.destroy();
           console.log("Widget destroyed");
         }
       };

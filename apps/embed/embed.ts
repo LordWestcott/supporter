@@ -58,7 +58,7 @@ import { chatBubbleIcon, closeIcon } from "./icons";
   function render() {
     // Create floating action button
     button = document.createElement("button");
-    button.id = "echo-widget-button";
+    button.id = "supporter-widget-button";
     button.innerHTML = chatBubbleIcon;
     button.style.cssText = `
       position: fixed;
@@ -91,7 +91,7 @@ import { chatBubbleIcon, closeIcon } from "./icons";
 
     // Create container (hidden by default)
     container = document.createElement("div");
-    container.id = "echo-widget-container";
+    container.id = "supporter-widget-container";
     container.style.cssText = `
       position: fixed;
       ${position === "bottom-right" ? "right: 20px;" : "left: 20px;"}
@@ -225,7 +225,7 @@ import { chatBubbleIcon, closeIcon } from "./icons";
   }
 
   // Expose API to global scope
-  (window as any).EchoWidget = {
+  (window as any).SupporterWidget = {
     init: reinit,
     show,
     hide,
