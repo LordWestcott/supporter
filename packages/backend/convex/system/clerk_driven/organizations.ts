@@ -5,6 +5,7 @@ import {
 } from "../../_generated/server.js";
 import { v } from "convex/values";
 import { internal } from "../../_generated/api.js";
+import { Doc, Id } from "../../_generated/dataModel.js";
 
 //FROM CLERK TO CONVEX
 export const upsertFromClerk = internalMutation({
@@ -94,6 +95,17 @@ export const getOne = query({
   args: { organizationId: v.id("organizations") },
   handler: async (ctx, { organizationId }) => {
     return await ctx.db.get(organizationId);
+  },
+});
+
+export const getIDByExternalID = query({
+  args: { externalId: v.string() },
+  handler: async (ctx, { externalId }): Promise<Id<"organizations"> | null> => {
+    const organization: Doc<"organizations"> | null = await ctx.runQuery(
+      internal.system.clerk_driven.organizations.getByExternalId,
+      { externalId }
+    );
+    return organization?._id ?? null;
   },
 });
 
