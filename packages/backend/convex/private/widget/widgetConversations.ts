@@ -1,13 +1,14 @@
 import { ConvexError, v } from "convex/values";
-import { mutation, query } from "../../_generated/server.js";
+import { action, internalMutation, query } from "../../_generated/server.js";
 import { supportAgent } from "../../system/ai/agents/supportAgent.js";
 import { paginationOptsValidator, PaginationResult } from "convex/server";
 import { Doc } from "@workspace/backend/_generated/dataModel.js";
 import { MessageDoc } from "@convex-dev/agent";
 import { userExistsInOrganization } from "../users.js";
 import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
+import { api, internal } from "@workspace/backend/_generated/api.js";
 
-export const updateStatus = mutation({
+export const updateStatus = action({
   args: {
     conversationId: v.id("widgetConversations"),
     status: v.union(
@@ -29,8 +30,59 @@ export const updateStatus = mutation({
       });
     }
 
-    const conversation = await ctx.db.get(args.conversationId);
+    const conversation = await ctx.runQuery(
+      api.private.widget.widgetConversations.getOne,
+      {
+        widgetConversationId: args.conversationId,
+        externalOrganizationId: args.externalOrganizationId,
+      }
+    );
+
     if (!conversation || conversation.organizationId !== organization._id) {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
+        message: "Conversation not found",
+      });
+    }
+
+    if (conversation.status === args.status) {
+      return;
+    }
+
+    if (args.status === "resolved") {
+      await ctx.runAction(
+        internal.system.widget.widgetConversations
+          .conversationResolvedForAnalysis,
+        {
+          threadId: conversation.threadId,
+        }
+      );
+    } else {
+      await ctx.runMutation(
+        internal.private.widget.widgetConversations.mutateStatus,
+        {
+          conversationId: args.conversationId,
+          status: args.status,
+          organizationId: organization._id,
+        }
+      );
+    }
+  },
+});
+
+export const mutateStatus = internalMutation({
+  args: {
+    conversationId: v.id("widgetConversations"),
+    status: v.union(
+      v.literal("unresolved"),
+      v.literal("escalated"),
+      v.literal("resolved")
+    ),
+    organizationId: v.id("organizations"),
+  },
+  handler: async (ctx, args) => {
+    const conversation = await ctx.db.get(args.conversationId);
+    if (!conversation || conversation.organizationId !== args.organizationId) {
       throw new ConvexError({
         code: CONVEX_ERROR_CODES.NOT_FOUND,
         message: "Conversation not found",

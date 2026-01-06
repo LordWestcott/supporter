@@ -24,10 +24,6 @@ import {
   AIMessage,
   AIMessageContent,
 } from "@workspace/ui/components/ai/message";
-import {
-  AISuggestion,
-  AISuggestions,
-} from "@workspace/ui/components/ai/suggestion";
 import { AIResponse } from "@workspace/ui/components/ai/response";
 import { Form, FormField } from "@workspace/ui/components/form";
 import { z } from "zod";
@@ -138,7 +134,7 @@ export const ConversationIdView = ({
     });
 
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
-  const updateWidgetConversationStatus = useMutation(
+  const updateWidgetConversationStatus = useAction(
     api.private.widget.widgetConversations.updateStatus
   );
   const handleToggleStatus = async () => {

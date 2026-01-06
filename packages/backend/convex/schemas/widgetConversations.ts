@@ -10,6 +10,7 @@ export const widgetConversations = defineTable({
     v.literal("escalated"),
     v.literal("resolved")
   ),
+  originallyResolvedAt: v.optional(v.number()),
 })
   .index("by_organization_id", ["organizationId"])
   .index("by_widget_contact_session_id", ["widgetContactSessionId"])

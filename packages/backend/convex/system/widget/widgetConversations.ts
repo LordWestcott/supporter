@@ -6,6 +6,7 @@ import {
 } from "../../_generated/server.js";
 import { supportAgent } from "../ai/agents/supportAgent.js";
 import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
+import { internal } from "@workspace/backend/_generated/api.js";
 
 export const escalate = internalMutation({
   args: {
@@ -30,7 +31,45 @@ export const escalate = internalMutation({
   },
 });
 
-export const resolve = internalMutation({
+//Anything that resolves a conversation should call this action not the setConversationResolved mutation directly.
+export const conversationResolvedForAnalysis = internalAction({
+  args: {
+    threadId: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const conversation = await ctx.runQuery(
+      internal.system.widget.widgetConversations.getByThreadId,
+      {
+        threadId: args.threadId,
+      }
+    );
+
+    if (!conversation) {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
+        message: "Conversation not found",
+      });
+    }
+
+    await ctx.runMutation(
+      internal.system.widget.widgetConversations.setConversationResolved,
+      {
+        threadId: args.threadId,
+      }
+    );
+
+    //TODO: Initiate logic to analyze the conversation for insights.
+  },
+});
+
+/**
+ * Set the conversation status to resolved and set the originallyResolvedAt timestamp.
+ *
+ *  !!!!DO NOT CALL THIS MUTATION DIRECTLY. CALL THE `conversationResolvedForAnalysis` ACTION INSTEAD.!!!!
+ * @param args - The arguments for the mutation.
+ * @param args.threadId - The thread ID of the conversation to set resolved.
+ */
+export const setConversationResolved = internalMutation({
   args: {
     threadId: v.string(),
   },
@@ -49,6 +88,7 @@ export const resolve = internalMutation({
 
     await ctx.db.patch(conversation._id, {
       status: "resolved",
+      originallyResolvedAt: conversation.originallyResolvedAt || Date.now(),
     });
   },
 });
