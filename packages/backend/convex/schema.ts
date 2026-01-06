@@ -4,13 +4,13 @@ import { paymentAttempts } from "./schemas/paymentAttempts.js";
 import { organizations } from "./schemas/organizations.js";
 import { organizationInvitations } from "./schemas/organizationInvitations.js";
 import { organizationMemberships } from "./schemas/organizationMemberships.js";
-import { testTable } from "./schemas/testTable.js";
 import { widgetContactSessions } from "./schemas/widgetContactSessions.js";
 import { widgetConversations } from "./schemas/widgetConversations.js";
 import { files } from "./schemas/files.js";
 import { categories } from "./schemas/categories.js";
 import { widgetSettings } from "./schemas/widgetSettings.js";
 import { subscriptions } from "./schemas/subscriptions.js";
+import { issues } from "./schemas/issues.js";
 
 export default defineSchema({
   // Clerk driven tables
@@ -24,10 +24,8 @@ export default defineSchema({
   //Application driven tables
   widgetContactSessions,
   widgetConversations,
-  files,
-  categories,
   widgetSettings,
-
-  // Test tables
-  testTable,
+  categories,
+  files,
+  issues,
 });

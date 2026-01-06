@@ -28,12 +28,12 @@ import type * as public_widget_widgetConversations from "../public/widget/widget
 import type * as public_widget_widgetSettings from "../public/widget/widgetSettings.js";
 import type * as schemas_categories from "../schemas/categories.js";
 import type * as schemas_files from "../schemas/files.js";
+import type * as schemas_issues from "../schemas/issues.js";
 import type * as schemas_organizationInvitations from "../schemas/organizationInvitations.js";
 import type * as schemas_organizationMemberships from "../schemas/organizationMemberships.js";
 import type * as schemas_organizations from "../schemas/organizations.js";
 import type * as schemas_paymentAttempts from "../schemas/paymentAttempts.js";
 import type * as schemas_subscriptions from "../schemas/subscriptions.js";
-import type * as schemas_testTable from "../schemas/testTable.js";
 import type * as schemas_users from "../schemas/users.js";
 import type * as schemas_widgetContactSessions from "../schemas/widgetContactSessions.js";
 import type * as schemas_widgetConversations from "../schemas/widgetConversations.js";
@@ -52,8 +52,11 @@ import type * as system_clerk_driven_subscriptions from "../system/clerk_driven/
 import type * as system_clerk_driven_users from "../system/clerk_driven/users.js";
 import type * as system_files_categories from "../system/files/categories.js";
 import type * as system_files_files from "../system/files/files.js";
+import type * as system_issues_issues from "../system/issues/issues.js";
 import type * as system_widget_widgetContactSessions from "../system/widget/widgetContactSessions.js";
+import type * as system_widget_widgetConversationAnalysis from "../system/widget/widgetConversationAnalysis.js";
 import type * as system_widget_widgetConversations from "../system/widget/widgetConversations.js";
+import type * as system_widget_widgetMessages from "../system/widget/widgetMessages.js";
 import type * as tests from "../tests.js";
 
 import type {
@@ -83,12 +86,12 @@ declare const fullApi: ApiFromModules<{
   "public/widget/widgetSettings": typeof public_widget_widgetSettings;
   "schemas/categories": typeof schemas_categories;
   "schemas/files": typeof schemas_files;
+  "schemas/issues": typeof schemas_issues;
   "schemas/organizationInvitations": typeof schemas_organizationInvitations;
   "schemas/organizationMemberships": typeof schemas_organizationMemberships;
   "schemas/organizations": typeof schemas_organizations;
   "schemas/paymentAttempts": typeof schemas_paymentAttempts;
   "schemas/subscriptions": typeof schemas_subscriptions;
-  "schemas/testTable": typeof schemas_testTable;
   "schemas/users": typeof schemas_users;
   "schemas/widgetContactSessions": typeof schemas_widgetContactSessions;
   "schemas/widgetConversations": typeof schemas_widgetConversations;
@@ -107,8 +110,11 @@ declare const fullApi: ApiFromModules<{
   "system/clerk_driven/users": typeof system_clerk_driven_users;
   "system/files/categories": typeof system_files_categories;
   "system/files/files": typeof system_files_files;
+  "system/issues/issues": typeof system_issues_issues;
   "system/widget/widgetContactSessions": typeof system_widget_widgetContactSessions;
+  "system/widget/widgetConversationAnalysis": typeof system_widget_widgetConversationAnalysis;
   "system/widget/widgetConversations": typeof system_widget_widgetConversations;
+  "system/widget/widgetMessages": typeof system_widget_widgetMessages;
   tests: typeof tests;
 }>;
 

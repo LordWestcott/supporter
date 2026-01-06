@@ -51,6 +51,11 @@ export const conversationResolvedForAnalysis = internalAction({
       });
     }
 
+    let shouldSummarizeConversation = false;
+    if (!conversation.originallyResolvedAt) {
+      shouldSummarizeConversation = true;
+    }
+
     await ctx.runMutation(
       internal.system.widget.widgetConversations.setConversationResolved,
       {
@@ -58,7 +63,16 @@ export const conversationResolvedForAnalysis = internalAction({
       }
     );
 
-    //TODO: Initiate logic to analyze the conversation for insights.
+    if (shouldSummarizeConversation) {
+      await ctx.scheduler.runAfter(
+        0,
+        internal.system.widget.widgetConversationAnalysis
+          .stepOne_summarizeConversation,
+        {
+          threadId: args.threadId,
+        }
+      );
+    }
   },
 });
 
@@ -124,6 +138,30 @@ export const saveSearchMessage = internalAction({
         role: "assistant",
         content: args.content,
       },
+    });
+  },
+});
+
+export const saveConversationSummary = internalMutation({
+  args: {
+    threadId: v.string(),
+    summary: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const conversation = await ctx.db
+      .query("widgetConversations")
+      .withIndex("by_thread_id", (q) => q.eq("threadId", args.threadId))
+      .unique();
+
+    if (!conversation) {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
+        message: "Conversation not found",
+      });
+    }
+
+    await ctx.db.patch(conversation._id, {
+      summary: args.summary,
     });
   },
 });
