@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
+    "dev": "next dev --turbopack --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -13,18 +13,25 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.36.1",
+    "@convex-dev/agent": "^0.3.2",
+    "@hookform/resolvers": "^5.2.2",
     "@sentry/nextjs": "^10.30.0",
     "@workspace/backend": "workspace:*",
-    "@workspace/math": "workspace:*",
     "@workspace/ui": "workspace:*",
+    "bowser": "^2.13.1",
     "convex": "^1.30.0",
+    "countries-and-timezones": "^3.8.0",
+    "date-fns": "^4.1.0",
     "import-in-the-middle": "^2.0.0",
+    "jotai": "^2.16.0",
     "lucide-react": "^0.475.0",
     "next": "^15.4.5",
     "next-themes": "^0.4.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "require-in-the-middle": "^8.0.1"
+    "react-hook-form": "^7.68.0",
+    "require-in-the-middle": "^8.0.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.11",

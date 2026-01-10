@@ -1,31 +1,52 @@
-# shadcn/ui monorepo template
+# Supporter
 
-This template is for creating a monorepo with shadcn/ui.
+## Package Management
 
-## Usage
+This repo uses `pnpm` if you need to install this on your pc:
+`TODO: GET PNPM install code for mac, pc, linux`
 
-```bash
-pnpm dlx shadcn@latest init
-```
-
-## Adding components
-
-To add components to your app, run the following command at the root of your `web` app:
+### How to install packages:
 
 ```bash
-pnpm dlx shadcn@latest add button -c apps/web
+pnpm -F <package-filter> add/remove package-name
 ```
 
-This will place the ui components in the `packages/ui/src/components` directory.
+For example:
 
-## Tailwind
-
-Your `tailwind.config.ts` and `globals.css` are already set up to use the components from the `ui` package.
-
-## Using components
-
-To use the components in your app, import them from the `ui` package.
-
-```tsx
-import { Button } from "@workspace/ui/components/button"
+```bash
+pnpm -F ui add react-dropzone
 ```
+
+## Agent playground
+
+[Official Docs](https://docs.convex.dev/agents/playground)
+
+When making AI Agents or tooling for those agents, its very useful to be able to have a playground to make changes to them.
+
+For this you can use the playground.
+
+### Starting the playground
+
+#### Generating a Key (You will need to do this once.)
+
+To start with you will need an API key. To generate this, ensure you have the project running in another terminal window. Then in a seperate window run the following:
+
+```bash
+pnpm dlx convex run --component agent apiKeys:issue '{name:"test"}'
+```
+
+Copy the key that is displayed.
+
+#### Starting the playground
+
+Run the following
+
+```bash
+pnpm dlx convex run --component agent apiKeys:issue '{name:"test"}'
+```
+
+You will be prompted for your api key.
+
+Have fun!
+
+### Creating a new agent

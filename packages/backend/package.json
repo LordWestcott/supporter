@@ -3,6 +3,7 @@
     "type": "module",
     "scripts": {
         "dev": "concurrently --names \"convex,svix\" --prefix-colors \"blue,green\" \"convex dev\" \"svix listen http://127.0.0.1:3211/clerk-users-webhook\"",
+        "dev:convexonly": "convex dev",
         "setup": "convex dev --until-success"
     },
     "exports": {
@@ -14,8 +15,15 @@
         "typescript": "latest"
     },
     "dependencies": {
+        "@ai-sdk/google": "^2.0.46",
+        "@ai-sdk/openai": "^2.0.86",
         "@clerk/backend": "^2.26.0",
+        "@convex-dev/agent": "^0.3.2",
+        "@convex-dev/rag": "^0.6.1",
+        "ai": "^5.0.113",
         "convex": "latest",
-        "svix": "^1.82.0"
+        "convex-helpers": "^0.1.108",
+        "svix": "^1.82.0",
+        "zod": "^3.25.76"
     }
 }

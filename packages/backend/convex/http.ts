@@ -1,10 +1,21 @@
+// http.ts is a reserved file in convex.
+// It is used to define the HTTP routes for the backend.
+
 import { httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server.js";
 import { internal } from "./_generated/api.js";
-import type { WebhookEvent } from "@clerk/backend";
+import { createClerkClient, type WebhookEvent } from "@clerk/backend";
 import { Webhook } from "svix";
 
 const http = httpRouter();
+
+if (!process.env.CLERK_SECRET_KEY) {
+  throw new Error("CLERK_SECRET_KEY is not set");
+}
+
+const clerkClient = createClerkClient({
+  secretKey: process.env.CLERK_SECRET_KEY,
+});
 
 http.route({
   path: "/clerk-users-webhook",
@@ -17,9 +28,12 @@ http.route({
     switch (event.type) {
       case "user.created": // intentional fallthrough
       case "user.updated":
-        await ctx.runMutation(internal.users.upsertFromClerk, {
-          data: event.data,
-        });
+        await ctx.runMutation(
+          internal.system.clerk_driven.users.upsertFromClerk,
+          {
+            data: event.data,
+          }
+        );
         break;
 
       case "user.deleted": {
@@ -28,21 +42,32 @@ http.route({
           console.error("user.deleted webhook missing user ID", event.data);
           return new Response("Missing user ID", { status: 400 });
         }
-        await ctx.runMutation(internal.users.deleteFromClerk, { clerkUserId });
+        await ctx.runMutation(
+          internal.system.clerk_driven.users.deleteFromClerk,
+          {
+            clerkUserId,
+          }
+        );
         break;
       }
 
       case "paymentAttempt.updated":
-        await ctx.runMutation(internal.paymentAttempts.upsertFromClerk, {
-          data: event.data,
-        });
+        await ctx.runMutation(
+          internal.system.clerk_driven.paymentAttempts.upsertFromClerk,
+          {
+            data: event.data,
+          }
+        );
         break;
 
       case "organization.created": // intentional fallthrough
       case "organization.updated":
-        await ctx.runMutation(internal.organizations.upsertFromClerk, {
-          data: event.data,
-        });
+        await ctx.runMutation(
+          internal.system.clerk_driven.organizations.upsertFromClerk,
+          {
+            data: event.data,
+          }
+        );
         break;
 
       case "organization.deleted": {
@@ -54,9 +79,12 @@ http.route({
           );
           return new Response("Missing organization ID", { status: 400 });
         }
-        await ctx.runMutation(internal.organizations.deleteFromClerk, {
-          clerkOrganizationId,
-        });
+        await ctx.runMutation(
+          internal.system.clerk_driven.organizations.deleteFromClerk,
+          {
+            clerkOrganizationId,
+          }
+        );
         break;
       }
 
@@ -64,7 +92,7 @@ http.route({
       case "organizationInvitation.accepted": // intentional fallthrough
       case "organizationInvitation.revoked":
         await ctx.runMutation(
-          internal.organizationInvitations.upsertFromClerk,
+          internal.system.clerk_driven.organizationInvitations.upsertFromClerk,
           {
             data: event.data,
           }
@@ -74,7 +102,7 @@ http.route({
       case "organizationMembership.created": // intentional fallthrough
       case "organizationMembership.updated":
         await ctx.runMutation(
-          internal.organizationMemberships.upsertFromClerk,
+          internal.system.clerk_driven.organizationMemberships.upsertFromClerk,
           {
             data: event.data,
           }
@@ -84,7 +112,7 @@ http.route({
       case "organizationMembership.deleted": {
         const clerkMembershipId = event.data.id!;
         await ctx.runMutation(
-          internal.organizationMemberships.deleteFromClerk,
+          internal.system.clerk_driven.organizationMemberships.deleteFromClerk,
           {
             clerkMembershipId,
           }
@@ -92,8 +120,58 @@ http.route({
         break;
       }
 
-      default:
-        console.log("Ignored Clerk webhook event", event.type);
+      case "subscription.updated": {
+        const subscriptions = event.data as {
+          status:
+            | "ended"
+            | "canceled"
+            | "abandoned"
+            | "past_due"
+            | "active"
+            | "incomplete";
+          payer?: {
+            // We only allow organization subscriptions on clerk so we know this will always be present.
+            organization_id: string;
+          };
+        };
+        const organizationExternalId = subscriptions.payer?.organization_id;
+        if (!organizationExternalId) {
+          return new Response("Missing organization ID", { status: 400 });
+        }
+
+        const newMaxAllowedMemberships =
+          subscriptions.status === "active" ? 5 : 1;
+
+        await clerkClient.organizations.updateOrganization(
+          organizationExternalId,
+          {
+            maxAllowedMemberships: newMaxAllowedMemberships,
+          }
+        );
+
+        const organization = await ctx.runQuery(
+          internal.system.clerk_driven.organizations.getByExternalId,
+          { externalId: organizationExternalId }
+        );
+        if (!organization) {
+          return new Response("Organization not found", { status: 400 });
+        }
+        await ctx.runMutation(
+          internal.system.clerk_driven.subscriptions.upsert,
+          {
+            organizationId: organization._id,
+            status: subscriptions.status,
+          }
+        );
+        break;
+      }
+
+      default: {
+        console.log("Ignored unknown Clerk webhook event", event.type);
+        return new Response("Ignored unknown Clerk webhook event", {
+          status: 400,
+        });
+      }
     }
 
     return new Response(null, { status: 200 });

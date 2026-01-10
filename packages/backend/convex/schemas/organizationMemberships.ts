@@ -20,4 +20,8 @@ export const organizationMemberships = defineTable({
 })
   .index("byExternalId", ["externalId"])
   .index("byOrganizationExternalId", ["organizationExternalId"])
-  .index("byExternalUserId", ["externalUserId"]);
+  .index("byExternalUserId", ["externalUserId"])
+  .index("byExternalOrganizationIdAndExternalUserId", [
+    "organizationExternalId",
+    "externalUserId",
+  ]);
