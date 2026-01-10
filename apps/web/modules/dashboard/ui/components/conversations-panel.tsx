@@ -19,6 +19,11 @@ import {
   CheckIcon,
   CornerUpLeftIcon,
 } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@workspace/ui/components/tooltip";
 import { useOrganization } from "@clerk/nextjs";
 import { usePaginatedQuery } from "convex/react";
 import { api } from "@workspace/backend/_generated/api";
@@ -30,6 +35,62 @@ import { statusFilterAtom } from "../../atoms";
 import { useAtomValue, useSetAtom } from "jotai/react";
 import { Doc } from "@workspace/backend/_generated/dataModel";
 import { Skeleton } from "@workspace/ui/components/skeleton";
+import { useState, useEffect } from "react";
+
+const TimeRemaining = ({
+  willAutoResolveAt,
+}: {
+  willAutoResolveAt: number;
+}) => {
+  const [timeRemaining, setTimeRemaining] = useState<string>("");
+  const [isExpired, setIsExpired] = useState(false);
+
+  useEffect(() => {
+    const updateTimeRemaining = () => {
+      const now = Date.now();
+      const remaining = willAutoResolveAt - now;
+
+      if (remaining <= 0) {
+        setTimeRemaining("Auto resolving...");
+        setIsExpired(true);
+        return;
+      }
+
+      setIsExpired(false);
+      const totalSeconds = Math.floor(remaining / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const formatted = `${hours.toString().padStart(2, "0")}:${minutes
+        .toString()
+        .padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+      setTimeRemaining(formatted);
+    };
+
+    updateTimeRemaining();
+    const interval = setInterval(updateTimeRemaining, 1000);
+
+    return () => clearInterval(interval);
+  }, [willAutoResolveAt]);
+
+  if (!timeRemaining) return null;
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="text-muted-foreground text-xs cursor-default">
+          {timeRemaining}
+        </span>
+      </TooltipTrigger>
+      {!isExpired && (
+        <TooltipContent side="top" sideOffset={4}>
+          Time until conversation auto-resolves without user input
+        </TooltipContent>
+      )}
+    </Tooltip>
+  );
+};
 
 export const ConversationsPanel = () => {
   const pathname = usePathname();
@@ -92,7 +153,7 @@ export const ConversationsPanel = () => {
                 href={`/conversations/${conversation._id}`}
                 key={conversation._id}
                 className={cn(
-                  "relative flex cursor-pointer items-start gap-3 border-b p-4 py-5 text-sm leading-tight hover:bg-accent hover:text-accent-foreground",
+                  "relative flex cursor-pointer items-start gap-3 border-b p-4 py-5 text-sm leading-tight hover:bg-accent hover:text-accent-foreground min-h-[112px]",
                   pathname === `/conversations/${conversation._id}` &&
                     "bg-accent text-accent-foreground"
                 )}
@@ -137,6 +198,14 @@ export const ConversationsPanel = () => {
                     </div>
                     <ConversationStatusIcon status={conversation.status} />
                   </div>
+                  {conversation.status !== "resolved" &&
+                    conversation.willAutoResolveAt !== undefined && (
+                      <div className="mt-1.5">
+                        <TimeRemaining
+                          willAutoResolveAt={conversation.willAutoResolveAt}
+                        />
+                      </div>
+                    )}
                 </div>
               </Link>
             );

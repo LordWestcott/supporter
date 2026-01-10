@@ -2,6 +2,8 @@
 export const WIDGET_CONTACT_SESSION_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
 //Threshold for refreshing a widget contact session.
 export const WIDGET_REFRESH_THRESHOLD_MS = 4 * 60 * 60 * 1000; // 4 hours
+//Duration of a widget conversation before it will auto-resolve after last agent message.
+export const WIDGET_CONVERSATION_AUTO_RESOLVE_DURATION_MS = 1 * 60 * 1000; // 24 hours
 
 //Error codes for Convex errors.
 export const CONVEX_ERROR_CODES = {

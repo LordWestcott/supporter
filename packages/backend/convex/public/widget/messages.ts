@@ -60,6 +60,13 @@ export const create = action({
     }
 
     await ctx.runMutation(
+      internal.system.widget.widgetConversations.clearWillAutoResolveAt,
+      {
+        threadId: args.threadId,
+      }
+    );
+
+    await ctx.runMutation(
       internal.system.widget.widgetContactSessions.refreshSession,
       {
         widgetContactSessionId: args.widgetContactSessionId,
@@ -87,6 +94,12 @@ export const create = action({
             escalateConversation,
             search,
           },
+        }
+      );
+      await ctx.runMutation(
+        internal.system.widget.widgetConversations.setWillAutoResolveAt,
+        {
+          threadId: args.threadId,
         }
       );
     } else {

@@ -11,9 +11,13 @@ export const resolveConversation = createTool({
       return "Missing thread ID";
     }
 
-    await ctx.runMutation(internal.system.widget.widgetConversations.resolve, {
-      threadId: ctx.threadId,
-    });
+    await ctx.runAction(
+      internal.system.widget.widgetConversations
+        .conversationResolvedForAnalysis,
+      {
+        threadId: ctx.threadId,
+      }
+    );
 
     await supportAgent.saveMessage(ctx, {
       threadId: ctx.threadId,

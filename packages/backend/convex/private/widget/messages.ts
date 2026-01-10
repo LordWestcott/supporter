@@ -12,7 +12,10 @@ import { saveMessage } from "@convex-dev/agent";
 import { generateText } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { OPERATOR_MESSAGE_ENHANCEMENT_PROMPT } from "@workspace/backend/system/ai/constants.js";
-import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
+import {
+  CONVEX_ERROR_CODES,
+  WIDGET_CONVERSATION_AUTO_RESOLVE_DURATION_MS,
+} from "@workspace/backend/constants.js";
 
 export const enhanceResponse = action({
   args: {
@@ -120,6 +123,13 @@ export const create = mutation({
         status: "escalated",
       });
     }
+
+    await ctx.runMutation(
+      internal.system.widget.widgetConversations.setWillAutoResolveAt,
+      {
+        threadId: conversation.threadId,
+      }
+    );
 
     await saveMessage(ctx, components.agent, {
       threadId: conversation.threadId,
