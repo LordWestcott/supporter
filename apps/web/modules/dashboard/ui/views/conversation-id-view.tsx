@@ -5,7 +5,7 @@ import { api } from "@workspace/backend/_generated/api";
 import { Doc, Id } from "@workspace/backend/_generated/dataModel";
 import { Button } from "@workspace/ui/components/button";
 import { useAction, useMutation, useQuery } from "convex/react";
-import { MoreHorizontalIcon, Wand2Icon } from "lucide-react";
+import { MoreHorizontalIcon, Wand2Icon, FileTextIcon } from "lucide-react";
 import { useThreadMessages, toUIMessages } from "@convex-dev/agent/react";
 import {
   AIConversation,
@@ -36,6 +36,8 @@ import { useState } from "react";
 import { useInfiniteScroll } from "@workspace/ui/hooks/use-infinite-scroll";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { cn } from "@workspace/ui/lib/utils";
+import { ConversationSummary } from "../components/conversation-summary";
+import { Card, CardContent } from "@workspace/ui/components/card";
 
 //TODO: Ensure graceful handling of when user is not subscribed. - Disable Enhance, etc.
 //TODO: This should also be present when trying to access files, etc.
@@ -63,6 +65,7 @@ export const ConversationIdView = ({
     api.private.widget.messages.enhanceResponse
   );
   const [isEnhancingResponse, setIsEnhancingResponse] = useState(false);
+  const [shouldShowSummary, setShouldShowSummary] = useState(true);
   const handleEnhanceResponse = async () => {
     setIsEnhancingResponse(true);
     const currentValue = form.getValues("message");
@@ -176,10 +179,22 @@ export const ConversationIdView = ({
   return (
     <div className="flex h-full flex-col bg-muted">
       <header className="flex items-center justify-between border-b bg-background p-2.5">
-        <Button size="sm" variant="ghost">
-          {/*TODO: Make this do something :) */}
-          <MoreHorizontalIcon />
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button size="sm" variant="ghost">
+            {/*TODO: Make this do something :) */}
+            <MoreHorizontalIcon />
+          </Button>
+          {conversation?.status === "resolved" && conversation?.summary && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setShouldShowSummary(!shouldShowSummary)}
+            >
+              <FileTextIcon />
+              Summary
+            </Button>
+          )}
+        </div>
         {!!conversation?.status && (
           <ConversationStatusButton
             status={
@@ -190,36 +205,59 @@ export const ConversationIdView = ({
           />
         )}
       </header>
-      <AIConversation className="max-h-[calc(100vh-180px)]">
-        <AIConversationContent>
-          <InfiniteScrollTrigger
-            canLoadMore={canLoadMore}
-            isLoadingMore={isLoadingMore}
-            onLoadMore={handleLoadMore}
-            ref={topElementRef}
-          />
-          {toUIMessages(messages.results ?? [])?.map((message) => {
-            return (
-              <AIMessage
-                //It's inverted because within the scope of the dashboard, we are the assistant.
-                from={message.role === "user" ? "assistant" : "user"}
-                key={message.id}
-              >
-                <AIMessageContent>
-                  <AIResponse>{message.text}</AIResponse>
-                </AIMessageContent>
-                {message.role === "user" && (
-                  <DicebearAvatar
-                    seed={conversation?.contactSession._id || "default-seed"}
-                    size={32}
-                  />
-                )}
-              </AIMessage>
-            );
-          })}
-        </AIConversationContent>
-        <AIConversationScrollButton />
-      </AIConversation>
+      <div className="relative flex-1 overflow-hidden">
+        <AIConversation
+          className={cn(
+            "max-h-[calc(100vh-180px)]",
+            shouldShowSummary &&
+              conversation?.summary &&
+              conversation?.status === "resolved"
+              ? "blur-sm"
+              : ""
+          )}
+        >
+          <AIConversationContent>
+            <InfiniteScrollTrigger
+              canLoadMore={canLoadMore}
+              isLoadingMore={isLoadingMore}
+              onLoadMore={handleLoadMore}
+              ref={topElementRef}
+            />
+            {toUIMessages(messages.results ?? [])?.map((message) => {
+              return (
+                <AIMessage
+                  //It's inverted because within the scope of the dashboard, we are the assistant.
+                  from={message.role === "user" ? "assistant" : "user"}
+                  key={message.id}
+                >
+                  <AIMessageContent>
+                    <AIResponse>{message.text}</AIResponse>
+                  </AIMessageContent>
+                  {message.role === "user" && (
+                    <DicebearAvatar
+                      seed={conversation?.contactSession._id || "default-seed"}
+                      size={32}
+                    />
+                  )}
+                </AIMessage>
+              );
+            })}
+          </AIConversationContent>
+          <AIConversationScrollButton />
+        </AIConversation>
+        {shouldShowSummary && conversation?.summary && (
+          <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-background/80 p-4 backdrop-blur-sm">
+            <Card className="w-full max-w-2xl mt-4">
+              <CardContent className="pt-6">
+                <ConversationSummary
+                  shouldShowSummary={true}
+                  summaryMarkdown={conversation.summary}
+                />
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </div>
       <div className="p-2">
         <Form {...form}>
           <AIInput onSubmit={form.handleSubmit(onSubmit)}>

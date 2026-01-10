@@ -17,6 +17,7 @@ import {
   SidebarSeparator,
 } from "@workspace/ui/components/sidebar";
 import {
+  CircleDotIcon,
   CreditCardIcon,
   InboxIcon,
   LibraryBigIcon,
@@ -28,7 +29,7 @@ import { usePathname } from "next/navigation";
 
 //TODO: When user is not subscribed, add PRO badges to sidebar items that are not available in free tier.
 
-const customerSupportItems: SidebarMenuObject[] = [
+const widgetItems: SidebarMenuObject[] = [
   {
     title: "Conversations",
     url: "/conversations",
@@ -39,11 +40,8 @@ const customerSupportItems: SidebarMenuObject[] = [
     url: "/files",
     icon: LibraryBigIcon,
   },
-];
-
-const configurationItems: SidebarMenuObject[] = [
   {
-    title: "Widget Customization",
+    title: "Customization",
     url: "/customizations",
     icon: PaletteIcon,
   },
@@ -51,6 +49,14 @@ const configurationItems: SidebarMenuObject[] = [
     title: "Integrations",
     url: "/integrations",
     icon: ZapIcon,
+  },
+];
+
+const issuesItems: SidebarMenuObject[] = [
+  {
+    title: "Issues",
+    url: "/issues",
+    icon: CircleDotIcon,
   },
 ];
 
@@ -99,12 +105,12 @@ export const DashboardSidebar = () => {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        {/* Customer Support Items */}
+        {/* Widget Items */}
         <SidebarGroup>
-          <SidebarGroupLabel>Customer Support</SidebarGroupLabel>
+          <SidebarGroupLabel>Widget</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {customerSupportItems.map((item) => (
+              {widgetItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     asChild
@@ -123,12 +129,12 @@ export const DashboardSidebar = () => {
         </SidebarGroup>
         <SidebarSeparator />
 
-        {/* Configuration Items */}
+        {/* Issues Items */}
         <SidebarGroup>
-          <SidebarGroupLabel>Configuration</SidebarGroupLabel>
+          <SidebarGroupLabel>Issues</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {configurationItems.map((item) => (
+              {issuesItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     asChild

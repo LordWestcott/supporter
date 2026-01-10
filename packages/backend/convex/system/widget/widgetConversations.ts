@@ -5,7 +5,10 @@ import {
   internalQuery,
 } from "../../_generated/server.js";
 import { supportAgent } from "../ai/agents/supportAgent.js";
-import { CONVEX_ERROR_CODES } from "@workspace/backend/constants.js";
+import {
+  CONVEX_ERROR_CODES,
+  WIDGET_CONVERSATION_AUTO_RESOLVE_DURATION_MS,
+} from "@workspace/backend/constants.js";
 import { internal } from "@workspace/backend/_generated/api.js";
 
 export const escalate = internalMutation({
@@ -163,5 +166,81 @@ export const saveConversationSummary = internalMutation({
     await ctx.db.patch(conversation._id, {
       summary: args.summary,
     });
+  },
+});
+
+export const setWillAutoResolveAt = internalMutation({
+  args: {
+    threadId: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const conversation = await ctx.db
+      .query("widgetConversations")
+      .withIndex("by_thread_id", (q) => q.eq("threadId", args.threadId))
+      .unique();
+
+    if (!conversation) {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
+        message: "Conversation not found",
+      });
+    }
+
+    //TODO: Add this to configuration for organizations.
+    await ctx.db.patch(conversation._id, {
+      willAutoResolveAt:
+        Date.now() + WIDGET_CONVERSATION_AUTO_RESOLVE_DURATION_MS,
+    });
+  },
+});
+
+export const clearWillAutoResolveAt = internalMutation({
+  args: {
+    threadId: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const conversation = await ctx.db
+      .query("widgetConversations")
+      .withIndex("by_thread_id", (q) => q.eq("threadId", args.threadId))
+      .unique();
+
+    if (!conversation) {
+      throw new ConvexError({
+        code: CONVEX_ERROR_CODES.NOT_FOUND,
+        message: "Conversation not found",
+      });
+    }
+
+    await ctx.db.patch(conversation._id, {
+      willAutoResolveAt: undefined,
+    });
+  },
+});
+
+export const getConversationsToAutoResolve = internalQuery({
+  handler: async (ctx) => {
+    return await ctx.db
+      .query("widgetConversations")
+      .withIndex("by_will_auto_resolve_at", (q) =>
+        q.lt("willAutoResolveAt", Date.now())
+      )
+      .collect();
+  },
+});
+
+export const checkForAutoResolvedConversations = internalAction({
+  handler: async (ctx) => {
+    const conversations = await ctx.runQuery(
+      internal.system.widget.widgetConversations.getConversationsToAutoResolve
+    );
+    for (const conversation of conversations) {
+      await ctx.runAction(
+        internal.system.widget.widgetConversations
+          .conversationResolvedForAnalysis,
+        {
+          threadId: conversation.threadId,
+        }
+      );
+    }
   },
 });

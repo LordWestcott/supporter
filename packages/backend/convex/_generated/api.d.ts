@@ -9,6 +9,7 @@
  */
 
 import type * as constants from "../constants.js";
+import type * as crons from "../crons.js";
 import type * as http from "../http.js";
 import type * as lib_extractTextContent from "../lib/extractTextContent.js";
 import type * as lib_fileUtils from "../lib/fileUtils.js";
@@ -16,6 +17,7 @@ import type * as playground from "../playground.js";
 import type * as private_files_categories from "../private/files/categories.js";
 import type * as private_files_files from "../private/files/files.js";
 import type * as private_files_ragfiles from "../private/files/ragfiles.js";
+import type * as private_issues from "../private/issues.js";
 import type * as private_users from "../private/users.js";
 import type * as private_widget_messages from "../private/widget/messages.js";
 import type * as private_widget_widgetContactSessions from "../private/widget/widgetContactSessions.js";
@@ -67,6 +69,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   constants: typeof constants;
+  crons: typeof crons;
   http: typeof http;
   "lib/extractTextContent": typeof lib_extractTextContent;
   "lib/fileUtils": typeof lib_fileUtils;
@@ -74,6 +77,7 @@ declare const fullApi: ApiFromModules<{
   "private/files/categories": typeof private_files_categories;
   "private/files/files": typeof private_files_files;
   "private/files/ragfiles": typeof private_files_ragfiles;
+  "private/issues": typeof private_issues;
   "private/users": typeof private_users;
   "private/widget/messages": typeof private_widget_messages;
   "private/widget/widgetContactSessions": typeof private_widget_widgetContactSessions;
